@@ -64,7 +64,7 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       widget2: Center(
         child: TextField(
-          style: Theme.of(context).inputDecorationTheme.inputDecoration,
+          style: Theme.of(context).inputDecorationTheme.labelStyle,
         ),
       ),
     );
