@@ -1,4 +1,4 @@
-part of 'themes.dart';
+part of 'themes_part.dart';
 
 class AppTabBarStyles {
   static final tabBarTheme = TabBarTheme(
@@ -11,19 +11,6 @@ class AppTabBarStyles {
         return AppColors.main;
       }
       return AppColors.grayLight;
-    }
-    ),
+    }),
   );
 }
-
-// MaterialStateProperty.resolveWith (
-//         (states){
-//       if (states.contains(MaterialState.selected)) {
-//         return AppColors.black;
-//       } else if (states.contains(MaterialState.pressed)) {
-//         return  AppColors.main;
-//       }
-//       return  AppColors.grayLight;
-//     }
-//     ),
-//);

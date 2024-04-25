@@ -1,16 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:gallery/presentation/resources/app_colors/app_colors.dart';
+part of 'themes_part.dart';
 
-part 'app_text_styles.dart';
-
-part 'app_button_styles.dart';
-
-part 'app_tab_bar_styles.dart';
-
-part 'app_input_styles.dart';
-
-class Themes {
+class AppThemes {
   static ThemeData lightTheme = ThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarStyle.bottomNavigationBar,
     tabBarTheme: AppTabBarStyles.tabBarTheme,
     textTheme: AppTextStyles.appTextStyles,
     inputDecorationTheme: AppInputStyles.inputDecoration,
@@ -23,8 +15,5 @@ class Themes {
     textButtonTheme: TextButtonThemeData(
       style: AppButtonStyles.textButtonTheme.style,
     ),
-
-   // fontFamily: 'Roboto',
   );
-
 }

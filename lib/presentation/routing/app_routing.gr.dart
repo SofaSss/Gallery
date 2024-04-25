@@ -1,0 +1,99 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+// **************************************************************************
+// AutoRouterGenerator
+// **************************************************************************
+
+// ignore_for_file: type=lint
+// coverage:ignore-file
+
+part of 'app_routing.dart';
+
+abstract class _$AppRouting extends RootStackRouter {
+  // ignore: unused_element
+  _$AppRouting({super.navigatorKey});
+
+  @override
+  final Map<String, PageFactory> pagesMap = {
+    AddPhotoRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const AddPhotoScreen(),
+      );
+    },
+    BottomNavigationRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const BottomNavigationScreen(),
+      );
+    },
+    GeneralRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const GeneralScreen(),
+      );
+    },
+    ProfileRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const ProfileScreen(),
+      );
+    },
+  };
+}
+
+/// generated route for
+/// [AddPhotoScreen]
+class AddPhotoRoute extends PageRouteInfo<void> {
+  const AddPhotoRoute({List<PageRouteInfo>? children})
+      : super(
+          AddPhotoRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'AddPhotoRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [BottomNavigationScreen]
+class BottomNavigationRoute extends PageRouteInfo<void> {
+  const BottomNavigationRoute({List<PageRouteInfo>? children})
+      : super(
+          BottomNavigationRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'BottomNavigationRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [GeneralScreen]
+class GeneralRoute extends PageRouteInfo<void> {
+  const GeneralRoute({List<PageRouteInfo>? children})
+      : super(
+          GeneralRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'GeneralRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [ProfileScreen]
+class ProfileRoute extends PageRouteInfo<void> {
+  const ProfileRoute({List<PageRouteInfo>? children})
+      : super(
+          ProfileRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'ProfileRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}

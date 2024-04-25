@@ -1,1 +1,1 @@
-//part of
+part of 'extensions_part.dart';

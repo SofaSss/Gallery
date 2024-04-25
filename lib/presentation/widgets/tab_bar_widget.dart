@@ -1,11 +1,19 @@
-part of 'widgets.dart';
+part of 'widgets_part.dart';
 
-class TabBarWidget extends StatelessWidget {
+class TabBarWidget extends StatefulWidget implements PreferredSizeWidget {
   TabBarWidget({super.key, required this.widget1, required this.widget2});
 
   Widget widget1;
   Widget widget2;
 
+  @override
+  State<TabBarWidget> createState() => _TabBarWidgetState();
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
+
+class _TabBarWidgetState extends State<TabBarWidget> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -13,7 +21,7 @@ class TabBarWidget extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          //toolbarHeight: 100,
+          toolbarHeight: 0,
           bottom: TabBar.secondary(
             tabs: [
               Tab(
@@ -21,8 +29,6 @@ class TabBarWidget extends StatelessWidget {
                 child: Text(
                   'New',
                   style: Theme.of(context).textTheme.titleSmall,
-
-                  //style: Themes.robotoRegular18,
                 ),
               ),
               Tab(
@@ -30,19 +36,18 @@ class TabBarWidget extends StatelessWidget {
                   'Popular',
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
-
-                // text: 'Popular',
               ),
             ],
           ),
         ),
         body: TabBarView(
           children: [
-            widget1,
-            widget2,
+            widget.widget1,
+            widget.widget2,
           ],
         ),
       ),
     );
   }
-}
+
+  }
