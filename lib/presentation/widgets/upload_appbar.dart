@@ -30,7 +30,7 @@ class _UploadAppBarState extends State<UploadAppBar> {
       ),
       centerTitle: true,
       leading: TextButton(
-        child: Text('Cancel'),
+        child: const Text('Cancel'),
         onPressed: () {},
       ),
       actions: <Widget>[

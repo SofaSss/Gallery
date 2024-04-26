@@ -11,8 +11,21 @@ class AddPhotoScreen extends StatefulWidget {
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder(
-      child: ColoredBox(color: AppColors.main),
+    return  Container(
+      padding: const EdgeInsets.only(top: 170),
+      child: Column(
+        children: [
+          AppImages.logo,
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              'Welcome to Gallery',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+
+        ],
+      ),
     );
   }
 }
