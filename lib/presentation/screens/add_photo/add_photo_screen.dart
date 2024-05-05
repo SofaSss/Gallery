@@ -8,24 +8,12 @@ class AddPhotoScreen extends StatefulWidget {
   State<AddPhotoScreen> createState() => _AddPhotoScreenState();
 }
 
+@override
+Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);
+
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
   @override
   Widget build(BuildContext context) {
-    return  Container(
-      padding: const EdgeInsets.only(top: 170),
-      child: Column(
-        children: [
-          AppImages.logo,
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              'Welcome to Gallery',
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-          ),
-
-        ],
-      ),
-    );
+   return Container(color: AppColors.main,);
   }
 }

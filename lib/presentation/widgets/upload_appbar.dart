@@ -30,16 +30,16 @@ class _UploadAppBarState extends State<UploadAppBar> {
       ),
       centerTitle: true,
       leading: TextButton(
-        child: const Text('Cancel'),
+        child:  Text(S.of(context).cancel),
         onPressed: () {},
       ),
       actions: <Widget>[
         Padding(
           padding: const EdgeInsets.only(right: 0),
           child: TextButton(
-            child: const Text(
-              'Next',
-              style: TextStyle(
+            child:  Text(
+             S.of(context).next,
+              style: const TextStyle(
                 color: AppColors.blue,
                 fontWeight: FontWeight.w400,
                 fontSize: 17,

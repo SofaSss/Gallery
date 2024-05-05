@@ -1,8 +1,8 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
-library;
+library domain;
 
-export 'src/domain_base.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-// TODO: Export any libraries intended for clients of this package.
+part 'domain.freezed.dart';
+part 'models/user_sign_up_model.dart';
+part 'repositories/user_sign_up_repository.dart';
+

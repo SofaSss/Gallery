@@ -1,8 +1,16 @@
-/// Support for doing something awesome.
-///
-/// More dartdocs go here.
-library;
+library data;
 
-export 'src/data_base.dart';
+import 'package:data/resources/api_constants.dart';
+import 'package:domain/domain.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:dio/dio.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:retrofit/http.dart';
+import 'package:retrofit/retrofit.dart';
 
-// TODO: Export any libraries intended for clients of this package.
+
+part 'data.g.dart';
+part 'data.freezed.dart';
+part 'models/user_sign_up_dto.dart';
+part 'repository/user_sign_up_repository.dart';
+part 'services/user_sign_up_api.dart';

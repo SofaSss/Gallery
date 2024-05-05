@@ -37,9 +37,9 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
               tabsRouter.setActiveIndex(index);
             },
             items: [
-              BottomNavigationBarItem(icon: AppIcons.home, label: ''),
-              BottomNavigationBarItem(icon: AppIcons.camera, label: ''),
-              BottomNavigationBarItem(icon: AppIcons.profile, label: ''),
+              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.home) , label: ''),
+              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.camera) , label: ''),
+              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.profile) , label: ''),
             ],
           ),
         );

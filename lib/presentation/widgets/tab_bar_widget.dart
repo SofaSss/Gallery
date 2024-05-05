@@ -1,10 +1,10 @@
 part of 'widgets_part.dart';
 
 class TabBarWidget extends StatefulWidget implements PreferredSizeWidget {
-  TabBarWidget({super.key, required this.widget1, required this.widget2});
+  const TabBarWidget({super.key, required this.newWidget, required this.popularWidget});
 
-  Widget widget1;
-  Widget widget2;
+  final Widget newWidget;
+  final Widget popularWidget;
 
   @override
   State<TabBarWidget> createState() => _TabBarWidgetState();
@@ -25,15 +25,14 @@ class _TabBarWidgetState extends State<TabBarWidget> {
           bottom: TabBar.secondary(
             tabs: [
               Tab(
-                // text: 'New',
                 child: Text(
-                  'New',
+                  S.of(context).new_,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
               Tab(
                 child: Text(
-                  'Popular',
+                  S.of(context).popular,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
@@ -42,12 +41,11 @@ class _TabBarWidgetState extends State<TabBarWidget> {
         ),
         body: TabBarView(
           children: [
-            widget.widget1,
-            widget.widget2,
+            widget.newWidget,
+            widget.popularWidget,
           ],
         ),
       ),
     );
   }
-
-  }
+}

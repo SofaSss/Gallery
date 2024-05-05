@@ -1,9 +1,9 @@
 part of 'widgets_part.dart';
 
 class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
-  SearchAppBar({super.key, this.isFocused = false});
+ const SearchAppBar({super.key, this.isFocused = false});
 
-  bool isFocused;
+ final bool isFocused;
 
   @override
   State<SearchAppBar> createState() => _SearchAppBarState();
@@ -16,6 +16,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
 class _SearchAppBarState extends State<SearchAppBar> {
   late FocusNode myFocusNode;
   late TextEditingController _controller;
+  late bool _isFocused = widget.isFocused;
 
   @override
   void initState() {
@@ -45,9 +46,9 @@ class _SearchAppBarState extends State<SearchAppBar> {
         backgroundColor: Colors.transparent,
         trailing: widget.isFocused
             ? TextButton(
-                child: const Text(
-                    'Cancel',
-                  style:  TextStyle(
+                child: Text(
+                    S.of(context).cancel,
+                  style: const TextStyle(
                     color: AppColors.blue,
                     fontWeight: FontWeight.w400,
                     fontSize: 17,
@@ -56,7 +57,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
                 ),
                 onPressed: () {
                   setState(() {
-                    widget.isFocused = false;
+                    _isFocused = false;
                     _controller.clear(); // Очистка текста в поле поиска
                   });
                   myFocusNode.unfocus();
@@ -66,9 +67,9 @@ class _SearchAppBarState extends State<SearchAppBar> {
         middle: CupertinoSearchTextField(
           controller: _controller,
           focusNode: myFocusNode,
-          prefixIcon: AppIcons.search,
+          prefixIcon: SvgPicture.asset(AppIcons.search) ,
           prefixInsets: const EdgeInsets.only(top: 10, bottom: 10, left: 10),
-          placeholder: 'Search',
+          placeholder: S.of(context).search,
           placeholderStyle: const TextStyle(
             color: AppColors.gray,
             fontWeight: FontWeight.w400,
@@ -77,7 +78,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
           ),
           onChanged: (String value) {
             setState(() {
-              widget.isFocused = true;
+              _isFocused = true;
             });
           },
 

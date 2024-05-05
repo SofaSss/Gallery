@@ -16,21 +16,28 @@ class AppButtonStyles {
         ),
       ),
       backgroundColor: MaterialStateProperty.resolveWith(
-          // метод, который используется для определения значения свойства на основе состояния виджетa
-          (states) {
-        if (states.contains(MaterialState.disabled)) {
-          return AppColors.grayLight;
-        } else if (states.contains(MaterialState.pressed)) {
-          return AppColors.main;
-        }
-        return AppColors.black;
-      }),
-      foregroundColor: MaterialStateProperty.resolveWith((states) =>
-          states.contains(MaterialState.disabled)
-              ? AppColors.gray
-              : AppColors.white),
+        // метод, который используется для определения значения свойства на основе состояния виджетa
+        (states) {
+          if (states.contains(MaterialState.disabled)) {
+            return AppColors.grayLight;
+          } else if (states.contains(MaterialState.pressed)) {
+            return AppColors.main;
+          }
+          return AppColors.black;
+        },
+      ),
+      foregroundColor: MaterialStateProperty.resolveWith(
+        (states) {
+          if (states.contains(MaterialState.disabled)) {
+            return AppColors.gray;
+          } else {
+            return AppColors.white;
+          }
+        },
+      ),
       padding: MaterialStateProperty.all(
-          const EdgeInsets.symmetric(vertical: 10, horizontal: 44)),
+        const EdgeInsets.symmetric(vertical: 10, horizontal: 44),
+      ),
     ),
   );
 
@@ -50,24 +57,29 @@ class AppButtonStyles {
           fontFamily: 'Roboto',
         ),
       ),
-      side: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.disabled)) {
-          return const BorderSide(color: AppColors.grayLight);
-        } else if (states.contains(MaterialState.pressed)) {
-          return const BorderSide(color: AppColors.main);
-        }
-        return const BorderSide(color: AppColors.black);
-      }),
-      foregroundColor: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.disabled)) {
-          return AppColors.grayLight;
-        } else if (states.contains(MaterialState.pressed)) {
-          return AppColors.main;
-        }
-        return AppColors.black;
-      }),
+      side: MaterialStateProperty.resolveWith(
+        (states) {
+          if (states.contains(MaterialState.disabled)) {
+            return const BorderSide(color: AppColors.grayLight);
+          } else if (states.contains(MaterialState.pressed)) {
+            return const BorderSide(color: AppColors.main);
+          }
+          return const BorderSide(color: AppColors.black);
+        },
+      ),
+      foregroundColor: MaterialStateProperty.resolveWith(
+        (states) {
+          if (states.contains(MaterialState.disabled)) {
+            return AppColors.grayLight;
+          } else if (states.contains(MaterialState.pressed)) {
+            return AppColors.main;
+          }
+          return AppColors.black;
+        },
+      ),
       padding: MaterialStateProperty.all(
-          const EdgeInsets.symmetric(vertical: 10, horizontal: 44)),
+        const EdgeInsets.symmetric(vertical: 10, horizontal: 44),
+      ),
     ),
   );
 
@@ -82,14 +94,16 @@ class AppButtonStyles {
           fontFamily: 'Roboto',
         ),
       ),
-      foregroundColor: MaterialStateProperty.resolveWith((states) {
-        if (states.contains(MaterialState.disabled)) {
-          return AppColors.grayLight;
-        } else if (states.contains(MaterialState.pressed)) {
-          return AppColors.main;
-        }
-        return AppColors.black;
-      }),
+      foregroundColor: MaterialStateProperty.resolveWith(
+        (states) {
+          if (states.contains(MaterialState.disabled)) {
+            return AppColors.grayLight;
+          } else if (states.contains(MaterialState.pressed)) {
+            return AppColors.main;
+          }
+          return AppColors.black;
+        },
+      ),
     ),
   );
 }
