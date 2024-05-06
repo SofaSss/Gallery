@@ -13,10 +13,10 @@ class _GeneralScreenState extends State<GeneralScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const PreferredSize(
-        preferredSize:  Size.fromHeight(kToolbarHeight),
+        preferredSize: Size.fromHeight(kToolbarHeight),
         child: SearchAppBar(),
       ),
-      body: TabBarWidget(
+      body: BaseTabBar(
         newWidget: Center(
           child: Column(children: [
             const TextButton(
@@ -77,19 +77,19 @@ class _GeneralScreenState extends State<GeneralScreen> {
               const SizedBox(
                 height: 20,
               ),
-              TextFieldWidget(
+              BaseTextField(
                 tint: 'tint',
-                icon: SvgPicture.asset(AppIcons.person) ,
+                icon: SvgPicture.asset(AppIcons.person),
                 enabled: true,
                 hasError: false,
               ),
-              const TextFieldWidget(
+              const BaseTextField(
                 tint: 'tint',
                 icon: Icon(Icons.coffee),
                 enabled: false,
                 hasError: false,
               ),
-              const TextFieldWidget(
+              const BaseTextField(
                 tint: 'tint',
                 icon: Icon(Icons.coffee),
                 enabled: true,

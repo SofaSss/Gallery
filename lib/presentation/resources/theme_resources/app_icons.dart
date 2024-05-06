@@ -18,4 +18,3 @@ class AppIcons {
   static String settings = 'assets/icons/settings.svg';
   static String logo = 'assets/images/logo.svg';
 }
-

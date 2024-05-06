@@ -9,7 +9,6 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
-
   DateTime selectedDate = DateTime.now();
   TextEditingController birthdayController = TextEditingController();
   bool showDate = false;
@@ -18,15 +17,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final selected = await showDatePicker(
       context: context,
       initialDate: selectedDate,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2025),
+      firstDate: DateTime(
+        2000,
+      ),
+      lastDate: DateTime(
+        2025,
+      ),
     );
     if (selected != null && selected != selectedDate) {
-      setState(() {
-        selectedDate = selected;
-        birthdayController.text = DateFormat('dd-MM-yyyy').format(selected);
-
-      });
+      setState(
+        () {
+          selectedDate = selected;
+          birthdayController.text = selected.format('dd-MM-yyyy');
+        },
+      );
     }
     return selectedDate;
   }
@@ -53,7 +57,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   context.router.maybePop();
                 },
                 child: Text(
-                  S.of(context).cancel,
+                  context.localization.cancel,
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
               ),
@@ -61,39 +65,54 @@ class _SignUpScreenState extends State<SignUpScreen> {
           ),
         ),
         bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(5.0), // Высота линии
-          child: Divider(height: 1, color: AppColors.gray),
+          preferredSize: Size.fromHeight(
+            5.0,
+          ), // Высота линии
+          child: Divider(
+            height: 1,
+            color: AppColors.gray,
+          ),
         ),
       ),
       body: SingleChildScrollView(
         child: Center(
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 40),
-              child: Text(
-                S.of(context).signUp,
-                style: Theme.of(context).textTheme.titleLarge,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 40,
+                ),
+                child: Text(
+                  context.localization.signUp,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(bottom: 55),
-              child: Divider(
-                indent: 146,
-                endIndent: 146,
-                thickness: 3,
-                color: AppColors.main,
+              const Padding(
+                padding: EdgeInsets.only(
+                  bottom: 55,
+                ),
+                child: Divider(
+                  indent: 146,
+                  endIndent: 146,
+                  thickness: 3,
+                  color: AppColors.main,
+                ),
               ),
-            ),
-            TextFieldWidget(
-                tint: S.of(context).userName,
-                icon: SvgPicture.asset(AppIcons.person),
+              BaseTextField(
+                tint: context.localization.userName,
+                icon: SvgPicture.asset(
+                  AppIcons.person,
+                ),
                 enabled: true,
-                hasError: false),
-            TextFieldWidget(
-              controller: birthdayController,
-                tint: S.of(context).birthday,
+                hasError: false,
+              ),
+              BaseTextField(
+                controller: birthdayController,
+                tint: context.localization.birthday,
                 icon: IconButton(
-                  padding: const EdgeInsets.only(left: 100),
+                  padding: const EdgeInsets.only(
+                    left: 100,
+                  ),
                   icon: SvgPicture.asset(
                     AppIcons.calendar,
                   ),
@@ -103,34 +122,55 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   },
                 ),
                 enabled: true,
-                hasError: false),
-            TextFieldWidget(
-                tint: S.of(context).phoneNumber,
-                icon: SvgPicture.asset(AppIcons.phone),
+                hasError: false,
+              ),
+              BaseTextField(
+                tint: context.localization.phoneNumber,
+                icon: SvgPicture.asset(
+                  AppIcons.phone,
+                ),
                 enabled: true,
-                hasError: false),
-            TextFieldWidget(
-                tint: S.of(context).email,
-                icon: SvgPicture.asset(AppIcons.mail),
+                hasError: false,
+              ),
+              BaseTextField(
+                tint: context.localization.email,
+                icon: SvgPicture.asset(
+                  AppIcons.mail,
+                ),
                 enabled: true,
-                hasError: false),
-            TextFieldWidget(
-                tint: S.of(context).password,
-                icon: SvgPicture.asset(AppIcons.eyeOn),
+                hasError: false,
+              ),
+              BaseTextField(
+                tint: context.localization.password,
+                icon: SvgPicture.asset(
+                  AppIcons.eyeOn,
+                ),
                 enabled: true,
-                hasError: false),
-            TextFieldWidget(
-                tint: S.of(context).confirmPassword,
-                icon: SvgPicture.asset(AppIcons.eyeOn),
+                hasError: false,
+              ),
+              BaseTextField(
+                tint: context.localization.confirmPassword,
+                icon: SvgPicture.asset(
+                  AppIcons.eyeOn,
+                ),
                 enabled: true,
-                hasError: false),
-            Padding(
-              padding: const EdgeInsets.only(top: 40),
-              child: ElevatedButton(
-                  onPressed: () {}, child: Text(S.of(context).signUp)),
-            ),
-            TextButton(onPressed: () {}, child: Text(S.of(context).signIn)),
-          ]),
+                hasError: false,
+              ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: 40,
+                ),
+                child: ElevatedButton(
+                  onPressed: () {},
+                  child: Text(context.localization.signUp),
+                ),
+              ),
+              TextButton(
+                onPressed: () {},
+                child: Text(context.localization.signIn),
+              ),
+            ],
+          ),
         ),
       ),
     );

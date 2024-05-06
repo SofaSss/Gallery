@@ -34,12 +34,23 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
             ),
             currentIndex: tabsRouter.activeIndex,
             onTap: (index) {
-              tabsRouter.setActiveIndex(index);
+              tabsRouter.setActiveIndex(
+                index,
+              );
             },
             items: [
-              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.home) , label: ''),
-              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.camera) , label: ''),
-              BottomNavigationBarItem(icon: SvgPicture.asset(AppIcons.profile) , label: ''),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(AppIcons.home),
+                label: AppConstants.empty,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(AppIcons.camera),
+                label: AppConstants.empty,
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(AppIcons.profile),
+                label: AppConstants.empty,
+              ),
             ],
           ),
         );

@@ -31,7 +31,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   context.router.maybePop();
                 },
                 child: Text(
-                  S.of(context).cancel,
+                  context.localization.cancel,
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
               ),
@@ -39,22 +39,31 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         ),
         bottom: const PreferredSize(
-          preferredSize: Size.fromHeight(5.0), // Высота линии
-          child: Divider(height: 1, color: AppColors.gray),
+          preferredSize: Size.fromHeight(
+            5.0,
+          ), // Высота линии
+          child: Divider(
+            height: 1,
+            color: AppColors.gray,
+          ),
         ),
       ),
       body: SingleChildScrollView(
         child: Center(
           child: Column(children: [
             Padding(
-              padding: const EdgeInsets.only(top: 140),
+              padding: const EdgeInsets.only(
+                top: 140,
+              ),
               child: Text(
-                S.of(context).signIn,
+                context.localization.signIn,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
             const Padding(
-              padding: EdgeInsets.only(bottom: 55),
+              padding: EdgeInsets.only(
+                bottom: 55,
+              ),
               child: Divider(
                 indent: 155,
                 endIndent: 155,
@@ -62,22 +71,35 @@ class _SignInScreenState extends State<SignInScreen> {
                 color: AppColors.main,
               ),
             ),
-            TextFieldWidget(
-                tint: S.of(context).email,
-                icon: SvgPicture.asset(AppIcons.mail),
-                enabled: true,
-                hasError: false),
-            TextFieldWidget(
-                tint: S.of(context).password,
-                icon: SvgPicture.asset(AppIcons.eyeOn),
-                enabled: true,
-                hasError: false),
-            Padding(
-              padding: const EdgeInsets.only(top: 50),
-              child: ElevatedButton(
-                  onPressed: () {}, child: Text(S.of(context).signIn)),
+            BaseTextField(
+              tint: context.localization.email,
+              icon: SvgPicture.asset(
+                AppIcons.mail,
+              ),
+              enabled: true,
+              hasError: false,
             ),
-            TextButton(onPressed: () {}, child: Text(S.of(context).signUp)),
+            BaseTextField(
+              tint: context.localization.password,
+              icon: SvgPicture.asset(
+                AppIcons.eyeOn,
+              ),
+              enabled: true,
+              hasError: false,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(
+                top: 50,
+              ),
+              child: ElevatedButton(
+                onPressed: () {},
+                child: Text(context.localization.signIn),
+              ),
+            ),
+            TextButton(
+              onPressed: () {},
+              child: Text(context.localization.signUp),
+            ),
           ]),
         ),
       ),

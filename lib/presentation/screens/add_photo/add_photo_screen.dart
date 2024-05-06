@@ -14,6 +14,8 @@ Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
   @override
   Widget build(BuildContext context) {
-   return Container(color: AppColors.main,);
+    return Container(
+      color: AppColors.main,
+    );
   }
 }

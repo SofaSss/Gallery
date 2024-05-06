@@ -1,9 +1,9 @@
-part of 'widgets_part.dart';
+part of 'base_widgets_part.dart';
 
 class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
- const SearchAppBar({super.key, this.isFocused = false});
+  const SearchAppBar({super.key, this.isFocused = false});
 
- final bool isFocused;
+  final bool isFocused;
 
   @override
   State<SearchAppBar> createState() => _SearchAppBarState();
@@ -47,12 +47,11 @@ class _SearchAppBarState extends State<SearchAppBar> {
         trailing: widget.isFocused
             ? TextButton(
                 child: Text(
-                    S.of(context).cancel,
+                  context.localization.cancel,
                   style: const TextStyle(
                     color: AppColors.blue,
                     fontWeight: FontWeight.w400,
                     fontSize: 17,
-                    fontFamily: 'Roboto',
                   ),
                 ),
                 onPressed: () {
@@ -67,21 +66,19 @@ class _SearchAppBarState extends State<SearchAppBar> {
         middle: CupertinoSearchTextField(
           controller: _controller,
           focusNode: myFocusNode,
-          prefixIcon: SvgPicture.asset(AppIcons.search) ,
+          prefixIcon: SvgPicture.asset(AppIcons.search),
           prefixInsets: const EdgeInsets.only(top: 10, bottom: 10, left: 10),
-          placeholder: S.of(context).search,
+          placeholder: context.localization.search,
           placeholderStyle: const TextStyle(
             color: AppColors.gray,
             fontWeight: FontWeight.w400,
             fontSize: 17,
-            fontFamily: 'Roboto',
           ),
           onChanged: (String value) {
             setState(() {
               _isFocused = true;
             });
           },
-
           onSubmitted: (String value) {
             // Обработка подтверждения поиска
           },

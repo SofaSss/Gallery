@@ -1,13 +1,14 @@
-part of 'widgets_part.dart';
+part of 'base_widgets_part.dart';
 
-class TextFieldWidget extends StatefulWidget {
-  const TextFieldWidget({super.key,
-    required this.tint,
-    required this.icon,
-    required this.enabled,
-    this.errorText = 'Ошибка',
-    required this.hasError,
-    this.controller});
+class BaseTextField extends StatefulWidget {
+  const BaseTextField(
+      {super.key,
+      required this.tint,
+      required this.icon,
+      required this.enabled,
+      this.errorText = AppConstants.error,
+      required this.hasError,
+      this.controller});
 
   final String tint;
   final Widget icon;
@@ -16,12 +17,11 @@ class TextFieldWidget extends StatefulWidget {
   final bool hasError;
   final TextEditingController? controller;
 
-
   @override
-  State<TextFieldWidget> createState() => _TextFieldWidgetState();
+  State<BaseTextField> createState() => _BaseTextFieldState();
 }
 
-class _TextFieldWidgetState extends State<TextFieldWidget> {
+class _BaseTextFieldState extends State<BaseTextField> {
   Color getSuffixIconColor() {
     if (widget.enabled == true && widget.hasError == false) {
       return AppColors.gray;
@@ -47,8 +47,8 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
             child: widget.icon,
           ),
           suffixIconColor: getSuffixIconColor(),
-          suffixIconConstraints: const BoxConstraints(
-              minWidth: 22, minHeight: 22),
+          suffixIconConstraints:
+              const BoxConstraints(minWidth: 22, minHeight: 22),
         ),
       ),
     );
