@@ -28,7 +28,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       setState(
         () {
           selectedDate = selected;
-          birthdayController.text = selected.format('dd-MM-yyyy');
+          birthdayController.text = selected.format();
         },
       );
     }
