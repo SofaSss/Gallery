@@ -1,1 +1,1 @@
-//part of
+part of 'helpers_part.dart';
