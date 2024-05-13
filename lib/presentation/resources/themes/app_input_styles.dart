@@ -1,11 +1,31 @@
-part of 'themes.dart';
+part of 'themes_part.dart';
 
 class AppInputStyles {
   static InputDecorationTheme inputDecoration = InputDecorationTheme(
-    border: OutlineInputBorder(
-      // Определяем внешний вид границы
-      borderRadius: BorderRadius.circular(10.0), // Скругление углов
-      borderSide: BorderSide(color: AppColors.gray), // Цвет и толщина границы
+    enabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.gray),
+      borderRadius: BorderRadius.circular(10),
+      gapPadding: 12,
     ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.gray),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.errorRed),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    disabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.grayLight),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    labelStyle: const TextStyle(
+      color: AppColors.gray,
+      fontWeight: FontWeight.w400,
+      fontSize: 16,
+      fontFamily: 'Roboto',
+    ),
+    contentPadding:
+        const EdgeInsets.symmetric(vertical: 10.0, horizontal: 11.0),
   );
 }
