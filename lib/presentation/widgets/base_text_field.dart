@@ -1,14 +1,15 @@
 part of 'base_widgets_part.dart';
 
 class BaseTextField extends StatefulWidget {
-  const BaseTextField(
-      {super.key,
-      required this.tint,
-      required this.icon,
-      required this.enabled,
-      this.errorText = AppConstants.error,
-      required this.hasError,
-      this.controller});
+  const BaseTextField({
+    super.key,
+    required this.tint,
+    required this.icon,
+    required this.enabled,
+    this.errorText = AppConstants.error,
+    required this.hasError,
+    this.controller,
+  });
 
   final String tint;
   final Widget icon;
@@ -47,8 +48,7 @@ class _BaseTextFieldState extends State<BaseTextField> {
             child: widget.icon,
           ),
           suffixIconColor: getSuffixIconColor(),
-          suffixIconConstraints:
-              const BoxConstraints(minWidth: 22, minHeight: 22),
+          suffixIconConstraints: const BoxConstraints(minWidth: 22, minHeight: 22),
         ),
       ),
     );
