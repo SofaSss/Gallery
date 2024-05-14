@@ -8,3 +8,5 @@ part 'app_input_styles.dart';
 part 'app_button_styles.dart';
 
 part 'app_themes.dart';
+
+part 'app_bottom_bar.dart';
