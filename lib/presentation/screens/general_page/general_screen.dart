@@ -12,12 +12,12 @@ class _GeneralScreenState extends State<GeneralScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight), // Устанавливаем желаемый размер для AppBar
-        child: SearchAppBar(), // Вставляем ваш SearchAppBar с желаемым размером
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: SearchAppBar(),
       ),
-      body: TabBarWidget(
-        widget1: Center(
+      body: BaseTabBar(
+        newWidget: Center(
           child: Column(children: [
             const TextButton(
               onPressed: null,
@@ -43,28 +43,9 @@ class _GeneralScreenState extends State<GeneralScreen> {
               onPressed: null,
               child: Text('Text'),
             ),
-            Row(
-              children: [
-                AppIcons.camera,
-                AppIcons.action,
-                AppIcons.back,
-                AppIcons.calendar,
-                AppIcons.error,
-                AppIcons.eyeOff,
-                AppIcons.eyeOn,
-                AppIcons.home,
-                AppIcons.mail,
-                AppIcons.next,
-                AppIcons.person,
-                AppIcons.phone,
-                AppIcons.profile,
-                AppIcons.search,
-                AppIcons.settings,
-              ],
-            ),
           ]),
         ),
-        widget2: Center(
+        popularWidget: Center(
           child: Column(
             children: [
               const SizedBox(
@@ -96,19 +77,19 @@ class _GeneralScreenState extends State<GeneralScreen> {
               const SizedBox(
                 height: 20,
               ),
-              TextFieldWidget(
+              BaseTextField(
                 tint: 'tint',
-                icon: AppIcons.person,
+                icon: SvgPicture.asset(AppIcons.person),
                 enabled: true,
                 hasError: false,
               ),
-              const TextFieldWidget(
+              const BaseTextField(
                 tint: 'tint',
                 icon: Icon(Icons.coffee),
                 enabled: false,
                 hasError: false,
               ),
-              const TextFieldWidget(
+              const BaseTextField(
                 tint: 'tint',
                 icon: Icon(Icons.coffee),
                 enabled: true,

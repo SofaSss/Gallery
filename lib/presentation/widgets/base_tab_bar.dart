@@ -1,19 +1,20 @@
-part of 'widgets_part.dart';
+part of 'base_widgets_part.dart';
 
-class TabBarWidget extends StatefulWidget implements PreferredSizeWidget {
-  TabBarWidget({super.key, required this.widget1, required this.widget2});
+class BaseTabBar extends StatefulWidget implements PreferredSizeWidget {
+  const BaseTabBar(
+      {super.key, required this.newWidget, required this.popularWidget});
 
-  Widget widget1;
-  Widget widget2;
+  final Widget newWidget;
+  final Widget popularWidget;
 
   @override
-  State<TabBarWidget> createState() => _TabBarWidgetState();
+  State<BaseTabBar> createState() => _BaseTabBarState();
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
 
-class _TabBarWidgetState extends State<TabBarWidget> {
+class _BaseTabBarState extends State<BaseTabBar> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -25,15 +26,14 @@ class _TabBarWidgetState extends State<TabBarWidget> {
           bottom: TabBar.secondary(
             tabs: [
               Tab(
-                // text: 'New',
                 child: Text(
-                  'New',
+                  context.localization.new_,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
               Tab(
                 child: Text(
-                  'Popular',
+                  context.localization.popular,
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
@@ -42,12 +42,11 @@ class _TabBarWidgetState extends State<TabBarWidget> {
         ),
         body: TabBarView(
           children: [
-            widget.widget1,
-            widget.widget2,
+            widget.newWidget,
+            widget.popularWidget,
           ],
         ),
       ),
     );
   }
-
-  }
+}

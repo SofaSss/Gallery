@@ -8,11 +8,14 @@ class AddPhotoScreen extends StatefulWidget {
   State<AddPhotoScreen> createState() => _AddPhotoScreenState();
 }
 
+@override
+Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);
+
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder(
-      child: ColoredBox(color: AppColors.main),
+    return Container(
+      color: AppColors.main,
     );
   }
 }

@@ -32,5 +32,11 @@ class AppTextStyles {
       fontSize: 12,
       fontFamily: 'Roboto',
     ),
+    labelMedium: TextStyle(
+      color: AppColors.blue,
+      fontWeight: FontWeight.w400,
+      fontSize: 17,
+      fontFamily: 'Roboto',
+    ),
   );
 }

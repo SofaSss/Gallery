@@ -1,5 +1,4 @@
- part of 'widgets_part.dart';
-
+part of 'base_widgets_part.dart';
 
 //пысы пока этот виджет не нужен, в будущем будем обрабатывать с помощью пакета image_picker
 class UploadAppBar extends StatefulWidget implements PreferredSizeWidget {
@@ -30,21 +29,19 @@ class _UploadAppBarState extends State<UploadAppBar> {
       ),
       centerTitle: true,
       leading: TextButton(
-        child: Text('Cancel'),
+        child: Text(context.localization.cancel),
         onPressed: () {},
       ),
       actions: <Widget>[
         Padding(
           padding: const EdgeInsets.only(right: 0),
           child: TextButton(
-            child: const Text(
-              'Next',
-              style: TextStyle(
+            child: Text(
+              context.localization.next,
+              style: const TextStyle(
                 color: AppColors.blue,
                 fontWeight: FontWeight.w400,
                 fontSize: 17,
-                fontFamily: 'Roboto',
-
               ),
             ),
             onPressed: () {},
