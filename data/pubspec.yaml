@@ -16,6 +16,8 @@ dependencies:
   dio: ^5.4.3+1
   domain:
     path: '../domain'
+  core:
+    path: '../core'
 
   # path: ^1.8.0
 

@@ -21,16 +21,16 @@ abstract class _$AppRouting extends RootStackRouter {
         child: const AddPhotoScreen(),
       );
     },
-    BottomNavigationRoute.name: (routeData) {
-      return AutoRoutePage<dynamic>(
-        routeData: routeData,
-        child: const BottomNavigationScreen(),
-      );
-    },
     GeneralRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const GeneralScreen(),
+      );
+    },
+    MainRoute.name: (routeData) {
+      return AutoRoutePage<dynamic>(
+        routeData: routeData,
+        child: const MainScreen(),
       );
     },
     OnBoardingRoute.name: (routeData) {
@@ -54,7 +54,7 @@ abstract class _$AppRouting extends RootStackRouter {
     SignUpRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const SignUpScreen(),
+        child: WrappedRoute(child: const SignUpScreen()),
       );
     },
   };
@@ -75,20 +75,6 @@ class AddPhotoRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [BottomNavigationScreen]
-class BottomNavigationRoute extends PageRouteInfo<void> {
-  const BottomNavigationRoute({List<PageRouteInfo>? children})
-      : super(
-          BottomNavigationRoute.name,
-          initialChildren: children,
-        );
-
-  static const String name = 'BottomNavigationRoute';
-
-  static const PageInfo<void> page = PageInfo<void>(name);
-}
-
-/// generated route for
 /// [GeneralScreen]
 class GeneralRoute extends PageRouteInfo<void> {
   const GeneralRoute({List<PageRouteInfo>? children})
@@ -98,6 +84,20 @@ class GeneralRoute extends PageRouteInfo<void> {
         );
 
   static const String name = 'GeneralRoute';
+
+  static const PageInfo<void> page = PageInfo<void>(name);
+}
+
+/// generated route for
+/// [MainScreen]
+class MainRoute extends PageRouteInfo<void> {
+  const MainRoute({List<PageRouteInfo>? children})
+      : super(
+          MainRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'MainRoute';
 
   static const PageInfo<void> page = PageInfo<void>(name);
 }

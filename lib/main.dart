@@ -3,8 +3,10 @@ import 'package:gallery/presentation/resources/themes/themes_part.dart';
 import 'package:gallery/presentation/routing/app_routing.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'generated/l10n.dart';
+import 'package:core/di/di_part.dart';
 
-void main() {
+void main() async{
+  await setupDependencies();
   runApp(Gallery());
 }
 

@@ -1,21 +1,22 @@
 part of 'base_widgets_part.dart';
 
 class BaseTextField extends StatefulWidget {
-  const BaseTextField(
-      {super.key,
-      required this.tint,
-      required this.icon,
-      required this.enabled,
-      this.errorText = AppConstants.error,
-      required this.hasError,
-      this.controller});
+  const BaseTextField({
+    super.key,
+    required this.tint,
+    required this.icon,
+    required this.enabled,
+    this.errorText,
+    this.controller,
+    this.onTap,
+  });
 
   final String tint;
-  final Widget icon;
+  final String icon;
   final bool enabled;
-  final String errorText;
-  final bool hasError;
+  final String? errorText;
   final TextEditingController? controller;
+  final VoidCallback? onTap;
 
   @override
   State<BaseTextField> createState() => _BaseTextFieldState();
@@ -23,13 +24,23 @@ class BaseTextField extends StatefulWidget {
 
 class _BaseTextFieldState extends State<BaseTextField> {
   Color getSuffixIconColor() {
-    if (widget.enabled == true && widget.hasError == false) {
-      return AppColors.gray;
-    } else if (widget.enabled == false && widget.hasError == false) {
-      return AppColors.grayLight;
-    } else {
+    if (widget.errorText != null) {
       return AppColors.errorRed;
     }
+    if (widget.enabled == false) {
+      return AppColors.grayLight;
+    }
+    return AppColors.gray;
+  }
+
+  Color getTextColor() {
+    if (widget.errorText != null) {
+      return AppColors.errorRed;
+    }
+    if (widget.enabled == false) {
+      return AppColors.grayLight;
+    }
+    return AppColors.black;
   }
 
   @override
@@ -39,17 +50,24 @@ class _BaseTextFieldState extends State<BaseTextField> {
       child: TextField(
         controller: widget.controller,
         enabled: widget.enabled,
+        style: TextStyle(
+          color: getTextColor(),
+        ),
         decoration: InputDecoration(
           labelText: widget.tint,
-          errorText: (widget.hasError) ? widget.errorText : null,
+          errorText: widget.errorText,
           suffixIcon: Padding(
-            padding: const EdgeInsetsDirectional.only(end: 10),
-            child: widget.icon,
+              padding: const EdgeInsetsDirectional.only(end: 10),
+              child: SvgPicture.asset(
+                widget.icon,
+                color: getSuffixIconColor(),
+              )),
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 22,
+            minHeight: 22,
           ),
-          suffixIconColor: getSuffixIconColor(),
-          suffixIconConstraints:
-              const BoxConstraints(minWidth: 22, minHeight: 22),
         ),
+        onTap: widget.onTap,
       ),
     );
   }

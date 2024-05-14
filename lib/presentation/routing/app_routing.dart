@@ -1,9 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:gallery/presentation/screens/main_screen/main_screen.dart';
 import '../screens/add_photo/add_photo_part.dart';
 import '../screens/auth/on_boarding/on_boarding_part.dart';
-import '../screens/auth/signin/signin_part.dart';
-import '../screens/auth/signup/signup_part.dart';
-import '../screens/bottom_navigation/bottom_navigation_part.dart';
+import '../screens/auth/sign_in/signin_part.dart';
+import '../screens/auth/sign_up/signup_part.dart';
 import '../screens/general_page/general_page_part.dart';
 import '../screens/profile/profile_part.dart';
 
@@ -21,7 +21,7 @@ class AppRouting extends _$AppRouting {
         AutoRoute(page: SignInRoute.page),
         AutoRoute(page: SignUpRoute.page),
         AutoRoute(
-          page: BottomNavigationRoute.page,
+          page: MainRoute.page,
           //initial: true,
           path: '/',
           children: [

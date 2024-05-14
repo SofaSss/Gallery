@@ -73,19 +73,13 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             BaseTextField(
               tint: context.localization.email,
-              icon: SvgPicture.asset(
-                AppIcons.mail,
-              ),
+              icon: AppIcons.mail,
               enabled: true,
-              hasError: false,
             ),
             BaseTextField(
               tint: context.localization.password,
-              icon: SvgPicture.asset(
-                AppIcons.eyeOn,
-              ),
+              icon: AppIcons.eyeOn,
               enabled: true,
-              hasError: false,
             ),
             Padding(
               padding: const EdgeInsets.only(

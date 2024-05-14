@@ -1,0 +1,43 @@
+part of '../signup_part.dart';
+
+class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
+  SignUpBloc(this.userUseCase) : super(const SignUpState()) {
+    on<SignUpEvent>(_signUpEvent);
+  }
+
+  final UserUseCase userUseCase;
+
+  Future<void> _signUpEvent(
+    SignUpEvent event,
+    Emitter<SignUpState> emit,
+  ) async {
+    final Map<InputErrorTypeEnum, InputFieldError> errors =
+        <InputErrorTypeEnum, InputFieldError>{
+      ...ValidationHelper.validatePhone(phone: event.phone),
+      ...ValidationHelper.validateEmail(email: event.email),
+      ...ValidationHelper.validateText(text: event.userName),
+      ...ValidationHelper.validatePassword(text: event.password),
+      ...ValidationHelper.validatePassword(text: event.confirmPassword),
+    };
+
+    if (errors.isNotEmpty) {
+      return emit(
+        state.copyWith(
+          status: SignUpStatus.loaded,
+          errors: errors,
+        ),
+      );
+    }
+
+    await userUseCase.signUp(
+      userName: event.userName,
+      birthday: event.birthday,
+      phone: event.phone,
+      email: event.email,
+      password: event.password,
+    );
+    emit(
+      state.copyWith(status: SignUpStatus.loaded),
+    );
+  }
+}
