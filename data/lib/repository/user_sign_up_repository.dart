@@ -2,8 +2,9 @@ part of '../data.dart';
 
 class UserSignUpImpl implements AuthRepository {
   final UserSignUpApi service;
+  final UserSignInApi signInService;
 
-  UserSignUpImpl({required this.service});
+  UserSignUpImpl({required this.signInService, required this.service,});
 
   @override
   Future<UserSignUpModel> signUp(
@@ -24,6 +25,18 @@ class UserSignUpImpl implements AuthRepository {
     );
 
     await service.signUp(request);
+
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<UserSignInModel> signIn(String email, String password) async {
+    final request = UserSignInDto(
+      userName: email,
+      password: password,
+    );
+
+    await signInService.signIn(request);
 
     throw UnimplementedError();
   }

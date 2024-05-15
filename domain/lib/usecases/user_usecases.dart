@@ -20,4 +20,14 @@ class UserUseCase {
       password,
     );
   }
+
+  Future<void> signIn({
+    required email,
+    required password,
+}) async{
+    await repository.signIn(
+      email,
+      password,
+    );
+  }
 }

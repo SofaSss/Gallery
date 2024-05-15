@@ -5,7 +5,7 @@ final dio = Dio(
   BaseOptions(baseUrl: 'https://gallery.prod1.webant.ru/api'),
 );
 
-final repository = UserSignUpImpl(service: UserSignUpApi(dio));
+final repository = UserSignUpImpl(signInService: UserSignInApi(dio) ,service: UserSignUpApi(dio),);
 
 Future<void> setupDependencies() async {
   injection.registerLazySingleton<UserSignUpApi>(

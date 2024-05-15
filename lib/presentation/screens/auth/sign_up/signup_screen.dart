@@ -19,30 +19,9 @@ class SignUpScreen extends StatefulWidget implements AutoRouteWrapper {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
-  DateTime selectedDate = DateTime.now();
-  TextEditingController birthdayController = TextEditingController();
-  bool showDate = false;
-
-  Future<DateTime> _selectDate(BuildContext context) async {
-    final selected = await showDatePicker(
-      context: context,
-      initialDate: selectedDate,
-      firstDate: DateTime.now(),
-      lastDate: DateTime(
-        2029,
-      ),
-    );
-    if (selected != null && selected != selectedDate) {
-      setState(
-        () {
-          selectedDate = selected;
-          birthdayController.text = selected.format();
-        },
-      );
-    }
-    return selectedDate;
-  }
-
+  DateTime? selectedDate;
+  final dateTimeHelper = DateTimeHelper();
+  final birthdayController = TextEditingController();
   final _userNameController = TextEditingController();
   final _phoneNumberController = TextEditingController();
   final _emailController = TextEditingController();
@@ -95,15 +74,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
         builder: (context, state) {
           switch (state.status) {
             case SignUpStatus.failure:
-              bool isPhoneError = false;
-              bool isEmailError = false;
-
-              isPhoneError = state.errors[InputErrorTypeEnum.phone] != null;
-              isEmailError = state.errors[InputErrorTypeEnum.email] != null;
-
-              print(isPhoneError);
-              print(isEmailError);
-
             case SignUpStatus.loaded:
               return SingleChildScrollView(
                 child: Center(
@@ -141,10 +111,24 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         tint: context.localization.birthday,
                         icon: AppIcons.calendar,
                         enabled: true,
-                        onTap: () {
-                          FocusScope.of(context).requestFocus(FocusNode()); //чтоб клава не вылетала
-                          _selectDate(context);
-                          showDate = true;
+                        onTap: () async {
+                          FocusScope.of(context).requestFocus(
+                            FocusNode(),
+                          ); //чтоб клава не вылетала
+                          final newDate = await DateTimeHelper.selectDate(
+                            context,
+                            selectedDate: selectedDate,
+                          );
+                          if (newDate != null) {
+                            setState(
+                              () {
+                                selectedDate = newDate;
+                                birthdayController.text = DateFormat.yMd().format(
+                                  selectedDate!,
+                                );
+                              },
+                            );
+                          }
                         },
                       ),
                       BaseTextField(
@@ -208,7 +192,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 color: AppColors.blue,
               );
           }
-          return Container();
         },
       ),
     );

@@ -9,6 +9,9 @@ abstract class AuthRepository {
     String email,
     String password,
   );
+
+  Future<UserSignInModel> signIn(
+    String email,
+    String password,
+  );
 }
-
-

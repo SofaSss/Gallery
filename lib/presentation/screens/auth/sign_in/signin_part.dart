@@ -1,8 +1,17 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
+import 'package:domain/usecases/usecases_part.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 
 part 'signin_screen.dart';
+part 'bloc/sign_in_bloc.dart';
+part 'bloc/sign_in_state.dart';
+part 'bloc/sign_in_event.dart';
+part 'signin_part.freezed.dart';

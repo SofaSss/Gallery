@@ -11,11 +11,10 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     SignUpEvent event,
     Emitter<SignUpState> emit,
   ) async {
-    final Map<InputErrorTypeEnum, InputFieldError> errors =
-        <InputErrorTypeEnum, InputFieldError>{
+    final Map<InputErrorTypeEnum, InputFieldError> errors = <InputErrorTypeEnum, InputFieldError>{
       ...ValidationHelper.validatePhone(phone: event.phone),
       ...ValidationHelper.validateEmail(email: event.email),
-      ...ValidationHelper.validateText(text: event.userName),
+      ...ValidationHelper.validateText(text: event.userName ),
       ...ValidationHelper.validatePassword(text: event.password),
       ...ValidationHelper.validatePassword(text: event.confirmPassword),
     };
@@ -37,7 +36,9 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       password: event.password,
     );
     emit(
-      state.copyWith(status: SignUpStatus.loaded),
+      state.copyWith(
+        status: SignUpStatus.loaded,
+      ),
     );
   }
 }
