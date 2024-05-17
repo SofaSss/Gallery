@@ -11,7 +11,6 @@ import 'package:retrofit/retrofit.dart';
 part 'data.g.dart';
 part 'data.freezed.dart';
 part 'models/user_sign_up_dto.dart';
-part 'repository/user_sign_up_repository.dart';
 part 'services/user_sign_up_api.dart';
 part 'models/user_sign_in_dto.dart';
 part 'models/token_dto.dart';

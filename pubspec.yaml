@@ -26,6 +26,7 @@ dependencies:
   freezed: ^2.5.2
   json_annotation: ^4.9.0
   freezed_annotation: ^2.4.1
+  mask_text_input_formatter: ^2.9.0
 
 
 
@@ -54,5 +55,6 @@ flutter:
           weight: 500
 flutter_intl:
   enabled: true
+
 
 

@@ -15,11 +15,12 @@ class ValidationHelper {
   static Map<InputErrorTypeEnum, InputFieldError> validatePhone({
     required String phone,
   }) {
-    final phoneRegExp = RegExp(r'\d{11}');
-    bool isPhoneValid = phoneRegExp.hasMatch(phone);
-    if (!isPhoneValid) {
-      return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
-    } else if (phone.isEmpty) {
+    // final phoneRegExp =RegExp(r'\+\7\s\(\d{3}\)\s\d{3}\-\d{2}\-\d{2}');
+    // bool isPhoneValid = phoneRegExp.hasMatch(phone);
+    // if (!isPhoneValid) {
+    //   return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
+    // } else
+      if (phone.isEmpty) {
       return {InputErrorTypeEnum.phone: InputFieldError.emptyField};
     }
     return {};
@@ -39,11 +40,16 @@ class ValidationHelper {
   }
 
   static Map<InputErrorTypeEnum, InputFieldError> validatePassword({
-    required String text,
+    required String password,
+    required String confirmPassword,
   }) {
-    if (text.isEmpty) {
+    if (password.isEmpty) {
       return {
         InputErrorTypeEnum.password: InputFieldError.emptyField,
+      };
+    }else if (password != confirmPassword){
+      return{
+        InputErrorTypeEnum.password: InputFieldError.passwordNotMatch,
       };
     }
     return {};

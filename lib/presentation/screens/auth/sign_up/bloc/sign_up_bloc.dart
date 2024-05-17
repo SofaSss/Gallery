@@ -14,9 +14,8 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     final Map<InputErrorTypeEnum, InputFieldError> errors = <InputErrorTypeEnum, InputFieldError>{
       ...ValidationHelper.validatePhone(phone: event.phone),
       ...ValidationHelper.validateEmail(email: event.email),
-      ...ValidationHelper.validateText(text: event.userName ),
-      ...ValidationHelper.validatePassword(text: event.password),
-      ...ValidationHelper.validatePassword(text: event.confirmPassword),
+      ...ValidationHelper.validateText(text: event.userName),
+      ...ValidationHelper.validatePassword(password: event.password, confirmPassword: event.confirmPassword),
     };
 
     if (errors.isNotEmpty) {

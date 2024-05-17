@@ -1,9 +1,9 @@
 part of '../signup_part.dart';
 
 enum SignUpStatus {
- // initial,
   loading,
   loaded,
+  toSignUp,
   failure,
 }
 
@@ -15,7 +15,3 @@ class SignUpState with _$SignUpState {
   }) = _SignUpState;
 }
 
-// class SignUpFailure extends SignUpState {
-//   final Map<InputErrorTypeEnum, InputFieldError> errors;
-//   SignUpFailure({required this.errors});
-// }

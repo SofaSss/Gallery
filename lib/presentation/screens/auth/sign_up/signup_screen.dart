@@ -22,11 +22,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
   DateTime? selectedDate;
   final dateTimeHelper = DateTimeHelper();
   final birthdayController = TextEditingController();
-  final _userNameController = TextEditingController();
-  final _phoneNumberController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _confirmPasswordController = TextEditingController();
+  final userNameController = TextEditingController();
+  final phoneNumberController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+
+  bool _isIcon = true;
+
+  void _toggleIcon() {
+    setState(() {
+      _isIcon = !_isIcon;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +81,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       body: BlocBuilder<SignUpBloc, SignUpState>(
         builder: (context, state) {
           switch (state.status) {
-            case SignUpStatus.failure:
             case SignUpStatus.loaded:
               return SingleChildScrollView(
                 child: Center(
@@ -101,7 +108,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       BaseTextField(
                         errorText: state.errors[InputErrorTypeEnum.userName]?.localize(locale),
-                        controller: _userNameController,
+                        controller: userNameController,
                         tint: context.localization.userName,
                         icon: AppIcons.person,
                         enabled: true,
@@ -132,32 +139,42 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         },
                       ),
                       BaseTextField(
-                        controller: _phoneNumberController,
+                        controller: phoneNumberController,
                         tint: context.localization.phoneNumber,
                         icon: AppIcons.phone,
                         enabled: true,
+                        keyboardType: TextInputType.phone,
                         errorText: state.errors[InputErrorTypeEnum.phone]?.localize(locale),
+                        inputFormatters: [
+                          MaskTextInputFormatter(
+                            mask: '+# (###) ###-##-##',
+                            filter: {
+                              "#": RegExp(
+                                r'[0-9]',
+                              ),
+                            },
+                            type: MaskAutoCompletionType.lazy,
+                          ),
+                        ],
                       ),
                       BaseTextField(
                         errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
-                        controller: _emailController,
+                        controller: emailController,
                         tint: context.localization.email,
                         icon: AppIcons.mail,
-                        enabled: true,
+                        keyboardType: TextInputType.emailAddress,
                       ),
                       BaseTextField(
                         errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
-                        controller: _passwordController,
+                        controller: passwordController,
                         tint: context.localization.password,
-                        icon: AppIcons.eyeOn,
-                        enabled: true,
+                        obscureText: true,
                       ),
                       BaseTextField(
                         errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
-                        controller: _confirmPasswordController,
+                        controller: confirmPasswordController,
                         tint: context.localization.confirmPassword,
-                        icon: AppIcons.eyeOn,
-                        enabled: true,
+                        obscureText: true,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
@@ -167,12 +184,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           onPressed: () {
                             context.read<SignUpBloc>().add(
                                   SignUpEvent.signUp(
-                                    userName: _userNameController.text,
+                                    userName: userNameController.text,
                                     birthday: selectedDate,
-                                    phone: _phoneNumberController.text,
-                                    email: _emailController.text,
-                                    password: _passwordController.text,
-                                    confirmPassword: _confirmPasswordController.text,
+                                    phone: phoneNumberController.text,
+                                    email: emailController.text,
+                                    password: passwordController.text,
+                                    confirmPassword: confirmPasswordController.text,
                                   ),
                                 );
                           },
@@ -180,7 +197,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         ),
                       ),
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          context.router.push(
+                            const SignInRoute(),
+                          );
+                        },
                         child: Text(context.localization.signIn),
                       ),
                     ],
@@ -191,7 +212,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               return Container(
                 color: AppColors.blue,
               );
+            case SignUpStatus.toSignUp:
+              context.router.push(
+                const SignInRoute(),
+              );
+            case SignUpStatus.failure:
           }
+          return Container();
         },
       ),
     );

@@ -1,14 +1,27 @@
 part of 'signin_part.dart';
 
 @RoutePage()
-class SignInScreen extends StatefulWidget {
+class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
   const SignInScreen({super.key});
 
   @override
   State<SignInScreen> createState() => _SignInScreenState();
+
+  @override
+  Widget wrappedRoute(BuildContext context) {
+    return BlocProvider(
+      create: (_) => SignInBloc(
+        injection(),
+      ),
+      child: this,
+    );
+  }
 }
 
 class _SignInScreenState extends State<SignInScreen> {
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,54 +61,70 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.only(
-                top: 140,
-              ),
-              child: Text(
-                context.localization.signIn,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(
-                bottom: 55,
-              ),
-              child: Divider(
-                indent: 155,
-                endIndent: 155,
-                thickness: 3,
-                color: AppColors.main,
-              ),
-            ),
-            BaseTextField(
-              tint: context.localization.email,
-              icon: AppIcons.mail,
-              enabled: true,
-            ),
-            BaseTextField(
-              tint: context.localization.password,
-              icon: AppIcons.eyeOn,
-              enabled: true,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(
-                top: 50,
-              ),
-              child: ElevatedButton(
-                onPressed: () {},
-                child: Text(context.localization.signIn),
-              ),
-            ),
-            TextButton(
-              onPressed: () {},
-              child: Text(context.localization.signUp),
-            ),
-          ]),
-        ),
+      body: BlocBuilder<SignInBloc, SignInState>(
+        builder: (context, state) {
+          switch (state.status) {
+            case SignInStatus.loaded:
+              return SingleChildScrollView(
+                child: Center(
+                  child: Column(children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: 140,
+                      ),
+                      child: Text(
+                        context.localization.signIn,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(
+                        bottom: 55,
+                      ),
+                      child: Divider(
+                        indent: 155,
+                        endIndent: 155,
+                        thickness: 3,
+                        color: AppColors.main,
+                      ),
+                    ),
+                    BaseTextField(
+                      tint: context.localization.email,
+                      icon: AppIcons.mail,
+                      controller: emailController,
+                    ),
+                    BaseTextField(
+                      tint: context.localization.password,
+                      controller: passwordController,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: 50,
+                      ),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<SignInBloc>().add(
+                                SignInEvent.signIn(
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                ),
+                              );
+                        },
+                        child: Text(context.localization.signIn),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(context.localization.signUp),
+                    ),
+                  ]),
+                ),
+              );
+            case SignInStatus.failure:
+              // TODO: Handle this case.
+          }
+          return Container();
+        },
       ),
     );
   }
