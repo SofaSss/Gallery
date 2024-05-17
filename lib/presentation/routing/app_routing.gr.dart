@@ -48,7 +48,7 @@ abstract class _$AppRouting extends RootStackRouter {
     SignInRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
-        child: const SignInScreen(),
+        child: WrappedRoute(child: const SignInScreen()),
       );
     },
     SignUpRoute.name: (routeData) {

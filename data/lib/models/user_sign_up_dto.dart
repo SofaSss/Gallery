@@ -1,4 +1,5 @@
 part of '../data.dart';
+
 //модель для регистрации
 @freezed
 class UserSignUpDto with _$UserSignUpDto {
@@ -12,9 +13,13 @@ class UserSignUpDto with _$UserSignUpDto {
     required List<String> roles,
   }) = _UserSignUpDto;
 
-  factory UserSignUpDto.fromJson(Map<String, Object?> json) =>
-      _$UserSignUpDtoFromJson(json);
+  factory UserSignUpDto.fromJson(Map<String, Object?> json) => _$UserSignUpDtoFromJson(json);
 
   UserSignUpModel toModel() => UserSignUpModel(
-      username: username, birthday: birthday, phone: phone, email: email, password: password,);
+        username: username,
+        birthday: birthday,
+        phone: phone,
+        email: email,
+        password: password,
+      );
 }

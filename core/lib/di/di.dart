@@ -2,15 +2,35 @@ part of 'di_part.dart';
 
 final injection = GetIt.instance;
 final dio = Dio(
-  BaseOptions(baseUrl: 'https://gallery.prod1.webant.ru/api'),
+  BaseOptions(
+    baseUrl: ApiConstants.baseUrl,
+  ),
 );
 
-final repository = UserSignUpImpl(signInService: UserSignInApi(dio) ,service: UserSignUpApi(dio),);
+final signInDio = Dio(
+  BaseOptions(
+    baseUrl: ApiConstants.signInBaseUrl,
+  ),
+);
+
+final repository = UserSignUpImpl(
+  signInService: UserSignInApi(
+    signInDio,
+  ),
+  service: UserSignUpApi(
+    dio,
+  ),
+);
 
 Future<void> setupDependencies() async {
   injection.registerLazySingleton<UserSignUpApi>(
     () => UserSignUpApi(
       dio,
+    ),
+  );
+  injection.registerLazySingleton<UserSignInApi>(
+    () => UserSignInApi(
+      signInDio,
     ),
   );
   injection.registerLazySingleton<UserUseCase>(

@@ -4,25 +4,33 @@ class BaseTextField extends StatefulWidget {
   const BaseTextField({
     super.key,
     required this.tint,
-    required this.icon,
-    required this.enabled,
+    this.enabled = true,
     this.errorText,
     this.controller,
     this.onTap,
+    this.obscureText = false,
+    this.keyboardType,
+    this.inputFormatters,
+    this.icon,
   });
 
   final String tint;
-  final String icon;
+  final String? icon;
   final bool enabled;
+  final bool obscureText;
   final String? errorText;
   final TextEditingController? controller;
   final VoidCallback? onTap;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<BaseTextField> createState() => _BaseTextFieldState();
 }
 
 class _BaseTextFieldState extends State<BaseTextField> {
+  late bool obscureText = widget.obscureText;
+
   Color getSuffixIconColor() {
     if (widget.errorText != null) {
       return AppColors.errorRed;
@@ -34,9 +42,6 @@ class _BaseTextFieldState extends State<BaseTextField> {
   }
 
   Color getTextColor() {
-    if (widget.errorText != null) {
-      return AppColors.errorRed;
-    }
     if (widget.enabled == false) {
       return AppColors.grayLight;
     }
@@ -48,6 +53,9 @@ class _BaseTextFieldState extends State<BaseTextField> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
       child: TextField(
+        inputFormatters: widget.inputFormatters,
+        keyboardType: widget.keyboardType,
+        obscureText: obscureText,
         controller: widget.controller,
         enabled: widget.enabled,
         style: TextStyle(
@@ -57,11 +65,23 @@ class _BaseTextFieldState extends State<BaseTextField> {
           labelText: widget.tint,
           errorText: widget.errorText,
           suffixIcon: Padding(
-              padding: const EdgeInsetsDirectional.only(end: 10),
-              child: SvgPicture.asset(
-                widget.icon,
+            padding: const EdgeInsetsDirectional.only(end: 10),
+            child: IconButton(
+              icon: SvgPicture.asset(
+                widget.icon ?? (obscureText ? AppIcons.eyeOff : AppIcons.eyeOn),
                 color: getSuffixIconColor(),
-              )),
+              ),
+              onPressed: () {
+                if (widget.icon == null) {
+                  setState(
+                    () {
+                      obscureText = !obscureText;
+                    },
+                  );
+                }
+              },
+            ),
+          ),
           suffixIconConstraints: const BoxConstraints(
             minWidth: 22,
             minHeight: 22,

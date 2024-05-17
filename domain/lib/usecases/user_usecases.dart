@@ -21,11 +21,31 @@ class UserUseCase {
     );
   }
 
-  Future<void> signIn({
-    required email,
-    required password,
-}) async{
-    await repository.signIn(
+  Future<void> getUsers({
+    required String email,
+    required String password,
+  }) async {
+    await repository.getUsers(
+      email,
+      password,
+    );
+  }
+
+  Future<TokenModel> getToken({
+    required String accessToken,
+    required String refreshModel,
+  }) async {
+    return await repository.getToken(
+      accessToken,
+      accessToken,
+    );
+  }
+
+  Future<TokenModel> signIn({
+    required String email,
+    required String password,
+  }) async {
+    return await repository.signIn(
       email,
       password,
     );

@@ -8,6 +8,7 @@ extension InputFieldErrorX on InputFieldError {
       InputFieldError.wrongPhoneNumber => locale.wrongPhoneNumber,
       InputFieldError.incorrectMail => locale.incorrectMail,
       InputFieldError.incorrectPassword => locale.incorrectPassword,
+      InputFieldError.passwordNotMatch => locale.passwordsNotMath,
       InputFieldError.emptyField => locale.emptyField,
     };
   }

@@ -11,6 +11,10 @@ class AppInputStyles {
       borderSide: const BorderSide(width: 1, color: AppColors.gray),
       borderRadius: BorderRadius.circular(10),
     ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.gray),
+      borderRadius: BorderRadius.circular(10),
+    ),
     errorBorder: OutlineInputBorder(
       borderSide: const BorderSide(width: 1, color: AppColors.errorRed),
       borderRadius: BorderRadius.circular(10),
@@ -25,6 +29,8 @@ class AppInputStyles {
       fontSize: 16,
       fontFamily: 'Roboto',
     ),
+
+
     contentPadding:
         const EdgeInsets.symmetric(vertical: 10.0, horizontal: 11.0),
   );
