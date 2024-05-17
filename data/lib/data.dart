@@ -14,4 +14,6 @@ part 'models/user_sign_up_dto.dart';
 part 'repository/user_sign_up_repository.dart';
 part 'services/user_sign_up_api.dart';
 part 'models/user_sign_in_dto.dart';
+part 'models/token_dto.dart';
+part 'repository/auth_repository.dart';
 part 'services/user_sign_in_api.dart';
