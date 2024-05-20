@@ -7,4 +7,9 @@ part of '../signin_part.dart';
   required String password,
 }) = _SignIn;
 
+ const factory SignInEvent.saveTokens({
+  required String accessToken,
+  required String refreshToken,
+ }) = _SaveTokens;
+
 }

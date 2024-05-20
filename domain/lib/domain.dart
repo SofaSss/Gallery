@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'domain.freezed.dart';
 part 'models/user_sign_up_model.dart';
-part 'repositories/user_sign_up_repository.dart';
+part 'repositories/auth_repository.dart';
 part 'models/user_sign_in_model.dart';
 part 'models/token_model.dart';
+part 'repositories/token_repository.dart';

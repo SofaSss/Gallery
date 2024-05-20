@@ -12,6 +12,7 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
     return BlocProvider(
       create: (_) => SignInBloc(
         injection(),
+        injection(),
       ),
       child: this,
     );
@@ -67,61 +68,70 @@ class _SignInScreenState extends State<SignInScreen> {
             case SignInStatus.loaded:
               return SingleChildScrollView(
                 child: Center(
-                  child: Column(children: [
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 140,
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: 140,
+                        ),
+                        child: Text(
+                          context.localization.signIn,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
                       ),
-                      child: Text(
-                        context.localization.signIn,
-                        style: Theme.of(context).textTheme.titleLarge,
+                      const Padding(
+                        padding: EdgeInsets.only(
+                          bottom: 55,
+                        ),
+                        child: Divider(
+                          indent: 155,
+                          endIndent: 155,
+                          thickness: 3,
+                          color: AppColors.main,
+                        ),
                       ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.only(
-                        bottom: 55,
+                      BaseTextField(
+                        tint: context.localization.email,
+                        icon: AppIcons.mail,
+                        controller: emailController,
                       ),
-                      child: Divider(
-                        indent: 155,
-                        endIndent: 155,
-                        thickness: 3,
-                        color: AppColors.main,
+                      BaseTextField(
+                        tint: context.localization.password,
+                        controller: passwordController,
                       ),
-                    ),
-                    BaseTextField(
-                      tint: context.localization.email,
-                      icon: AppIcons.mail,
-                      controller: emailController,
-                    ),
-                    BaseTextField(
-                      tint: context.localization.password,
-                      controller: passwordController,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        top: 50,
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: 50,
+                        ),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            context.read<SignInBloc>().add(
+                                  SignInEvent.signIn(
+                                    email: emailController.text,
+                                    password: passwordController.text,
+                                  ),
+                                );
+                            print(state.accessToken);
+                            print(state.refreshToken);
+                          },
+
+                          child: Text(context.localization.signIn),
+                        ),
                       ),
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<SignInBloc>().add(
-                                SignInEvent.signIn(
-                                  email: emailController.text,
-                                  password: passwordController.text,
-                                ),
-                              );
-                        },
-                        child: Text(context.localization.signIn),
+                      TextButton(
+                        onPressed: () {},
+                        child: Text(context.localization.signUp),
                       ),
-                    ),
-                    TextButton(
-                      onPressed: () {},
-                      child: Text(context.localization.signUp),
-                    ),
-                  ]),
+                    ],
+                  ),
                 ),
               );
             case SignInStatus.failure:
-              // TODO: Handle this case.
+            // TODO: Handle this case.
+            case SignInStatus.loading:
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
           }
           return Container();
         },

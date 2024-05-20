@@ -1,12 +1,12 @@
 part of '../data.dart';
 
 class UserSignUpImpl implements AuthRepository {
-  final UserSignUpApi service;
+  final UserSignUpApi signUpService;
   final UserSignInApi signInService;
 
   UserSignUpImpl({
     required this.signInService,
-    required this.service,
+    required this.signUpService,
   });
 
   @override
@@ -27,7 +27,7 @@ class UserSignUpImpl implements AuthRepository {
       roles: ['/roles/default'],
     );
 
-    await service.signUp(request);
+    await signUpService.signUp(request);
 
     throw UnimplementedError();
   }
@@ -42,17 +42,15 @@ class UserSignUpImpl implements AuthRepository {
         .then((value) => value.toModel());
   }
 
-  @override
-  Future<TokenModel> getToken(String accessToken, String refreshToken) {
-    // TODO: implement getToken
-    throw UnimplementedError();
-  }
+
 
   @override
   Future<UserSignInModel> getUsers(String email, String password) {
     // TODO: implement getUsers
     throw UnimplementedError();
   }
+
+
 
 // @override
 // Future<TokenModel> getToken(String accessToken, String refreshToken) {

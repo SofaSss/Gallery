@@ -18,6 +18,7 @@ dependencies:
     path: '../domain'
   core:
     path: '../core'
+  flutter_secure_storage: ^4.2.1
 
   # path: ^1.8.0
 

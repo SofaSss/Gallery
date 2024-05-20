@@ -29,7 +29,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
 
     await userUseCase.signUp(
       userName: event.userName,
-      birthday: event.birthday,
+      birthday: event.birthday!,
       phone: event.phone,
       email: event.email,
       password: event.password,

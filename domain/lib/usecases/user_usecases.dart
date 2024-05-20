@@ -1,18 +1,20 @@
 part of 'usecases_part.dart';
 
 class UserUseCase {
-  final UserSignUpImpl repository;
+  final AuthRepository authRepository;
+  final TokenRepository tokenRepository;
 
-  UserUseCase({required this.repository});
+
+  UserUseCase({required this.authRepository, required this.tokenRepository});
 
   Future<void> signUp({
     required String userName,
-    required DateTime? birthday,
+    required DateTime birthday,
     required String phone,
     required String email,
     required String password,
   }) async {
-    await repository.signUp(
+    await authRepository.signUp(
       userName,
       birthday,
       phone,
@@ -22,12 +24,10 @@ class UserUseCase {
   }
 
   Future<void> signIn({
-    required email,
-    required password,
-}) async{
-    await repository.signIn(
-      email,
-      password,
-    );
+    required String email,
+    required String password,
+  }) async {
+    final tokens = await authRepository.signIn(email, password);
+    await tokenRepository.saveTokens(accessToken: tokens.accessToken, refreshToken: tokens.refreshToken);
   }
 }
