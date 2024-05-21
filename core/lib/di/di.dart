@@ -6,24 +6,17 @@ final storage = FlutterSecureStorage();
 
 final userUseCase = UserUseCase(authRepository: authRepository, tokenRepository: tokenRepository);
 
+
+
 final dio = Dio(
   BaseOptions(
     baseUrl: ApiConstants.baseUrl,
   ),
 );
 
-final signInDio = Dio(
-  BaseOptions(
-    baseUrl: ApiConstants.signInBaseUrl,
-  ),
-);
-  // ..interceptors.add(
-  //   injection<AccessTokenInterceptors>(),
-  // );
-
 final authRepository = UserSignUpImpl(
   signInService: UserSignInApi(
-    signInDio,
+    dio,
   ),
   signUpService: UserSignUpApi(
     dio,
@@ -51,7 +44,7 @@ Future<void> setupDependencies() async {
   );
   injection.registerLazySingleton<UserSignInApi>(
     () => UserSignInApi(
-      signInDio,
+       dio,
     ),
   );
   injection.registerLazySingleton<UserUseCase>(
@@ -71,7 +64,7 @@ Future<void> setupDependencies() async {
     ),
   );
 
-  signInDio.interceptors.add(
+  dio.interceptors.add(
     injection<AccessTokenInterceptors>(),
   );
 }

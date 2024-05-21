@@ -4,6 +4,6 @@ part of '../data.dart';
 abstract class UserSignUpApi {
   factory UserSignUpApi(Dio dio, {String baseUrl}) = _UserSignUpApi;
 
-  @POST('/users')
+  @POST('/api/users')
   Future<UserSignUpDto> signUp(@Body() UserSignUpDto userSignUpDto);
 }

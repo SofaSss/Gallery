@@ -48,7 +48,7 @@ class AccessTokenInterceptors extends Interceptor {
 
   Future<bool> hasNetwork() async {
     try {
-      final result = await InternetAddress.lookup(ApiConstants.signInBaseUrl);
+      final result = await InternetAddress.lookup(ApiConstants.baseUrl);
       return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
     } on SocketException catch (_) {
       return false;

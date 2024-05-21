@@ -1,8 +1,11 @@
 part of '../data.dart';
 
 @RestApi()
-abstract class UserSignInApi{
-  factory UserSignInApi(Dio dio, {String baseUrl}) = _UserSignInApi;
+abstract class UserSignInApi {
+  factory UserSignInApi(
+    Dio dio, {
+    String? baseUrl,
+  }) = _UserSignInApi;
 
   @GET('/oauth/v2/token')
   Future<TokenDto> signIn({
@@ -18,7 +21,4 @@ abstract class UserSignInApi{
 
   @GET('/users/current')
   Future<UserSignInDto> currentSignIn();
-
-
-
 }

@@ -23,7 +23,7 @@ class UserSignUpImpl implements AuthRepository {
       phone: phone,
       email: email,
       password: password,
-      fullName: '',
+      fullName: ApiConstants.empty,
       roles: ['/roles/default'],
     );
 
