@@ -14,13 +14,14 @@ import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 import 'package:core/di/di_part.dart';
 import 'package:intl/intl.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-
-import '../../../helpers/helpers.dart';
+import 'package:gallery/presentation/helpers/helpers.dart';
 
 part 'signup_screen.dart';
 
-
 part 'bloc/sign_up_bloc.dart';
+
 part 'bloc/sign_up_event.dart';
+
 part 'bloc/sign_up_state.dart';
+
 part 'signup_part.freezed.dart';

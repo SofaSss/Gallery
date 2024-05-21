@@ -1,6 +1,6 @@
 part of '../data.dart';
 
- class TokenService {
+class TokenService {
   final fvs.FlutterSecureStorage storage;
 
   TokenService({
@@ -8,9 +8,18 @@ part of '../data.dart';
   });
 
   Future<TokenDto?> saveTokens(
-   TokenDto tokenDto,
+    TokenDto tokenDto,
   ) async {
     await storage.write(key: 'accessToken', value: tokenDto.accessToken);
-    await storage.write(key: 'accessToken', value: tokenDto.refreshToken);
+    await storage.write(key: 'refreshToken', value: tokenDto.refreshToken);
   }
+
+  Future<String?> getAccessToken() async {
+    await storage.read(key: 'accessToken');
+  }
+
+  Future<String?> getRefreshToken() async {
+    await storage.read(key: 'refreshToken');
+  }
+
 }

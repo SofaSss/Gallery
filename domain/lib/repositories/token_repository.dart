@@ -5,4 +5,12 @@ abstract class TokenRepository {
     required String accessToken,
     required String refreshToken,
   });
+
+  Future<String?> getAccessToken();
+
+  Future<String?> getRefreshToken();
+
+  Future<TokenModel> refreshToken({
+    required String refreshToken,
+});
 }

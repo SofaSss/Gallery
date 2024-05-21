@@ -128,10 +128,10 @@ class _SignInScreenState extends State<SignInScreen> {
               );
             case SignInStatus.failure:
             // TODO: Handle this case.
-            case SignInStatus.loading:
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+            // case SignInStatus.loading:
+            //   return const Center(
+            //     child: CircularProgressIndicator(),
+            //   );
           }
           return Container();
         },

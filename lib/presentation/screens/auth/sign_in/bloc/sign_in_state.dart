@@ -1,7 +1,7 @@
 part of '../signin_part.dart';
 
 enum SignInStatus{
-  loading,
+  //loading,
   loaded,
   failure,
 }

@@ -6,12 +6,31 @@ class TokenRepositoryImpl implements TokenRepository {
   TokenRepositoryImpl(this.service);
 
   @override
-  Future<TokenModel> saveTokens({required String accessToken, required String refreshToken,}) async{
-    final responce = TokenDto(refreshToken: refreshToken, accessToken: accessToken,);
-    await service.saveTokens(responce);
-    return TokenModel(accessToken: responce.accessToken, refreshToken: responce.accessToken);
+  Future<TokenModel> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+  }) async {
+    final response = TokenDto(
+      refreshToken: refreshToken,
+      accessToken: accessToken,
+    );
+    await service.saveTokens(response);
+    return TokenModel(accessToken: response.accessToken, refreshToken: response.accessToken);
   }
 
+  @override
+  Future<String?> getAccessToken() async{
+   await service.getAccessToken();
+  }
 
+  @override
+  Future<String?> getRefreshToken() async{
+   await service.getRefreshToken();
+  }
+
+  @override
+  Future<TokenModel> refreshToken({required String refreshToken}) {
+    // TODO: implement refreshToken
+    throw UnimplementedError();
+  }
 }
-

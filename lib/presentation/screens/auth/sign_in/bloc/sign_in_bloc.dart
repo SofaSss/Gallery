@@ -15,7 +15,8 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   ) async {
     emit(
       state.copyWith(
-        status: SignInStatus.loading,
+       // status: SignInStatus.loading,
+        status: SignInStatus.loaded,
       ),
     );
 

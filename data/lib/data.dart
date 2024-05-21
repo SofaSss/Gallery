@@ -1,5 +1,7 @@
 library data;
 
+import 'dart:io';
+
 import 'package:data/resources/api_constants.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as fvs;
@@ -7,6 +9,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
+import 'package:domain/usecases/usecases_part.dart';
+
 
 part 'data.g.dart';
 
@@ -26,4 +30,9 @@ part 'services/user_sign_in_api.dart';
 
 part 'services/token_service.dart';
 
+part 'interceptors/access_token_interceptors.dart';
+
+part 'exceptions/connection_exception.dart';
+
 part 'repository/token_repository.dart';
+
