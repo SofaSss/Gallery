@@ -7,10 +7,17 @@ class UserSignInDto with _$UserSignInDto {
     required String password,
   }) = _UserSignInDto;
 
-
-  factory UserSignInDto.fromJson(Map<String, Object?> json) => _$UserSignInDtoFromJson(json);
+  factory UserSignInDto.fromJson(
+    Map<String, Object?> json,
+  ) =>
+      _$UserSignInDtoFromJson(
+        json,
+      );
 
   const UserSignInDto._();
 
-  UserSignInModel toModel() => UserSignInModel(email: userName, password: password);
+  UserSignInModel toModel() => UserSignInModel(
+        email: userName,
+        password: password,
+      );
 }

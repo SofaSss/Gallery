@@ -1,7 +1,11 @@
 part of '../signup_part.dart';
 
 class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
-  SignUpBloc(this.userUseCase) : super(const SignUpState()) {
+  SignUpBloc(
+    this.userUseCase,
+  ) : super(
+          const SignUpState(),
+        ) {
     on<SignUpEvent>(_signUpEvent);
   }
 
@@ -15,7 +19,10 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       ...ValidationHelper.validatePhone(phone: event.phone),
       ...ValidationHelper.validateEmail(email: event.email),
       ...ValidationHelper.validateText(text: event.userName),
-      ...ValidationHelper.validatePassword(password: event.password, confirmPassword: event.confirmPassword),
+      ...ValidationHelper.validatePassword(
+        password: event.password,
+        confirmPassword: event.confirmPassword,
+      ),
     };
 
     if (errors.isNotEmpty) {

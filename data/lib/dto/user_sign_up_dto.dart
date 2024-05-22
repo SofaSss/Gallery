@@ -13,7 +13,12 @@ class UserSignUpDto with _$UserSignUpDto {
     required List<String> roles,
   }) = _UserSignUpDto;
 
-  factory UserSignUpDto.fromJson(Map<String, Object?> json) => _$UserSignUpDtoFromJson(json);
+  factory UserSignUpDto.fromJson(
+    Map<String, Object?> json,
+  ) =>
+      _$UserSignUpDtoFromJson(
+        json,
+      );
 
   const UserSignUpDto._();
 

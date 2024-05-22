@@ -2,8 +2,9 @@ part of '../data.dart';
 
 class TokenRepositoryImpl implements TokenRepository {
   final TokenService service;
+  final UserSignInApi signInService;
 
-  TokenRepositoryImpl(this.service);
+  TokenRepositoryImpl(this.service, this.signInService);
 
   @override
   Future<TokenModel> saveTokens({
@@ -14,23 +15,29 @@ class TokenRepositoryImpl implements TokenRepository {
       refreshToken: refreshToken,
       accessToken: accessToken,
     );
-    await service.saveTokens(response);
-    return TokenModel(accessToken: response.accessToken, refreshToken: response.accessToken);
+    await service.saveTokens(
+      response,
+    );
+    return TokenModel(
+      accessToken: response.accessToken,
+      refreshToken: response.accessToken,
+    );
   }
 
   @override
-  Future<String?> getAccessToken() async{
-   await service.getAccessToken();
+  Future<String?> getAccessToken() async {
+    await service.getAccessToken();
   }
 
   @override
-  Future<String?> getRefreshToken() async{
-   await service.getRefreshToken();
+  Future<String?> getRefreshToken() async {
+    await service.getRefreshToken();
   }
 
   @override
-  Future<TokenModel> refreshToken({required String refreshToken}) {
-    // TODO: implement refreshToken
-    throw UnimplementedError();
+  Future<TokenModel?> refreshToken({required String refreshToken}) async {
+    await signInService.refresh(
+      refreshToken: refreshToken,
+    );
   }
 }

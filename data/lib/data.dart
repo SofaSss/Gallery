@@ -11,7 +11,6 @@ import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:domain/usecases/usecases_part.dart';
 
-
 part 'data.g.dart';
 
 part 'data.freezed.dart';
@@ -36,3 +35,4 @@ part 'exceptions/connection_exception.dart';
 
 part 'repository/token_repository.dart';
 
+part 'helpers/has_network_helper.dart';

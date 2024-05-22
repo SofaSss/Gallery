@@ -4,7 +4,10 @@ class UserUseCase {
   final AuthRepository authRepository;
   final TokenRepository tokenRepository;
 
-  UserUseCase({required this.authRepository, required this.tokenRepository});
+  UserUseCase({
+    required this.authRepository,
+    required this.tokenRepository,
+  });
 
   Future<void> signUp({
     required String userName,
@@ -31,24 +34,5 @@ class UserUseCase {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
     );
-  }
-
-  Future<void> getAccessToken() async{
-    await tokenRepository.getAccessToken();
-  }
-
-  Future<void> getRefreshToken() async{
-    await tokenRepository.getRefreshToken();
-  }
-
-  Future<void> refreshAccessToken() async {
-    final refreshToken = await tokenRepository.getRefreshToken();
-    if (refreshToken != null) {
-     // final newTokens = await tokenRepository.refreshToken(refreshToken);
-     //  await tokenRepository.saveTokens(
-     //    accessToken: newTokens.accessToken,
-     //    refreshToken: newTokens.refreshToken,
-     //  );
-    }
   }
 }

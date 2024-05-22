@@ -27,7 +27,9 @@ class UserSignUpImpl implements AuthRepository {
       roles: ['/roles/default'],
     );
 
-    await signUpService.signUp(request);
+    await signUpService.signUp(
+      request,
+    );
 
     throw UnimplementedError();
   }
@@ -39,39 +41,14 @@ class UserSignUpImpl implements AuthRepository {
           email: email,
           password: password,
         )
-        .then((value) => value.toModel());
+        .then(
+          (value) => value.toModel(),
+        );
   }
-
-
 
   @override
   Future<UserSignInModel> getUsers(String email, String password) {
     // TODO: implement getUsers
     throw UnimplementedError();
   }
-
-
-
-// @override
-// Future<TokenModel> getToken(String accessToken, String refreshToken) {
-//   final request = TokenDto(
-//     access_token: accessToken,
-//     refresh_token: refreshToken,
-//   );
-//   await signInService.signIn(
-//     email: request.username,
-//     password: request.password,
-//   )
-// }
-//@override
-// Future<UserSignInModel> getUsers(String email, String password) async {
-//   final request = UserSignInDto(
-//     username: email,
-//     password: password,
-//   );
-//
-//   await signInService.getUsers(request);
-//
-//   throw UnimplementedError();
-// }
 }

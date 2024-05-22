@@ -5,5 +5,7 @@ abstract class UserSignUpApi {
   factory UserSignUpApi(Dio dio, {String baseUrl}) = _UserSignUpApi;
 
   @POST('/api/users')
-  Future<UserSignUpDto> signUp(@Body() UserSignUpDto userSignUpDto);
+  Future<UserSignUpDto> signUp(
+    @Body() UserSignUpDto userSignUpDto,
+  );
 }

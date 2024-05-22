@@ -3,7 +3,6 @@ part of '../signin_part.dart';
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
   SignInBloc(this.userUseCase, this.storage) : super(const SignInState()) {
     on<_SignIn>(_signInEvent);
-    on<_SaveTokens>(_saveTokensEvent);
   }
 
   final UserUseCase userUseCase;
@@ -15,8 +14,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   ) async {
     emit(
       state.copyWith(
-       // status: SignInStatus.loading,
-        status: SignInStatus.loaded,
+        status: SignInStatus.loading,
       ),
     );
 
@@ -25,21 +23,9 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
       password: event.password,
     );
 
-
     emit(
       state.copyWith(
         status: SignInStatus.loaded,
-      ),
-    );
-  }
-
-  Future<void> _saveTokensEvent(_SaveTokens event, Emitter<SignInState> emit) async {
-    await storage.write(key: 'accessToken', value: event.accessToken);
-    await storage.write(key: 'refreshToken', value: event.refreshToken);
-    emit(
-      state.copyWith(
-        accessToken: event.accessToken,
-        refreshToken: event.refreshToken,
       ),
     );
   }

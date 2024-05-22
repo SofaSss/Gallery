@@ -10,7 +10,7 @@ abstract class TokenRepository {
 
   Future<String?> getRefreshToken();
 
-  Future<TokenModel> refreshToken({
+  Future<TokenModel?> refreshToken({
     required String refreshToken,
 });
 }
