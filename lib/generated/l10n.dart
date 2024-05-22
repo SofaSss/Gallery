@@ -279,6 +279,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Произошла ошибка`
+  String get errorHasOccurred {
+    return Intl.message(
+      'Произошла ошибка',
+      name: 'errorHasOccurred',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Пароль должен быть не короче 8 символов,\n содержать как минимум одну заглавную букву, одну строчную букву,\n одну цифру и один специальный символ.`
+  String get insecurePassword {
+    return Intl.message(
+      'Пароль должен быть не короче 8 символов,\nсодержать как минимум одну заглавную и строчную \nбуквы,одну цифру и один специальный символ.',
+      name: 'insecurePassword',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

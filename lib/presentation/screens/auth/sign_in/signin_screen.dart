@@ -22,9 +22,27 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
 class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  late bool _rememberMe;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreferences();
+  }
+
+  void _loadPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      emailController.text = prefs.getString('username') ?? '';
+      passwordController.text = prefs.getString('password') ?? '';
+      _rememberMe = prefs.getBool('rememberMe') ?? false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.localization;
+
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 100,
@@ -94,32 +112,40 @@ class _SignInScreenState extends State<SignInScreen> {
                         tint: context.localization.email,
                         icon: AppIcons.mail,
                         controller: emailController,
+                        errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
                       ),
                       BaseTextField(
                         tint: context.localization.password,
                         controller: passwordController,
+                        errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
                           top: 50,
                         ),
                         child: ElevatedButton(
-                          onPressed: () {
+                          onPressed: () async{
                             context.read<SignInBloc>().add(
                                   SignInEvent.signIn(
                                     email: emailController.text,
                                     password: passwordController.text,
                                   ),
                                 );
-                            print(state.accessToken);
-                            print(state.refreshToken);
+                            _rememberMe = true;
+                            final prefs = await SharedPreferences.getInstance();
+                            prefs.setString('username', emailController.text);
+                            prefs.setString('password', passwordController.text);
+                            prefs.setBool('rememberMe', _rememberMe);
                           },
-
                           child: Text(context.localization.signIn),
                         ),
                       ),
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          context.router.push(
+                            const SignUpRoute(),
+                          );
+                        },
                         child: Text(context.localization.signUp),
                       ),
                     ],
@@ -127,10 +153,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               );
             case SignInStatus.failure:
-            case SignInStatus.loading:
-              return const Center(
-                child: CircularProgressIndicator(),
+              return Center(
+                child: Text(context.localization.errorHasOccurred),
               );
+            case SignInStatus.loading:
+              context.router.push(const MainRoute());
           }
           return Container();
         },

@@ -13,4 +13,5 @@ enum InputFieldError {
   incorrectMail,
   incorrectPassword,
   passwordNotMatch,
+  insecurePassword
 }

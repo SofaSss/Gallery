@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:domain/usecases/usecases_part.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'data.g.dart';
 
@@ -33,6 +34,10 @@ part 'interceptors/access_token_interceptors.dart';
 
 part 'exceptions/connection_exception.dart';
 
+part 'exceptions/token_exception.dart';
+
 part 'repository/token_repository.dart';
 
 part 'helpers/has_network_helper.dart';
+
+part 'helpers/token_helper.dart';

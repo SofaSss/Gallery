@@ -9,10 +9,8 @@ enum SignInStatus {
 @freezed
 class SignInState with _$SignInState {
   const factory SignInState({
-    @Default(
-      SignInStatus.loaded,
-    )
-    SignInStatus status,
+    @Default(SignInStatus.loaded) SignInStatus status,
+    @Default({}) Map<InputErrorTypeEnum, InputFieldError> errors,
     String? accessToken,
     String? refreshToken,
   }) = _SignInState;

@@ -32,12 +32,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "emptyField":
             MessageLookupByLibrary.simpleMessage("Необходимо заполнить поле"),
         "error": MessageLookupByLibrary.simpleMessage("Ошибка"),
+        "errorHasOccurred":
+            MessageLookupByLibrary.simpleMessage("Произошла ошибка"),
         "iAlreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("I already have an account"),
         "incorrectMail":
             MessageLookupByLibrary.simpleMessage("Почта введена некорректно"),
         "incorrectPassword":
             MessageLookupByLibrary.simpleMessage("Пароль введен неверно"),
+        "insecurePassword": MessageLookupByLibrary.simpleMessage(
+            "Пароль должен быть не короче 8 символов,\n содержать как минимум одну заглавную букву, одну строчную букву,\n одну цифру и один специальный символ."),
         "nameExists":
             MessageLookupByLibrary.simpleMessage("Такое имя уже существет"),
         "new_": MessageLookupByLibrary.simpleMessage("New"),

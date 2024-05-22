@@ -12,17 +12,19 @@ class AccessTokenInterceptors extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    if (await hasNetwork()) {
+    if (await HasNetworkHelper.hasNetwork()) {
       final accessToken = await tokenUseCase.getAccessToken();
       if (accessToken != null) {
         options.headers['Authorization'] = 'Bearer $accessToken';
       }
-      return super.onRequest(
-        options,
-        handler,
-      );
+
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('auth_token');
+      if (token != null) {
+        options.headers['Authorization'] = 'Bearer $token';
+      }
     } else {
-      handler.reject(
+     return handler.reject(
         // reject отклоняет запрос с возвращением результата - ошибки
         ConnectionException(
           requestOptions: options,
@@ -40,15 +42,15 @@ class AccessTokenInterceptors extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    print('ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.path}');
-
     if (err.response?.statusCode == 401) {
       final options = RequestOptions();
       try {
         final TokenDto? newTokens = await tokenUseCase.refreshToken();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
       } catch (e) {
-        print(e);
+        return handler.reject(
+          TokenException(requestOptions: options),
+        );
       }
     }
   }

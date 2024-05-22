@@ -10,13 +10,7 @@ enum SignUpStatus {
 @freezed
 class SignUpState with _$SignUpState {
   const factory SignUpState({
-    @Default(
-      SignUpStatus.loaded,
-    )
-    SignUpStatus status,
-    @Default(
-      {},
-    )
-    Map<InputErrorTypeEnum, InputFieldError> errors,
+    @Default(SignUpStatus.loaded) SignUpStatus status,
+    @Default({}) Map<InputErrorTypeEnum, InputFieldError> errors,
   }) = _SignUpState;
 }

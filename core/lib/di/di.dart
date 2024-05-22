@@ -2,80 +2,74 @@ part of 'di_part.dart';
 
 final injection = GetIt.instance;
 
-final storage = FlutterSecureStorage();
-
-final userUseCase = UserUseCase(
-  authRepository: authRepository,
-  tokenRepository: tokenRepository,
-);
-
-final tokenUseCase = TokenUseCases(
-  tokenRepository: tokenRepository,
-);
-
-final dio = Dio(
-  BaseOptions(
-    baseUrl: ApiConstants.baseUrl,
-  ),
-);
-
-final authRepository = UserSignUpImpl(
-  signInService: UserSignInApi(
-    dio,
-  ),
-  signUpService: UserSignUpApi(
-    dio,
-  ),
-);
-
-final tokenRepository = TokenRepositoryImpl(
-  TokenService(
-    storage: storage,
-  ),
-  UserSignInApi(
-    dio,
-  ),
-);
-
 Future<void> setupDependencies() async {
-  injection.registerLazySingleton<SignInBloc>(
-    () => SignInBloc(
-      userUseCase,
-      storage,
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: ApiConstants.baseUrl,
     ),
   );
 
-  injection.registerLazySingleton<UserSignUpApi>(
-    () => UserSignUpApi(
+  final storage = FlutterSecureStorage();
+
+  final authRepository = UserSignUpImpl(
+    signInService: UserSignInApi(
+      dio,
+    ),
+    signUpService: UserSignUpApi(
       dio,
     ),
   );
-  injection.registerLazySingleton<UserSignInApi>(
-    () => UserSignInApi(
+
+  final tokenRepository = TokenRepositoryImpl(
+    TokenService(
+      storage: storage,
+    ),
+    UserSignInApi(
       dio,
     ),
   );
-  injection.registerLazySingleton<UserUseCase>(
-    () => UserUseCase(
-      authRepository: authRepository,
-      tokenRepository: tokenRepository,
-    ),
+
+  final userUseCase = UserUseCase(
+    authRepository: authRepository,
+    tokenRepository: tokenRepository,
   );
 
-  injection.registerLazySingleton<TokenUseCases>(
-    () => TokenUseCases(
-      tokenRepository: tokenRepository,
-    ),
-  );
-  injection.registerLazySingleton<FlutterSecureStorage>(
-    () => FlutterSecureStorage(),
-  );
-
-  injection.registerLazySingleton<AccessTokenInterceptors>(
-    () => AccessTokenInterceptors(
-      injection<TokenUseCases>(),
-    ),
-  );
+  injection
+    ..registerLazySingleton<SignInBloc>(
+      () => SignInBloc(
+        userUseCase,
+        storage,
+      ),
+    )
+    ..registerLazySingleton<UserSignUpApi>(
+      () => UserSignUpApi(
+        dio,
+      ),
+    )
+    ..registerLazySingleton<UserSignInApi>(
+      () => UserSignInApi(
+        dio,
+      ),
+    )
+    ..registerLazySingleton<UserUseCase>(
+      () => UserUseCase(
+        authRepository: authRepository,
+        tokenRepository: tokenRepository,
+      ),
+    )
+    ..registerLazySingleton<TokenUseCases>(
+      () => TokenUseCases(
+        tokenRepository: tokenRepository,
+      ),
+    )
+    ..registerLazySingleton<FlutterSecureStorage>(
+      () => FlutterSecureStorage(),
+    )
+    ..registerLazySingleton<AccessTokenInterceptors>(
+      () => AccessTokenInterceptors(
+        injection<TokenUseCases>(),
+      ),
+    );
 
   dio.interceptors.add(
     injection<AccessTokenInterceptors>(),

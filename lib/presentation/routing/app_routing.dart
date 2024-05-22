@@ -11,18 +11,20 @@ part 'app_routing.gr.dart';
 
 @AutoRouterConfig()
 class AppRouting extends _$AppRouting {
+  final bool isLoggedIn;
+  AppRouting({required this.isLoggedIn});
   @override
   List<AutoRoute> get routes => [
         AutoRoute(
           page: OnBoardingRoute.page,
-          initial: true,
+          initial: !isLoggedIn,
           path: '/',
         ),
         AutoRoute(page: SignInRoute.page),
         AutoRoute(page: SignUpRoute.page),
         AutoRoute(
           page: MainRoute.page,
-          //initial: true,
+          initial: isLoggedIn,
           path: '/',
           children: [
             AutoRoute(page: GeneralRoute.page),
