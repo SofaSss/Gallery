@@ -10,6 +10,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
+import 'package:gallery/presentation/routing/app_routing.dart';
 import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 
 part 'signin_screen.dart';

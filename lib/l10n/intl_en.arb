@@ -21,5 +21,6 @@
   "incorrectMail": "Почта введена некорректно",
   "incorrectPassword": "Пароль введен неверно",
   "emptyField": "Необходимо заполнить поле",
-  "passwordsNotMath": "Пароли не совпадают"
+  "passwordsNotMath": "Пароли не совпадают",
+  "errorHasOccurred": "Произошла ошибка"
 }

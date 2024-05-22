@@ -28,13 +28,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  bool _isIcon = true;
-
-  void _toggleIcon() {
-    setState(() {
-      _isIcon = !_isIcon;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -209,9 +202,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               );
             case SignUpStatus.loading:
-              return Container(
-                color: AppColors.blue,
-              );
+             context.router.push(const SignInRoute(),);
             case SignUpStatus.toSignUp:
               context.router.push(
                 const SignInRoute(),

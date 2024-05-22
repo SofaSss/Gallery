@@ -279,6 +279,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Произошла ошибка`
+  String get errorHasOccurred {
+    return Intl.message(
+      'Произошла ошибка',
+      name: 'errorHasOccurred',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

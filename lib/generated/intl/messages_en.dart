@@ -32,6 +32,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "emptyField":
             MessageLookupByLibrary.simpleMessage("Необходимо заполнить поле"),
         "error": MessageLookupByLibrary.simpleMessage("Ошибка"),
+        "errorHasOccurred":
+            MessageLookupByLibrary.simpleMessage("Произошла ошибка"),
         "iAlreadyHaveAnAccount":
             MessageLookupByLibrary.simpleMessage("I already have an account"),
         "incorrectMail":

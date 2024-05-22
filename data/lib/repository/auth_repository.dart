@@ -30,8 +30,13 @@ class UserSignUpImpl implements AuthRepository {
     await signUpService.signUp(
       request,
     );
-
-    throw UnimplementedError();
+    return UserSignUpModel(
+      username: request.username,
+      birthday: request.birthday,
+      phone: request.phone,
+      email: request.email,
+      password: request.password,
+    );
   }
 
   @override

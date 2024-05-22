@@ -111,15 +111,16 @@ class _SignInScreenState extends State<SignInScreen> {
                                     password: passwordController.text,
                                   ),
                                 );
-                            print(state.accessToken);
-                            print(state.refreshToken);
                           },
-
                           child: Text(context.localization.signIn),
                         ),
                       ),
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          context.router.push(
+                            const SignUpRoute(),
+                          );
+                        },
                         child: Text(context.localization.signUp),
                       ),
                     ],
@@ -127,10 +128,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               );
             case SignInStatus.failure:
-            case SignInStatus.loading:
-              return const Center(
-                child: CircularProgressIndicator(),
+              return Center(
+                child: Text(context.localization.errorHasOccurred),
               );
+            case SignInStatus.loading:
+              context.router.push(const MainRoute());
           }
           return Container();
         },

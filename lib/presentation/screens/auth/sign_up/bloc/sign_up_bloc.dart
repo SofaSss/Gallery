@@ -43,7 +43,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     );
     emit(
       state.copyWith(
-        status: SignUpStatus.loaded,
+        status: SignUpStatus.loading,
       ),
     );
   }
