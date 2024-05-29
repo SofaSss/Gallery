@@ -40,6 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Почта введена некорректно"),
         "incorrectPassword":
             MessageLookupByLibrary.simpleMessage("Пароль введен неверно"),
+        "loading": MessageLookupByLibrary.simpleMessage("Loading..."),
         "nameExists":
             MessageLookupByLibrary.simpleMessage("Такое имя уже существет"),
         "new_": MessageLookupByLibrary.simpleMessage("New"),
@@ -48,10 +49,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "passwordsNotMath":
             MessageLookupByLibrary.simpleMessage("Пароли не совпадают"),
         "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone number"),
+        "pleaceComeBackLater":
+            MessageLookupByLibrary.simpleMessage("Pleace come back later."),
         "popular": MessageLookupByLibrary.simpleMessage("Popular"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "signIn": MessageLookupByLibrary.simpleMessage("Sign In"),
         "signUp": MessageLookupByLibrary.simpleMessage("Sign Up"),
+        "sorry": MessageLookupByLibrary.simpleMessage("Sorry"),
+        "thereIsNoPictures":
+            MessageLookupByLibrary.simpleMessage("There is no pictures."),
         "userName": MessageLookupByLibrary.simpleMessage("User Name"),
         "welcomeToGallery":
             MessageLookupByLibrary.simpleMessage("Welcome to Gallery!"),

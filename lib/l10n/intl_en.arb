@@ -22,5 +22,9 @@
   "incorrectPassword": "Пароль введен неверно",
   "emptyField": "Необходимо заполнить поле",
   "passwordsNotMath": "Пароли не совпадают",
-  "errorHasOccurred": "Произошла ошибка"
+  "errorHasOccurred": "Произошла ошибка",
+  "sorry": "Sorry",
+  "thereIsNoPictures": "There is no pictures.",
+  "pleaceComeBackLater": "Pleace come back later.",
+  "loading": "Loading..."
 }

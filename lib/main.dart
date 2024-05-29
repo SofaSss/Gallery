@@ -26,8 +26,10 @@ class Gallery extends StatelessWidget {
       ],
       supportedLocales: S.delegate.supportedLocales,
       title: 'Flutter Demo',
+
       theme: AppThemes.lightTheme,
       routerConfig: _appRouter.config(),
     );
+
   }
 }

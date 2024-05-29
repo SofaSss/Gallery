@@ -4,7 +4,7 @@ import '../screens/add_photo/add_photo_part.dart';
 import '../screens/auth/on_boarding/on_boarding_part.dart';
 import '../screens/auth/sign_in/signin_part.dart';
 import '../screens/auth/sign_up/signup_part.dart';
-import '../screens/general_page/general_page_part.dart';
+import '../screens/home_screen/home_screen_part.dart';
 import '../screens/profile/profile_part.dart';
 
 part 'app_routing.gr.dart';
@@ -22,7 +22,6 @@ class AppRouting extends _$AppRouting {
         AutoRoute(page: SignUpRoute.page),
         AutoRoute(
           page: MainRoute.page,
-          //initial: true,
           path: '/',
           children: [
             AutoRoute(page: GeneralRoute.page),

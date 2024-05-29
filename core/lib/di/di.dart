@@ -9,6 +9,10 @@ final userUseCase = UserUseCase(
   tokenRepository: tokenRepository,
 );
 
+final photoUseCase = PhotoUseCase(
+  photoRepository: photoRepository,
+);
+
 final tokenUseCase = TokenUseCases(
   tokenRepository: tokenRepository,
 );
@@ -33,6 +37,12 @@ final tokenRepository = TokenRepositoryImpl(
     storage: storage,
   ),
   UserSignInApi(
+    dio,
+  ),
+);
+
+final photoRepository = PhotoRepositoryImpl(
+  photosApi: PhotosApi(
     dio,
   ),
 );
@@ -67,6 +77,13 @@ Future<void> setupDependencies() async {
       tokenRepository: tokenRepository,
     ),
   );
+
+  injection.registerLazySingleton(
+    () => PhotoUseCase(
+      photoRepository: photoRepository,
+    ),
+  );
+
   injection.registerLazySingleton<FlutterSecureStorage>(
     () => FlutterSecureStorage(),
   );

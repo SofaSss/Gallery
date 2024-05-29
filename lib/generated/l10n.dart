@@ -289,6 +289,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Sorry`
+  String get sorry {
+    return Intl.message(
+      'Sorry',
+      name: 'sorry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `There is no pictures.`
+  String get thereIsNoPictures {
+    return Intl.message(
+      'There is no pictures.',
+      name: 'thereIsNoPictures',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pleace come back later.`
+  String get pleaceComeBackLater {
+    return Intl.message(
+      'Pleace come back later.',
+      name: 'pleaceComeBackLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading...`
+  String get loading {
+    return Intl.message(
+      'Loading...',
+      name: 'loading',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

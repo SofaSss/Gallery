@@ -132,7 +132,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 child: Text(context.localization.errorHasOccurred),
               );
             case SignInStatus.loading:
-              context.router.push(const MainRoute());
+              context.router.replace(const MainRoute());
           }
           return Container();
         },

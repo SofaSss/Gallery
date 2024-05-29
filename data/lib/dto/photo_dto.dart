@@ -1,0 +1,38 @@
+part of '../data.dart';
+
+@freezed
+class PhotoDto with _$PhotoDto {
+  const factory PhotoDto({
+    int? id,
+    String? name,
+    DateTime? dateCreate,
+    String? description,
+    @JsonKey(
+      name: 'new',
+    )
+    bool? new_,
+    bool? popular,
+    ImageDto? image,
+    String? user,
+  }) = _PhotoDto;
+
+  factory PhotoDto.fromJson(
+    Map<String, Object?> json,
+  ) =>
+      _$PhotoDtoFromJson(
+        json,
+      );
+
+  const PhotoDto._();
+
+  PhotoModel toModel() => PhotoModel(
+        id: id,
+        name: name,
+        dateCreate: dateCreate,
+        description: description,
+        photosDtoNew: new_,
+        popular: popular,
+        image: image?.toImageModel(),
+        user: user,
+      );
+}

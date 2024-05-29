@@ -1,9 +1,12 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:core/di/di_part.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gallery/presentation/resources/theme_resources/app_constants.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/routing/app_routing.dart';
+import 'package:gallery/presentation/screens/input_images_widget/input_images_part.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -28,35 +31,46 @@ class _MainScreenState extends State<MainScreen> {
       ),
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
-        return Scaffold(
-          body: child,
-          bottomNavigationBar: BottomNavigationBar(
-            selectedIconTheme: const IconThemeData(
-              color: AppColors.main,
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<NewScreenBloc>(
+              create: (_) => NewScreenBloc(
+                injection(),
+
+              )
+                //..add(NewScreenEvent.loadNewImages(newPhoto: true, popularPhoto: true)),
             ),
-            unselectedIconTheme: const IconThemeData(
-              color: AppColors.blue,
+          ],
+          child: Scaffold(
+            body: child,
+            bottomNavigationBar: BottomNavigationBar(
+              selectedIconTheme: const IconThemeData(
+                color: AppColors.main,
+              ),
+              unselectedIconTheme: const IconThemeData(
+                color: AppColors.blue,
+              ),
+              currentIndex: tabsRouter.activeIndex,
+              onTap: (index) {
+                tabsRouter.setActiveIndex(
+                  index,
+                );
+              },
+              items: [
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(AppIcons.home),
+                  label: AppConstants.empty,
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(AppIcons.camera),
+                  label: AppConstants.empty,
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(AppIcons.profile),
+                  label: AppConstants.empty,
+                ),
+              ],
             ),
-            currentIndex: tabsRouter.activeIndex,
-            onTap: (index) {
-              tabsRouter.setActiveIndex(
-                index,
-              );
-            },
-            items: [
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(AppIcons.home),
-                label: AppConstants.empty,
-              ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(AppIcons.camera),
-                label: AppConstants.empty,
-              ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(AppIcons.profile),
-                label: AppConstants.empty,
-              ),
-            ],
           ),
         );
       },
