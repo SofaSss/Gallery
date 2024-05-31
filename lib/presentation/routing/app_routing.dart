@@ -24,7 +24,7 @@ class AppRouting extends _$AppRouting {
           page: MainRoute.page,
           path: '/',
           children: [
-            AutoRoute(page: GeneralRoute.page),
+            AutoRoute(page: HomeRoute.page),
             AutoRoute(page: AddPhotoRoute.page),
             AutoRoute(page: ProfileRoute.page),
           ],

@@ -21,7 +21,7 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     return AutoTabsRouter(
       routes: const [
-        GeneralRoute(),
+        HomeRoute(),
         AddPhotoRoute(),
         ProfileRoute(),
       ],
@@ -33,8 +33,8 @@ class _MainScreenState extends State<MainScreen> {
         final tabsRouter = AutoTabsRouter.of(context);
         return MultiBlocProvider(
           providers: [
-            BlocProvider<NewScreenBloc>(
-              create: (_) => NewScreenBloc(
+            BlocProvider<InputImagesBloc>(
+              create: (_) => InputImagesBloc(
                 injection(),
 
               )

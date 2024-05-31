@@ -21,7 +21,7 @@ abstract class _$AppRouting extends RootStackRouter {
         child: const AddPhotoScreen(),
       );
     },
-    GeneralRoute.name: (routeData) {
+    HomeRoute.name: (routeData) {
       return AutoRoutePage<dynamic>(
         routeData: routeData,
         child: const HomeScreen(),
@@ -76,14 +76,14 @@ class AddPhotoRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [HomeScreen]
-class GeneralRoute extends PageRouteInfo<void> {
-  const GeneralRoute({List<PageRouteInfo>? children})
+class HomeRoute extends PageRouteInfo<void> {
+  const HomeRoute({List<PageRouteInfo>? children})
       : super(
-          GeneralRoute.name,
+          HomeRoute.name,
           initialChildren: children,
         );
 
-  static const String name = 'GeneralRoute';
+  static const String name = 'HomeRoute';
 
   static const PageInfo<void> page = PageInfo<void>(name);
 }

@@ -46,3 +46,4 @@ app.*.map.json
 *.mappr.dart
 *.freezed.dart
 *.gr.dart
+

@@ -7,6 +7,8 @@ import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/screens/input_images_widget/input_images_part.dart';
 
+import '../helpers/helpers.dart';
+
 part 'base_tab_bar.dart';
 
 part 'base_text_field.dart';

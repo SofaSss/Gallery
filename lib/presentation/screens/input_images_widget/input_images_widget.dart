@@ -3,12 +3,12 @@ part of 'input_images_part.dart';
 class InputImagesWidget extends StatefulWidget {
   const InputImagesWidget({
     super.key,
-    required this.newPhoto_,
-    required this.popularPhoto,
+    required this.bloc, required this.searchController,
   });
 
-  final bool newPhoto_;
-  final bool popularPhoto;
+  final InputImagesBloc bloc;
+  final TextEditingController searchController;
+
 
   @override
   State<InputImagesWidget> createState() => _NewScreenState();
@@ -17,91 +17,88 @@ class InputImagesWidget extends StatefulWidget {
 class _NewScreenState extends State<InputImagesWidget> {
   final scrollController = ScrollController();
 
-  NewScreenBloc getBloc() {
-    return BlocProvider.of<NewScreenBloc>(context);
-  }
-
   @override
   void initState() {
     super.initState();
     scrollController.addListener(_onScroll);
-    getBloc().add(
-      NewScreenEvent.loadNewImages(
-        newPhoto: widget.newPhoto_,
-        popularPhoto: widget.popularPhoto,
-      ),
-    );
+    widget.bloc;
   }
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: () async {
-        context.read<NewScreenBloc>().add(
-              const NewScreenEvent.loadNewImages(
+    return BlocBuilder<InputImagesBloc, InputImagesState>(
+      bloc: widget.bloc,
+      builder: (context, state) {
+        return RefreshIndicator(
+          onRefresh: () async {
+            widget.searchController.clear();
+            widget.bloc.add(
+              const InputImagesEvent.loadNewImages(
                 refresh: true,
+                search: null,
               ),
             );
-      },
-      color: AppColors.gray,
-      strokeWidth: 1.5,
-      child: SingleChildScrollView(
-        controller: scrollController,
-        child: BlocBuilder<NewScreenBloc, InputImagesWidgetState>(builder: (context, state) {
-          return Column(
-            children: [
-              if (state.status == NewScreenStatus.loaded || state.status == NewScreenStatus.isFetching) ...[
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: state.images.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 1,
-                  ),
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(3.0),
-                          child: Card(
-                            photoModel: state.images[index],
+          },
+          color: AppColors.gray,
+          strokeWidth: 1.5,
+          child: SingleChildScrollView(
+            controller: scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              children: [
+                if (state.status == NewScreenStatus.loaded || state.status == NewScreenStatus.isFetching) ...[
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: state.images.length,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 1,
+                    ),
+                    itemBuilder: (context, index) {
+                      return Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(3.0),
+                            child: Card(
+                              photoModel: state.images[index],
+                            ),
                           ),
+                        ],
+                      );
+                    },
+                  ),
+                  if (!state.hasReachedEnd) ...[
+                    const BaseCircularProgressIndicator(),
+                  ],
+                ],
+                if (state.status == NewScreenStatus.failure) ...[
+                  const FailureWidget(),
+                ],
+                if (state.status == NewScreenStatus.loading) ...[
+                  Column(
+                    children: [
+                      const Center(
+                        child: SizedBox(
+                          height: 24,
+                          width: 24,
+                          child: BaseCircularProgressIndicator(),
                         ),
-                      ],
-                    );
-                  },
-                ),
-                if (!state.hasReachedEnd) ...[
-                  const BaseCircularProgressIndicator(),
+                      ),
+                      Text(
+                        context.localization.loading,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      )
+                    ],
+                  ),
                 ],
               ],
-              if (state.status == NewScreenStatus.failure) ...[
-                const FailureWidget(),
-              ],
-              if (state.status == NewScreenStatus.loading) ...[
-                Column(
-                  children: [
-                    const Center(
-                      child: SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: BaseCircularProgressIndicator(),
-                      ),
-                    ),
-                    Text(
-                      context.localization.loading,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    )
-                  ],
-                ),
-              ],
-            ],
-          );
-        }),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -115,11 +112,8 @@ class _NewScreenState extends State<InputImagesWidget> {
 
   void _onScroll() {
     if (_isBottom) {
-      getBloc().add(
-        NewScreenEvent.loadNewImages(
-          newPhoto: widget.newPhoto_,
-          popularPhoto: widget.popularPhoto,
-        ),
+      widget.bloc.add(
+        const InputImagesEvent.loadNewImages(),
       );
     }
   }

@@ -27,8 +27,14 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
   }
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewScreenBloc, InputImagesWidgetState>(
+    return BlocBuilder<InputImagesBloc, InputImagesState>(
       builder: (context, state) {
         return SizedBox(
           width: (MediaQuery.of(context).size.width / 2) - 20,
@@ -40,31 +46,32 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
               width: (MediaQuery.of(context).size.width / 2) - 20,
               height: (MediaQuery.of(context).size.width / 2) - 20,
               fit: BoxFit.cover,
+              errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                return Container(
+                  color: AppColors.gray,
+                  child: Center(
+                    child: SvgPicture.asset(
+                      AppIcons.failureLogo,
+                     // color: AppColors.gray,
+                      colorFilter: const ColorFilter.mode(AppColors.gray, BlendMode.color),
+                    ),
+                  ),
+                );
+              },
               loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
-                  return Container(
-                    decoration: const BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.grayLight,
-                          blurRadius: 5,
-                          offset: Offset(7, 7),
-                        ),
-                      ],
-                    ),
-                  child: child,
-                  );
+                  return child;
                 } else {
                   return AnimatedBuilder(
                     animation: _animation,
                     builder: (BuildContext context, Widget? child) {
-                      return  Container(
+                      return Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.bottomLeft,
                             end: Alignment.topRight,
                             colors: const [
-                              AppColors.grayLight,
+                              AppColors.gray,
                               AppColors.white,
                             ],
                             stops: [_controller.value, _controller.value + 1],

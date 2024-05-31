@@ -5,10 +5,15 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
     super.key,
     this.isFocused = false,
     required this.searchController,
+    required this.bloc,
+    //required this.popularBloc,
   });
 
   final TextEditingController searchController;
   final bool isFocused;
+  final InputImagesBloc bloc;
+
+  //final InputImagesBloc popularBloc;
 
   @override
   State<SearchAppBar> createState() => _SearchAppBarState();
@@ -19,7 +24,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
 
 class _SearchAppBarState extends State<SearchAppBar> {
   late FocusNode myFocusNode;
-
+  final _debouncer = Debouncer(milliseconds: 500);
   late bool _isFocused = widget.isFocused;
 
   @override
@@ -27,9 +32,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
     super.initState();
     myFocusNode = FocusNode()
       ..addListener(
-        () {
-
-        },
+        () {},
       );
   }
 
@@ -41,7 +44,8 @@ class _SearchAppBarState extends State<SearchAppBar> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<NewScreenBloc, InputImagesWidgetState>(
+    return BlocBuilder<InputImagesBloc, InputImagesState>(
+      bloc: widget.bloc,
       builder: (context, state) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -66,16 +70,9 @@ class _SearchAppBarState extends State<SearchAppBar> {
                     onPressed: () {
                       setState(() {
                         _isFocused = false;
-                        widget.searchController.clear(); // Очистка текста в поле поиска
+                        widget.searchController.clear();
                       });
                       myFocusNode.unfocus();
-                      // BlocProvider.of<NewScreenBloc>(context).add(
-                      //   NewScreenEvent.loadNewImages(
-                      //     newPhoto: true,
-                      //     popularPhoto: true,
-                      //     search: '', // Передаем пустую строку для очистки результатов
-                      //   ),
-                      // );
                     },
                   )
                 : null,
@@ -90,22 +87,30 @@ class _SearchAppBarState extends State<SearchAppBar> {
                 fontWeight: FontWeight.w400,
                 fontSize: 17,
               ),
-              onChanged: (String value) {
-                BlocProvider.of<NewScreenBloc>(context).add(
-                  NewScreenEvent.loadNewImages(
+              onChanged: (String value) async {
+                await Future.delayed(
+                  const Duration(microseconds: 500),
+                );
+                _debouncer.run(() => widget.bloc.add(
+                      InputImagesEvent.loadNewImages(
+                        search: value,
+                        refresh: true,
+                      ),
+                    ));
+              },
+              onSubmitted: (String value) async {
+                await Future.delayed(
+                  const Duration(microseconds: 500),
+                );
+                widget.bloc.add(
+                  InputImagesEvent.loadNewImages(
                     search: value,
-                    //  refresh: true,
+                    refresh: true,
                   ),
                 );
+                widget.searchController.clear();
               },
-              onSubmitted: (String value) {
-                BlocProvider.of<NewScreenBloc>(context).add(
-                  NewScreenEvent.loadNewImages(
-                    search: value,
-                    //  refresh: true,
-                  ),
-                );
-              },
+
             ),
           ),
         );

@@ -9,13 +9,15 @@ enum NewScreenStatus {
 }
 
 @freezed
-class InputImagesWidgetState with _$NewScreenState {
-  const factory InputImagesWidgetState({
+class InputImagesState with _$InputImagesState {
+  const factory InputImagesState({
     @Default(NewScreenStatus.loaded) NewScreenStatus status,
     @Default([]) List<PhotoModel> images,
     @Default(false) stopPagination,
-    @Default('') String search,
     @Default(false) bool hasReachedEnd,
+    @Default(false) bool? newPhotos,
+    @Default(false) bool? popularPhotos,
+    String? search,
     int? page,
-  }) = _NewScreen;
+  }) = _InputImages;
 }

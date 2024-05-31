@@ -15,11 +15,11 @@ part 'input_images_widget.dart';
 
 part 'widgets/card.dart';
 
-part 'bloc/new_screen_bloc.dart';
+part 'bloc/input_images_bloc.dart';
 
-part 'bloc/new_screen_event.dart';
+part 'bloc/input_images_event.dart';
 
-part 'bloc/new_screen_state.dart';
+part 'bloc/input_images_state.dart';
 
 part 'input_images_part.freezed.dart';
 
