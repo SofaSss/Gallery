@@ -14,11 +14,11 @@ part 'app_routing.gr.dart';
 class AppRouting extends _$AppRouting {
   @override
   List<AutoRoute> get routes => [
-        // AutoRoute(
-        //   page: InitialRoute.page,
-        //   initial: true,
-        //   path: '/',
-        // ),
+        AutoRoute(
+          page: InitialRoute.page,
+          initial: true,
+          path: '/',
+        ),
         AutoRoute(
           page: OnBoardingRoute.page,
           path: '/',
