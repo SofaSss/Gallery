@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:gallery/presentation/helpers/helpers.dart';
 import 'package:gallery/presentation/resources/enums.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/di/di_part.dart';
 import 'package:domain/usecases/usecases_part.dart';

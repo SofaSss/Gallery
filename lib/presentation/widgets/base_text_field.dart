@@ -69,7 +69,8 @@ class _BaseTextFieldState extends State<BaseTextField> {
             child: IconButton(
               icon: SvgPicture.asset(
                 widget.icon ?? (obscureText ? AppIcons.eyeOff : AppIcons.eyeOn),
-                color: getSuffixIconColor(),
+                colorFilter:  ColorFilter.mode(getSuffixIconColor(), BlendMode.srcIn),
+
               ),
               onPressed: () {
                 if (widget.icon == null) {

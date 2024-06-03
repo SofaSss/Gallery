@@ -28,7 +28,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-
   @override
   Widget build(BuildContext context) {
     final locale = context.localization;
@@ -45,8 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             children: [
               SvgPicture.asset(
                 AppIcons.back,
-                // colorFilter: ColorFilter.mode(AppColors.blue,  srcOut),
-                color: AppColors.blue,
+                colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
                 // colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.color),
               ),
               TextButton(
@@ -202,7 +200,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               );
             case SignUpStatus.loading:
-             context.router.push(const SignInRoute(),);
+              context.router.push(
+                const SignInRoute(),
+              );
             case SignUpStatus.toSignUp:
               context.router.push(
                 const SignInRoute(),

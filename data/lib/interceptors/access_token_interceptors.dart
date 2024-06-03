@@ -14,15 +14,12 @@ class AccessTokenInterceptors extends Interceptor {
   ) async {
     if (await HasNetworkHelper.hasNetwork()) {
       final accessToken = await tokenUseCase.getAccessToken();
+      print(accessToken);
       if (accessToken != null) {
         options.headers['Authorization'] = 'Bearer $accessToken';
       }
 
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString('auth_token');
-      if (token != null) {
-        options.headers['Authorization'] = 'Bearer $token';
-      }
+
     } else {
      return handler.reject(
         // reject отклоняет запрос с возвращением результата - ошибки

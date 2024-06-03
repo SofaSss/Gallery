@@ -26,12 +26,12 @@ class TokenRepositoryImpl implements TokenRepository {
 
   @override
   Future<String?> getAccessToken() async {
-    await service.getAccessToken();
+   return await service.getAccessToken();
   }
 
   @override
   Future<String?> getRefreshToken() async {
-    await service.getRefreshToken();
+  return  await service.getRefreshToken();
   }
 
   @override

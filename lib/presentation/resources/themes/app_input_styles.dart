@@ -15,6 +15,10 @@ class AppInputStyles {
       borderSide: const BorderSide(width: 1, color: AppColors.errorRed),
       borderRadius: BorderRadius.circular(10),
     ),
+    focusedErrorBorder: OutlineInputBorder(
+      borderSide: const BorderSide(width: 1, color: AppColors.errorRed),
+      borderRadius: BorderRadius.circular(10),
+    ),
     disabledBorder: OutlineInputBorder(
       borderSide: const BorderSide(width: 1, color: AppColors.grayLight),
       borderRadius: BorderRadius.circular(10),

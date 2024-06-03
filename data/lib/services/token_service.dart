@@ -18,16 +18,17 @@ class TokenService {
       key: 'refreshToken',
       value: tokenDto.refreshToken,
     );
+    return tokenDto;
   }
 
   Future<String?> getAccessToken() async {
-    await storage.read(
+    return await storage.read(
       key: 'accessToken',
     );
   }
 
   Future<String?> getRefreshToken() async {
-    await storage.read(
+   return await  storage.read(
       key: 'refreshToken',
     );
   }

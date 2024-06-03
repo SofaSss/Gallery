@@ -10,7 +10,6 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:domain/usecases/usecases_part.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 part 'data.g.dart';
 

@@ -1,4 +1,3 @@
-import 'package:data/data.dart';
 import 'package:flutter/material.dart';
 import 'package:gallery/presentation/resources/themes/themes_part.dart';
 import 'package:gallery/presentation/routing/app_routing.dart';
@@ -10,16 +9,12 @@ void main() async {
   await setupDependencies();
   WidgetsFlutterBinding.ensureInitialized();
 
-  final token = await TokenHelper.getToken();
-
-  runApp(Gallery(isLoggedIn: token != null));
+  runApp(const Gallery());
 }
 
 class Gallery extends StatefulWidget {
-  final bool? isLoggedIn;
   const Gallery({
     super.key,
-    this.isLoggedIn ,
   });
 
   @override
@@ -32,7 +27,7 @@ class _GalleryState extends State<Gallery> {
   @override
   void initState() {
     super.initState();
-    _appRouter = AppRouting(isLoggedIn: widget.isLoggedIn!);
+    _appRouter = AppRouting();
   }
 
   @override
@@ -48,9 +43,6 @@ class _GalleryState extends State<Gallery> {
       title: 'Flutter Demo',
       theme: AppThemes.lightTheme,
       routerConfig: _appRouter.config(),
-
     );
   }
 }
-
-

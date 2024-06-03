@@ -15,11 +15,11 @@ class ValidationHelper {
   static Map<InputErrorTypeEnum, InputFieldError> validatePhone({
     required String phone,
   }) {
-    // final phoneRegExp = RegExp(r'\+\7\s\(\d{3}\)\s\d{3}\-\d{2}\-\d{2}');
-    // bool isPhoneValid = phoneRegExp.hasMatch(phone);
-    // if (!isPhoneValid && phone.isNotEmpty) {
-    //   return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
-    // } else
+    final phoneRegExp = RegExp(r'^\+\d\s\(\d{3}\)\s\d{3}-\d{2}-\d{2}$');
+    bool isPhoneValid = phoneRegExp.hasMatch(phone);
+    if (!isPhoneValid && phone.isNotEmpty) {
+      return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
+    } else
       if (phone.isEmpty) {
       return {InputErrorTypeEnum.phone: InputFieldError.emptyField};
     }

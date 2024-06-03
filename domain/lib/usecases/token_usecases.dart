@@ -13,6 +13,7 @@ class TokenUseCases {
     await tokenRepository.refreshToken(
       refreshToken: refreshToken,
     );
+    return TokenDto(refreshToken: refreshToken, accessToken: ' ');
   }
 
   Future<String?> getAccessToken() async {
@@ -23,7 +24,7 @@ class TokenUseCases {
     return await tokenRepository.getRefreshToken();
   }
 
-  Future<TokenDto?> saveTokens(
+  Future<void> saveTokens(
     String accessToken,
     String refreshToken,
   ) async {
@@ -51,5 +52,6 @@ class TokenUseCases {
         );
       }
     }
+    return null;
   }
 }

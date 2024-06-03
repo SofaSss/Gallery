@@ -9,57 +9,55 @@ Future<void> setupDependencies() async {
     ),
   );
 
-  final storage = FlutterSecureStorage();
-
-  final authRepository = UserSignUpImpl(
-    signInService: UserSignInApi(
-      dio,
-    ),
-    signUpService: UserSignUpApi(
-      dio,
-    ),
-  );
-
-  final tokenRepository = TokenRepositoryImpl(
-    TokenService(
-      storage: storage,
-    ),
-    UserSignInApi(
-      dio,
-    ),
-  );
-
-  final userUseCase = UserUseCase(
-    authRepository: authRepository,
-    tokenRepository: tokenRepository,
-  );
-
   injection
-    ..registerLazySingleton<SignInBloc>(
-      () => SignInBloc(
-        userUseCase,
-        storage,
-      ),
-    )
-    ..registerLazySingleton<UserSignUpApi>(
-      () => UserSignUpApi(
-        dio,
-      ),
-    )
-    ..registerLazySingleton<UserSignInApi>(
-      () => UserSignInApi(
-        dio,
+
+    ..registerLazySingleton<Dio>(
+      () => Dio(
+        BaseOptions(
+          baseUrl: ApiConstants.baseUrl,
+        ),
       ),
     )
     ..registerLazySingleton<UserUseCase>(
       () => UserUseCase(
-        authRepository: authRepository,
-        tokenRepository: tokenRepository,
+        authRepository: injection(),
+        tokenRepository: injection(),
+      ),
+    )
+    ..registerLazySingleton<TokenRepository>(
+      () => TokenRepositoryImpl(
+        TokenService(
+          storage: injection(),
+        ),
+        UserSignInApi(
+          dio,
+        ),
+      ),
+    )
+    ..registerLazySingleton<AuthRepository>(
+      () => UserSignUpImpl(
+        signInService: UserSignInApi(
+          dio,
+        ),
+        signUpService: UserSignUpApi(
+          dio,
+        ),
+      ),
+    )
+
+    ..registerLazySingleton<UserSignUpApi>(
+      () => UserSignUpApi(
+        injection(),
+      ),
+    )
+    ..registerLazySingleton<UserSignInApi>(
+      () => UserSignInApi(
+        injection(),
       ),
     )
     ..registerLazySingleton<TokenUseCases>(
       () => TokenUseCases(
-        tokenRepository: tokenRepository,
+        tokenRepository: injection(),
       ),
     )
     ..registerLazySingleton<FlutterSecureStorage>(

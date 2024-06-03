@@ -22,21 +22,10 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
 class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  late bool _rememberMe;
 
   @override
   void initState() {
     super.initState();
-    _loadPreferences();
-  }
-
-  void _loadPreferences() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      emailController.text = prefs.getString('username') ?? '';
-      passwordController.text = prefs.getString('password') ?? '';
-      _rememberMe = prefs.getBool('rememberMe') ?? false;
-    });
   }
 
   @override
@@ -55,8 +44,7 @@ class _SignInScreenState extends State<SignInScreen> {
             children: [
               SvgPicture.asset(
                 AppIcons.back,
-                color: AppColors.blue,
-                // colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.lighten),
+                colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
               ),
               TextButton(
                 onPressed: () {
@@ -115,27 +103,23 @@ class _SignInScreenState extends State<SignInScreen> {
                         errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
                       ),
                       BaseTextField(
-                        tint: context.localization.password,
-                        controller: passwordController,
                         errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
+                        controller: passwordController,
+                        tint: context.localization.password,
+                        obscureText: true,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
                           top: 50,
                         ),
                         child: ElevatedButton(
-                          onPressed: () async{
+                          onPressed: () async {
                             context.read<SignInBloc>().add(
                                   SignInEvent.signIn(
                                     email: emailController.text,
                                     password: passwordController.text,
                                   ),
                                 );
-                            _rememberMe = true;
-                            final prefs = await SharedPreferences.getInstance();
-                            prefs.setString('username', emailController.text);
-                            prefs.setString('password', passwordController.text);
-                            prefs.setBool('rememberMe', _rememberMe);
                           },
                           child: Text(context.localization.signIn),
                         ),
@@ -157,7 +141,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 child: Text(context.localization.errorHasOccurred),
               );
             case SignInStatus.loading:
-              context.router.push(const MainRoute());
+              context.router.replaceAll(
+                [
+                  const MainRoute(),
+                ],
+              );
           }
           return Container();
         },
