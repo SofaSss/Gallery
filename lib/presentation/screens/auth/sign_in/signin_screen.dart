@@ -68,7 +68,16 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         ),
       ),
-      body: BlocBuilder<SignInBloc, SignInState>(
+      body: BlocConsumer<SignInBloc, SignInState>(
+        listener: (context, state) {
+          if (state.status == SignInStatus.success) {
+            context.router.replaceAll(
+              [
+                const MainRoute(),
+              ],
+            );
+          }
+        },
         builder: (context, state) {
           switch (state.status) {
             case SignInStatus.loaded:
@@ -116,8 +125,8 @@ class _SignInScreenState extends State<SignInScreen> {
                           onPressed: () async {
                             context.read<SignInBloc>().add(
                                   SignInEvent.signIn(
-                                    email: emailController.text,
-                                    password: passwordController.text,
+                                    email: emailController.text.trim(),
+                                    password: passwordController.text.trim(),
                                   ),
                                 );
                           },
@@ -140,11 +149,13 @@ class _SignInScreenState extends State<SignInScreen> {
               return Center(
                 child: Text(context.localization.errorHasOccurred),
               );
-            case SignInStatus.loading:
-              context.router.replaceAll(
-                [
-                  const MainRoute(),
-                ],
+            default:
+              return const Center(
+                child: SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(),
+                ),
               );
           }
           return Container();

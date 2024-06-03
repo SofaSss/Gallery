@@ -4,6 +4,7 @@ enum SignInStatus {
   loading,
   loaded,
   failure,
+  success,
 }
 
 @freezed

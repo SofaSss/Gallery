@@ -3,7 +3,7 @@ part of '../signup_part.dart';
 enum SignUpStatus {
   loading,
   loaded,
-  toSignUp,
+  toSignIn,
   failure,
 }
 

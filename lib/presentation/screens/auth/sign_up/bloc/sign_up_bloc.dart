@@ -30,6 +30,12 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       );
     }
 
+    emit(
+      state.copyWith(
+        status: SignUpStatus.loading,
+      ),
+    );
+
     await userUseCase.signUp(
       userName: event.userName,
       birthday: event.birthday!,
@@ -37,9 +43,10 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       email: event.email,
       password: event.password,
     );
+
     emit(
       state.copyWith(
-        status: SignUpStatus.loading,
+        status: SignUpStatus.toSignIn,
       ),
     );
   }

@@ -175,12 +175,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           onPressed: () {
                             context.read<SignUpBloc>().add(
                                   SignUpEvent.signUp(
-                                    userName: userNameController.text,
+                                    userName: userNameController.text.trim(),
                                     birthday: selectedDate,
-                                    phone: phoneNumberController.text,
-                                    email: emailController.text,
-                                    password: passwordController.text,
-                                    confirmPassword: confirmPasswordController.text,
+                                    phone: phoneNumberController.text.trim(),
+                                    email: emailController.text.trim(),
+                                    password: passwordController.text.trim(),
+                                    confirmPassword: confirmPasswordController.text.trim(),
                                   ),
                                 );
                           },
@@ -200,10 +200,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               );
             case SignUpStatus.loading:
-              context.router.push(
-                const SignInRoute(),
+              return const Center(
+                child: SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(),
+                ),
               );
-            case SignUpStatus.toSignUp:
+
+            case SignUpStatus.toSignIn:
               context.router.push(
                 const SignInRoute(),
               );
