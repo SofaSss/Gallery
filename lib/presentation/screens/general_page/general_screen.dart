@@ -79,22 +79,10 @@ class _GeneralScreenState extends State<GeneralScreen> {
               ),
               BaseTextField(
                 tint: 'tint',
-                icon: SvgPicture.asset(AppIcons.person),
+                icon: AppIcons.phone,
                 enabled: true,
-                hasError: false,
               ),
-              const BaseTextField(
-                tint: 'tint',
-                icon: Icon(Icons.coffee),
-                enabled: false,
-                hasError: false,
-              ),
-              const BaseTextField(
-                tint: 'tint',
-                icon: Icon(Icons.coffee),
-                enabled: true,
-                hasError: true,
-              ),
+
             ],
           ),
         ),

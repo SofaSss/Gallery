@@ -1,55 +1,94 @@
 part of 'base_widgets_part.dart';
 
 class BaseTextField extends StatefulWidget {
-  const BaseTextField(
-      {super.key,
-      required this.tint,
-      required this.icon,
-      required this.enabled,
-      this.errorText = AppConstants.error,
-      required this.hasError,
-      this.controller});
+  const BaseTextField({
+    super.key,
+    required this.tint,
+    this.enabled = true,
+    this.errorText,
+    this.controller,
+    this.onTap,
+    this.obscureText = false,
+    this.keyboardType,
+    this.inputFormatters,
+    this.icon,
+  });
 
   final String tint;
-  final Widget icon;
+  final String? icon;
   final bool enabled;
-  final String errorText;
-  final bool hasError;
+  final bool obscureText;
+  final String? errorText;
   final TextEditingController? controller;
+  final VoidCallback? onTap;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<BaseTextField> createState() => _BaseTextFieldState();
 }
 
 class _BaseTextFieldState extends State<BaseTextField> {
+  late bool obscureText = widget.obscureText;
+
   Color getSuffixIconColor() {
-    if (widget.enabled == true && widget.hasError == false) {
-      return AppColors.gray;
-    } else if (widget.enabled == false && widget.hasError == false) {
-      return AppColors.grayLight;
-    } else {
+    if (widget.errorText != null) {
       return AppColors.errorRed;
     }
+    if (widget.enabled == false) {
+      return AppColors.grayLight;
+    }
+    return AppColors.gray;
+  }
+
+  Color getTextColor() {
+    if (widget.enabled == false) {
+      return AppColors.grayLight;
+    }
+    return AppColors.black;
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
       child: TextField(
+        inputFormatters: widget.inputFormatters,
+        keyboardType: widget.keyboardType,
+        obscureText: obscureText,
         controller: widget.controller,
         enabled: widget.enabled,
+        style: TextStyle(
+          color: getTextColor(),
+        ),
         decoration: InputDecoration(
           labelText: widget.tint,
-          errorText: (widget.hasError) ? widget.errorText : null,
+          errorText: widget.errorText,
           suffixIcon: Padding(
             padding: const EdgeInsetsDirectional.only(end: 10),
-            child: widget.icon,
+            child: IconButton(
+              icon: SvgPicture.asset(
+                widget.icon ?? (obscureText ? AppIcons.eyeOff : AppIcons.eyeOn),
+                colorFilter:  ColorFilter.mode(getSuffixIconColor(), BlendMode.srcIn),
+
+              ),
+              onPressed: () {
+                if (widget.icon == null) {
+                  setState(
+                    () {
+                      obscureText = !obscureText;
+                    },
+                  );
+                }
+              },
+            ),
           ),
-          suffixIconColor: getSuffixIconColor(),
-          suffixIconConstraints:
-              const BoxConstraints(minWidth: 22, minHeight: 22),
+          suffixIconConstraints: const BoxConstraints(
+            minWidth: 22,
+            minHeight: 22,
+          ),
         ),
+        onTap: widget.onTap,
       ),
     );
   }
