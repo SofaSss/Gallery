@@ -10,10 +10,10 @@ class TokenUseCases {
   Future<TokenDto?> refreshAccessToken({
     required String refreshToken,
   }) async {
-    await tokenRepository.refreshToken(
+  final request = await tokenRepository.refreshToken(
       refreshToken: refreshToken,
     );
-    return TokenDto(refreshToken: refreshToken, accessToken: ' ');
+    return TokenDto(refreshToken: request!.refreshToken, accessToken: request.accessToken);
   }
 
   Future<String?> getAccessToken() async {
