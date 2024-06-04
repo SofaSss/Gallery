@@ -31,6 +31,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
       builder: (context, state) {
         return RefreshIndicator(
           onRefresh: () async {
+            FocusScope.of(context).unfocus();
             widget.searchController.clear();
             widget.bloc.add(
               const OutputImagesEvent.loadNewImages(
@@ -85,8 +86,8 @@ class _NewScreenState extends State<OutputImagesWidget> {
                       ),
                       const Center(
                         child: SizedBox(
-                          height: 24,
-                          width: 24,
+                          height: 40,
+                          width: 40,
                           child: BaseCircularProgressIndicator(),
                         ),
                       ),

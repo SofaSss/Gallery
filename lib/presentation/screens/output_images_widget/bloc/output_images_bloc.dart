@@ -25,7 +25,7 @@ class InputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
         );
       }
 
-      if(page == 1){
+      if (page == 1) {
         emit(
           state.copyWith(
             status: OutputImagesStatus.loading,
@@ -57,7 +57,7 @@ class InputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
       );
       emit(
         state.copyWith(
-          status: OutputImagesStatus.isFetching ,
+          status: OutputImagesStatus.isFetching,
         ),
       );
 

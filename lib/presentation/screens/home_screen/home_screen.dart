@@ -13,20 +13,37 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late int index;
   late TabController tabController;
 
+  final InputImagesBloc newBloc = InputImagesBloc(
+    injection(),
+  )..add(
+      const OutputImagesEvent.loadNewImages(
+        newPhoto: true,
+      ),
+    );
+
+  final InputImagesBloc popularBloc = InputImagesBloc(
+    injection(),
+  )..add(
+      const OutputImagesEvent.loadNewImages(
+        popularPhoto: true,
+      ),
+    );
+
   @override
   void initState() {
     super.initState();
     searchController = TextEditingController();
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(_handleTabSelection);
-
   }
 
   void _handleTabSelection() {
-    setState(() {
-      searchController.clear();
-      FocusScope.of(context).unfocus();
-    });
+    setState(
+      () {
+        searchController.clear();
+        FocusScope.of(context).unfocus();
+      },
+    );
   }
 
   int getTabIndex() {
@@ -44,27 +61,15 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    final InputImagesBloc newBloc = InputImagesBloc(
-      injection(),
-    )..add(
-        const OutputImagesEvent.loadNewImages(
-          newPhoto: true,
-        ),
-      );
-
-    final InputImagesBloc popularBloc = InputImagesBloc(
-      injection(),
-    )..add(
-        const OutputImagesEvent.loadNewImages(
-          popularPhoto: true,
-        ),
-      );
     return DefaultTabController(
       initialIndex: 0,
       length: 2,
-      child: Builder(
-        builder: (context) {
-          return Scaffold(
+      child: Builder(builder: (context) {
+        return GestureDetector(
+          onTap: () {
+            FocusScope.of(context).unfocus();
+          },
+          child: Scaffold(
             appBar: PreferredSize(
               preferredSize: const Size.fromHeight(kToolbarHeight),
               child: SearchAppBar(
@@ -72,23 +77,20 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                 bloc: getTabIndex() == 0 ? newBloc : popularBloc,
               ),
             ),
-            body: GestureDetector(
-
-              child: BaseTabBar(
-                tabController: tabController,
-                newWidget: OutputImagesWidget(
-                  searchController: searchController,
-                  bloc: newBloc,
-                ),
-                popularWidget: OutputImagesWidget(
-                  searchController: searchController,
-                  bloc: popularBloc,
-                ),
+            body: BaseTabBar(
+              tabController: tabController,
+              newWidget: OutputImagesWidget(
+                searchController: searchController,
+                bloc: newBloc,
+              ),
+              popularWidget: OutputImagesWidget(
+                searchController: searchController,
+                bloc: popularBloc,
               ),
             ),
-          );
-        }
-      ),
+          ),
+        );
+      }),
     );
   }
 }
