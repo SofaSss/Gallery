@@ -11,7 +11,7 @@ class SignUpScreen extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
       create: (_) => SignUpBloc(
-        injection(),
+        userUseCase: injection(),
       ),
       child: this,
     );
@@ -45,7 +45,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
               SvgPicture.asset(
                 AppIcons.back,
                 colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
-                // colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.color),
               ),
               TextButton(
                 onPressed: () {
@@ -201,11 +200,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
               );
             case SignUpStatus.loading:
               return const Center(
-                child: SizedBox(
-                  height: 24,
-                  width: 24,
-                  child: CircularProgressIndicator(),
-                ),
+                child:  SizedBox(
+                   height: 40,
+                   width: 40,
+                   child: CircularProgressIndicator(
+                     strokeWidth: 1.25,
+                     color: AppColors.gray,
+                   ),
+                 ),
               );
 
             case SignUpStatus.toSignIn:

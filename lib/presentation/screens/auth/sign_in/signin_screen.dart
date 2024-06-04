@@ -11,8 +11,8 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
       create: (_) => SignInBloc(
-        injection(),
-        injection(),
+       storage:  injection(),
+       userUseCase:  injection(),
       ),
       child: this,
     );
@@ -70,7 +70,7 @@ class _SignInScreenState extends State<SignInScreen> {
       ),
       body: BlocConsumer<SignInBloc, SignInState>(
         listener: (context, state) {
-          if (state.status == SignInStatus.success) {
+          if (state.status.isSuccess) {
             context.router.replaceAll(
               [
                 const MainRoute(),
@@ -158,7 +158,6 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               );
           }
-          return Container();
         },
       ),
     );

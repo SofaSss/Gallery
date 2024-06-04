@@ -18,20 +18,15 @@ class AccessTokenInterceptors extends Interceptor {
       if (accessToken != null) {
         options.headers['Authorization'] = 'Bearer $accessToken';
       }
-
-
+      return handler.next(options);
     } else {
-     return handler.reject(
+      return handler.reject(
         // reject отклоняет запрос с возвращением результата - ошибки
         ConnectionException(
           requestOptions: options,
         ),
       );
     }
-    super.onRequest(
-      options,
-      handler,
-    );
   }
 
   @override
@@ -42,8 +37,12 @@ class AccessTokenInterceptors extends Interceptor {
     if (err.response?.statusCode == 401) {
       final options = RequestOptions();
       try {
+        tokenUseCase.deleteAccessToken();
         final TokenDto? newTokens = await tokenUseCase.refreshToken();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
+        final request = await Dio().fetch(options);
+
+        return handler.resolve(request);
       } catch (e) {
         return handler.reject(
           TokenException(requestOptions: options),

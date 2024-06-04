@@ -10,7 +10,15 @@ abstract class TokenRepository {
 
   Future<String?> getRefreshToken();
 
+  Future<void> deleteAccessToken();
+
+  Future<void> deleteRefreshToken();
+
   Future<TokenModel?> refreshToken({
     required String refreshToken,
-});
+  });
+
+  Future<bool> isFirstRun();
+
+  Future<void> setIsFirstRun({required bool isFirstRun});
 }

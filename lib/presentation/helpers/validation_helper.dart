@@ -15,8 +15,7 @@ class ValidationHelper {
   static Map<InputErrorTypeEnum, InputFieldError> validatePhone({
     required String phone,
   }) {
-    final phoneRegExp = RegExp(r'^\+\d\s\(\d{3}\)\s\d{3}-\d{2}-\d{2}$');
-    bool isPhoneValid = phoneRegExp.hasMatch(phone);
+    bool isPhoneValid = AppConstants.phoneRegExp.hasMatch(phone);
     if (!isPhoneValid && phone.isNotEmpty) {
       return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
     } else
@@ -29,8 +28,7 @@ class ValidationHelper {
   static Map<InputErrorTypeEnum, InputFieldError> validateEmail({
     required String email,
   }) {
-    final emailRegExp = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+");
-    bool isEmailValid = emailRegExp.hasMatch(email);
+    bool isEmailValid = AppConstants.emailRegExp.hasMatch(email);
     if (!isEmailValid && email.isNotEmpty) {
       return {InputErrorTypeEnum.email: InputFieldError.incorrectMail};
     } else if (email.isEmpty) {
@@ -43,8 +41,7 @@ class ValidationHelper {
     required String password,
     required String confirmPassword,
   }) {
-    final passwordRegExp = RegExp(r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$');
-    bool isPasswordValid = passwordRegExp.hasMatch(password);
+    bool isPasswordValid = AppConstants.passwordRegExp.hasMatch(password);
 
     if (password.isEmpty) {
       return {

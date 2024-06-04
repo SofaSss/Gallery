@@ -18,6 +18,8 @@ class InitialBloc extends Bloc<InitialEvent, InitialState> {
 
   Future<void> _initialEvent(InitialEvent event, Emitter<InitialState> emit) async {
     final String? token = await tokenUseCase.getAccessToken();
+    final bool isFirstRun = await tokenUseCase.isFirstRun();
+    await tokenUseCase.setIsFirstRun(isFirstRun: isFirstRun);
     if (token != null) {
       emit(
         state.copyWith(

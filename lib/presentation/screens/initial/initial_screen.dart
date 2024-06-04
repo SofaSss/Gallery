@@ -8,38 +8,43 @@ import 'package:gallery/presentation/routing/app_routing.dart';
 import 'package:gallery/presentation/screens/initial/bloc/initial_bloc.dart';
 
 @RoutePage()
-class InitialScreen extends StatelessWidget {
+class InitialScreen extends StatelessWidget implements AutoRouteWrapper {
   const InitialScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
-      create: (context) => InitialBloc(
+      create: (_) => InitialBloc(
         injection(),
       )..add(
           const InitialEvent.checkToken(),
         ),
-      child: BlocListener<InitialBloc, InitialState>(
-        listener: (context, state) {
-          if (state.status == InitialStateStatus.toMainScreen) {
-            context.router.replaceAll(
-              [
-                const MainRoute(),
-              ],
-            );
-          } else if (state.status == InitialStateStatus.toAuthorizationScreen) {
-            context.router.replaceAll(
-              [
-                const OnBoardingRoute(),
-              ],
-            );
-          }
-        },
-        child: Scaffold(
-          body: Center(
-            child: SvgPicture.asset(
-              AppIcons.logo,
-            ),
+      child: this,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<InitialBloc, InitialState>(
+      listener: (context, state) {
+        if (state.status == InitialStateStatus.toMainScreen) {
+          context.router.replaceAll(
+            [
+              const MainRoute(),
+            ],
+          );
+        } else if (state.status == InitialStateStatus.toAuthorizationScreen) {
+          context.router.replaceAll(
+            [
+              const OnBoardingRoute(),
+            ],
+          );
+        }
+      },
+      child: Scaffold(
+        body: Center(
+          child: SvgPicture.asset(
+            AppIcons.logo,
           ),
         ),
       ),

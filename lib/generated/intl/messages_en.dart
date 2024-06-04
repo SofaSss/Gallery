@@ -41,7 +41,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "incorrectPassword":
             MessageLookupByLibrary.simpleMessage("Пароль введен неверно"),
         "insecurePassword": MessageLookupByLibrary.simpleMessage(
-            "Пароль должен быть не короче 8 символов,\n содержать как минимум одну заглавную букву, одну строчную букву,\n одну цифру и один специальный символ."),
+            "Пароль должен быть не короче 8 символов,\nсодержать заглавную и строчную буквы, \nцифру и специальный символ."),
+        "loadings": MessageLookupByLibrary.simpleMessage("Loading..."),
         "nameExists":
             MessageLookupByLibrary.simpleMessage("Такое имя уже существет"),
         "new_": MessageLookupByLibrary.simpleMessage("New"),

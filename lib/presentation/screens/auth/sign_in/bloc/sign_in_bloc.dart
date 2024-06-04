@@ -1,10 +1,10 @@
 part of '../signin_part.dart';
 
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
-  SignInBloc(
-    this.userUseCase,
-    this.storage,
-  ) : super(const SignInState()) {
+  SignInBloc({
+    required this.userUseCase,
+    required this.storage,
+  }) : super(const SignInState()) {
     on<_SignIn>(_signInEvent);
   }
 

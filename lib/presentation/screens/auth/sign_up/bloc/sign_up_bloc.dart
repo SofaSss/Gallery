@@ -1,7 +1,9 @@
 part of '../signup_part.dart';
 
 class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
-  SignUpBloc(this.userUseCase) : super(const SignUpState()) {
+  SignUpBloc({
+    required this.userUseCase,
+  }) : super(const SignUpState()) {
     on<SignUpEvent>(_signUpEvent);
   }
 

@@ -24,3 +24,5 @@ part 'bloc/sign_in_state.dart';
 part 'bloc/sign_in_event.dart';
 
 part 'signin_part.freezed.dart';
+
+part 'extensions/sign_in_status_extension.dart';
