@@ -1,20 +1,20 @@
-part of 'input_images_part.dart';
+part of 'output_images_part.dart';
 
-class InputImagesWidget extends StatefulWidget {
-  const InputImagesWidget({
+class OutputImagesWidget extends StatefulWidget {
+  const OutputImagesWidget({
     super.key,
-    required this.bloc, required this.searchController,
+    required this.bloc,
+    required this.searchController,
   });
 
   final InputImagesBloc bloc;
   final TextEditingController searchController;
 
-
   @override
-  State<InputImagesWidget> createState() => _NewScreenState();
+  State<OutputImagesWidget> createState() => _NewScreenState();
 }
 
-class _NewScreenState extends State<InputImagesWidget> {
+class _NewScreenState extends State<OutputImagesWidget> {
   final scrollController = ScrollController();
 
   @override
@@ -26,14 +26,14 @@ class _NewScreenState extends State<InputImagesWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<InputImagesBloc, InputImagesState>(
+    return BlocBuilder<InputImagesBloc, OutputImagesState>(
       bloc: widget.bloc,
       builder: (context, state) {
         return RefreshIndicator(
           onRefresh: () async {
             widget.searchController.clear();
             widget.bloc.add(
-              const InputImagesEvent.loadNewImages(
+              const OutputImagesEvent.loadNewImages(
                 refresh: true,
                 search: null,
               ),
@@ -46,7 +46,7 @@ class _NewScreenState extends State<InputImagesWidget> {
             physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
               children: [
-                if (state.status == NewScreenStatus.loaded || state.status == NewScreenStatus.isFetching) ...[
+                if (state.status == OutputImagesStatus.loaded || state.status == OutputImagesStatus.isFetching) ...[
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -74,12 +74,15 @@ class _NewScreenState extends State<InputImagesWidget> {
                     const BaseCircularProgressIndicator(),
                   ],
                 ],
-                if (state.status == NewScreenStatus.failure) ...[
+                if (state.status == OutputImagesStatus.failure) ...[
                   const FailureWidget(),
                 ],
-                if (state.status == NewScreenStatus.loading) ...[
+                if (state.status == OutputImagesStatus.loading) ...[
                   Column(
                     children: [
+                      const SizedBox(
+                        height: 300,
+                      ),
                       const Center(
                         child: SizedBox(
                           height: 24,
@@ -113,7 +116,7 @@ class _NewScreenState extends State<InputImagesWidget> {
   void _onScroll() {
     if (_isBottom) {
       widget.bloc.add(
-        const InputImagesEvent.loadNewImages(),
+        const OutputImagesEvent.loadNewImages(),
       );
     }
   }

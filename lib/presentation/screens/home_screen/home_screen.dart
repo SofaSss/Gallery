@@ -17,15 +17,16 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   void initState() {
     super.initState();
     searchController = TextEditingController();
-
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(_handleTabSelection);
+
   }
 
   void _handleTabSelection() {
     setState(() {
       searchController.clear();
-    }); // обновить состояние для перестроения поиска
+      FocusScope.of(context).unfocus();
+    });
   }
 
   int getTabIndex() {
@@ -46,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final InputImagesBloc newBloc = InputImagesBloc(
       injection(),
     )..add(
-        const InputImagesEvent.loadNewImages(
+        const OutputImagesEvent.loadNewImages(
           newPhoto: true,
         ),
       );
@@ -54,34 +55,39 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     final InputImagesBloc popularBloc = InputImagesBloc(
       injection(),
     )..add(
-        const InputImagesEvent.loadNewImages(
+        const OutputImagesEvent.loadNewImages(
           popularPhoto: true,
         ),
       );
     return DefaultTabController(
       initialIndex: 0,
       length: 2,
-      child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(kToolbarHeight),
-          child: Builder(builder: (context) {
-            return SearchAppBar(
-              searchController: searchController,
-              bloc: getTabIndex() == 0 ? newBloc : popularBloc,
-            );
-          }),
-        ),
-        body: BaseTabBar(
-          tabController: tabController,
-          newWidget: InputImagesWidget(
-            searchController: searchController,
-            bloc: newBloc,
-          ),
-          popularWidget: InputImagesWidget(
-            searchController: searchController,
-            bloc: popularBloc,
-          ),
-        ),
+      child: Builder(
+        builder: (context) {
+          return Scaffold(
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(kToolbarHeight),
+              child: SearchAppBar(
+                searchController: searchController,
+                bloc: getTabIndex() == 0 ? newBloc : popularBloc,
+              ),
+            ),
+            body: GestureDetector(
+
+              child: BaseTabBar(
+                tabController: tabController,
+                newWidget: OutputImagesWidget(
+                  searchController: searchController,
+                  bloc: newBloc,
+                ),
+                popularWidget: OutputImagesWidget(
+                  searchController: searchController,
+                  bloc: popularBloc,
+                ),
+              ),
+            ),
+          );
+        }
       ),
     );
   }

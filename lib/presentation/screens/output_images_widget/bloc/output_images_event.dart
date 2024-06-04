@@ -1,8 +1,8 @@
-part of '../input_images_part.dart';
+part of '../output_images_part.dart';
 
 @freezed
-class InputImagesEvent with _$InputImagesEvent {
-  const factory InputImagesEvent.loadNewImages({
+class OutputImagesEvent with _$OutputImagesEvent {
+  const factory OutputImagesEvent.loadNewImages({
     @Default(1) int page,
     @Default(false) bool refresh,
     bool? newPhoto,

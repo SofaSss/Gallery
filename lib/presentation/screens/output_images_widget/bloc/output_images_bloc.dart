@@ -1,7 +1,7 @@
-part of '../input_images_part.dart';
+part of '../output_images_part.dart';
 
-class InputImagesBloc extends Bloc<InputImagesEvent, InputImagesState> {
-  InputImagesBloc(this.photoUseCase) : super(const InputImagesState()) {
+class InputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
+  InputImagesBloc(this.photoUseCase) : super(const OutputImagesState()) {
     on<_LoadNewImages>(_loadNewImages);
   }
 
@@ -9,34 +9,47 @@ class InputImagesBloc extends Bloc<InputImagesEvent, InputImagesState> {
 
   Future<void> _loadNewImages(
     _LoadNewImages event,
-    Emitter<InputImagesState> emit,
+    Emitter<OutputImagesState> emit,
   ) async {
     try {
       if (state.hasReachedEnd && !event.refresh) return;
 
-      int page = state.images.length ~/ InputImagesConstants.limit + 1;
+      int page = state.images.length ~/ OutputImagesConstants.limit + 1;
 
       if (event.refresh) {
         page = 1;
+        emit(
+          state.copyWith(
+            status: OutputImagesStatus.loading,
+          ),
+        );
+      }
+
+      if(page == 1){
+        emit(
+          state.copyWith(
+            status: OutputImagesStatus.loading,
+          ),
+        );
       }
 
       final newImages = await photoUseCase.getPhotos(
         newPhotos: event.newPhoto ?? state.newPhotos,
         popularPhotos: event.popularPhoto ?? state.popularPhotos,
         page: page,
-        limit: InputImagesConstants.limit,
+        limit: OutputImagesConstants.limit,
         name: event.search,
       );
       emit(
         state.copyWith(
-          status: NewScreenStatus.loaded,
+          status: OutputImagesStatus.loaded,
           images: event.refresh
               ? newImages
               : [
                   ...state.images,
                   ...newImages,
                 ],
-          hasReachedEnd: newImages.length < InputImagesConstants.limit,
+          hasReachedEnd: newImages.length < OutputImagesConstants.limit,
           popularPhotos: event.popularPhoto ?? state.popularPhotos,
           newPhotos: event.newPhoto ?? state.newPhotos,
           search: null,
@@ -44,7 +57,7 @@ class InputImagesBloc extends Bloc<InputImagesEvent, InputImagesState> {
       );
       emit(
         state.copyWith(
-          status: NewScreenStatus.isFetching,
+          status: OutputImagesStatus.isFetching ,
         ),
       );
 
@@ -52,7 +65,7 @@ class InputImagesBloc extends Bloc<InputImagesEvent, InputImagesState> {
     } catch (_) {
       emit(
         state.copyWith(
-          status: NewScreenStatus.failure,
+          status: OutputImagesStatus.failure,
         ),
       );
     }

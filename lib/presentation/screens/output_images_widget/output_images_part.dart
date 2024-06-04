@@ -11,18 +11,18 @@ import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 
-part 'input_images_widget.dart';
+part 'output_images_widget.dart';
 
 part 'widgets/card.dart';
 
-part 'bloc/input_images_bloc.dart';
+part 'bloc/output_images_bloc.dart';
 
-part 'bloc/input_images_event.dart';
+part 'bloc/output_images_event.dart';
 
-part 'bloc/input_images_state.dart';
+part 'bloc/output_images_state.dart';
 
-part 'input_images_part.freezed.dart';
+part 'output_images_part.freezed.dart';
 
 part 'widgets/failure_widget.dart';
 
-part 'input_images_constants.dart';
+part 'output_images_constants.dart';

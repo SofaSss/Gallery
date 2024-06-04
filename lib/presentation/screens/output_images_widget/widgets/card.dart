@@ -1,4 +1,4 @@
-part of '../input_images_part.dart';
+part of '../output_images_part.dart';
 
 class Card extends StatefulWidget {
   const Card({
@@ -34,7 +34,7 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<InputImagesBloc, InputImagesState>(
+    return BlocBuilder<InputImagesBloc, OutputImagesState>(
       builder: (context, state) {
         return SizedBox(
           width: (MediaQuery.of(context).size.width / 2) - 20,
