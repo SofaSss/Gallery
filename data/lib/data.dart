@@ -1,16 +1,43 @@
 library data;
 
+import 'dart:io';
+
 import 'package:data/resources/api_constants.dart';
 import 'package:domain/domain.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as fvs;
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:dio/dio.dart';
-import 'package:json_annotation/json_annotation.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
-
+import 'package:domain/usecases/usecases_part.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'data.g.dart';
+
 part 'data.freezed.dart';
-part 'models/user_sign_up_dto.dart';
-part 'repository/user_sign_up_repository.dart';
+
+part 'dto/user_sign_up_dto.dart';
+
 part 'services/user_sign_up_api.dart';
+
+part 'dto/user_sign_in_dto.dart';
+
+part 'dto/token_dto.dart';
+
+part 'repository/auth_repository.dart';
+
+part 'services/user_sign_in_api.dart';
+
+part 'services/token_service.dart';
+
+part 'interceptors/access_token_interceptors.dart';
+
+part 'exceptions/connection_exception.dart';
+
+part 'exceptions/token_exception.dart';
+
+part 'repository/token_repository.dart';
+
+part 'helpers/has_network_helper.dart';
+
+part 'helpers/token_helper.dart';
