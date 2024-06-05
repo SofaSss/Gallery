@@ -11,3 +11,5 @@ part 'enum_extensions.dart';
 part 'date_time_extensions.dart';
 
 part 'status_extension.dart';
+
+part 'context_extension.dart';

@@ -36,15 +36,16 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return BlocBuilder<OutputImagesBloc, OutputImagesState>(
       builder: (context, state) {
+        final double sizeCard = (context.screenSize.width / 2) - 20;
         return SizedBox(
-          width: (MediaQuery.of(context).size.width / 2) - 20,
-          height: (MediaQuery.of(context).size.width / 2) - 20,
+          width: sizeCard,
+          height: sizeCard,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5),
             child: Image.network(
               '${ApiConstants.baseUrl}media/${widget.photoModel.image?.name}',
-              width: (MediaQuery.of(context).size.width / 2) - 20,
-              height: (MediaQuery.of(context).size.width / 2) - 20,
+              width: sizeCard,
+              height: sizeCard,
               fit: BoxFit.cover,
               errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
                 return Container(
