@@ -47,7 +47,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
             physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
               children: [
-                if (state.status == OutputImagesStatus.loaded || state.status == OutputImagesStatus.isFetching) ...[
+                if (state.status.isLoaded || state.status.isFetching) ...[
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -75,10 +75,10 @@ class _NewScreenState extends State<OutputImagesWidget> {
                     const BaseCircularProgressIndicator(),
                   ],
                 ],
-                if (state.status == OutputImagesStatus.failure) ...[
+                if (state.status.isFailure) ...[
                   const FailureWidget(),
                 ],
-                if (state.status == OutputImagesStatus.loading) ...[
+                if (state.status.isLoading) ...[
                   Column(
                     children: [
                       const SizedBox(

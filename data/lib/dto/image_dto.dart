@@ -7,12 +7,7 @@ class ImageDto with _$ImageDto {
     required String name,
   }) = _ImageDto;
 
-  factory ImageDto.fromJson(
-    Map<String, Object?> json,
-  ) =>
-      _$ImageDtoFromJson(
-        json,
-      );
+  factory ImageDto.fromJson(Map<String, Object?> json) => _$ImageDtoFromJson(json);
 
   const ImageDto._();
 

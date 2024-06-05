@@ -14,13 +14,13 @@ class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
     try {
       if (state.hasReachedEnd && !event.refresh) return;
 
-      int page = state.images.length ~/ OutputImagesConstants.limit + 1;
+      int page = state.images.length ~/ AppConstants.limit + 1;
 
       if (event.refresh) {
         page = 1;
         emit(
           state.copyWith(
-            status: OutputImagesStatus.loading,
+            status: Status.loading,
           ),
         );
       }
@@ -28,7 +28,7 @@ class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
       if (page == 1) {
         emit(
           state.copyWith(
-            status: OutputImagesStatus.loading,
+            status: Status.loading,
           ),
         );
       }
@@ -37,19 +37,19 @@ class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
         newPhotos: event.newPhoto ?? state.newPhotos,
         popularPhotos: event.popularPhoto ?? state.popularPhotos,
         page: page,
-        limit: OutputImagesConstants.limit,
+        limit: AppConstants.limit,
         name: event.search,
       );
       emit(
         state.copyWith(
-          status: OutputImagesStatus.loaded,
+          status: Status.loaded,
           images: event.refresh
               ? newImages
               : [
                   ...state.images,
                   ...newImages,
                 ],
-          hasReachedEnd: newImages.length < OutputImagesConstants.limit,
+          hasReachedEnd: newImages.length < AppConstants.limit,
           popularPhotos: event.popularPhoto ?? state.popularPhotos,
           newPhotos: event.newPhoto ?? state.newPhotos,
           search: null,
@@ -57,7 +57,7 @@ class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
       );
       emit(
         state.copyWith(
-          status: OutputImagesStatus.isFetching,
+          status: Status.isFetching,
         ),
       );
 
@@ -65,7 +65,7 @@ class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
     } catch (_) {
       emit(
         state.copyWith(
-          status: OutputImagesStatus.failure,
+          status: Status.failure,
         ),
       );
     }

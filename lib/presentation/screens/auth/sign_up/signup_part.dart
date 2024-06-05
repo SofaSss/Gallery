@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:gallery/presentation/enums/enum_part.dart';
 import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/enums.dart';
 import 'package:gallery/presentation/resources/theme_resources/app_constants.dart';

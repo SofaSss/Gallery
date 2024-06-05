@@ -8,7 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:domain/domain.dart';
+import 'package:gallery/presentation/enums/enum_part.dart';
 import 'package:gallery/presentation/extensions/extensions_part.dart';
+import 'package:gallery/presentation/resources/theme_resources/app_constants.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 
@@ -26,4 +28,3 @@ part 'output_images_part.freezed.dart';
 
 part 'widgets/failure_widget.dart';
 
-part 'output_images_constants.dart';
