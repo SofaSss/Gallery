@@ -17,4 +17,5 @@ class AppIcons {
   static String search = 'assets/icons/search.svg';
   static String settings = 'assets/icons/settings.svg';
   static String logo = 'assets/images/logo.svg';
+  static String failureLogo = 'assets/images/failure_logo.svg';
 }

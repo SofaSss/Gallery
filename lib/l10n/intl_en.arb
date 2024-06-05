@@ -23,6 +23,9 @@
   "emptyField": "Необходимо заполнить поле",
   "passwordsNotMath": "Пароли не совпадают",
   "errorHasOccurred": "Произошла ошибка",
-  "insecurePassword": "Пароль должен быть не короче 8 символов,\nсодержать заглавную и строчную буквы, \nцифру и специальный символ.",
-  "loadings": "Loading..."
+  "sorry": "Sorry",
+  "thereIsNoPictures": "There is no pictures.",
+  "pleaceComeBackLater": "Pleace come back later.",
+  "loading": "Loading...",
+  "insecurePassword": "пароль должен содержать 8 символов, \nзаглавную и строчную буквы, \nцифры и специальный знак"
 }

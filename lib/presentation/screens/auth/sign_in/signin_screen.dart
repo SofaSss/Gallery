@@ -80,7 +80,7 @@ class _SignInScreenState extends State<SignInScreen> {
         },
         builder: (context, state) {
           switch (state.status) {
-            case SignInStatus.loaded:
+            case Status.loaded:
               return SingleChildScrollView(
                 child: Center(
                   child: Column(
@@ -145,7 +145,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ),
               );
-            case SignInStatus.failure:
+            case Status.failure:
               return Center(
                 child: Text(context.localization.errorHasOccurred),
               );

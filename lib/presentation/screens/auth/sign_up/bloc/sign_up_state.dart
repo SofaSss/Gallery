@@ -1,16 +1,9 @@
 part of '../signup_part.dart';
 
-enum SignUpStatus {
-  loading,
-  loaded,
-  toSignIn,
-  failure,
-}
-
 @freezed
 class SignUpState with _$SignUpState {
   const factory SignUpState({
-    @Default(SignUpStatus.loaded) SignUpStatus status,
+    @Default(Status.loaded) Status status,
     @Default({}) Map<InputErrorTypeEnum, InputFieldError> errors,
   }) = _SignUpState;
 }

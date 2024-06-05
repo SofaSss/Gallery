@@ -40,4 +40,12 @@ part 'repository/token_repository.dart';
 
 part 'helpers/has_network_helper.dart';
 
-part 'helpers/token_helper.dart';
+part 'dto/photo_dto.dart';
+
+part 'dto/image_dto.dart';
+
+part 'repository/photo_repository.dart';
+
+part 'services/photos_api.dart';
+
+part 'dto/wrapper_dto.dart';

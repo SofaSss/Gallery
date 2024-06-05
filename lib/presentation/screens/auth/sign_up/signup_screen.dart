@@ -70,152 +70,150 @@ class _SignUpScreenState extends State<SignUpScreen> {
       ),
       body: BlocBuilder<SignUpBloc, SignUpState>(
         builder: (context, state) {
-          switch (state.status) {
-            case SignUpStatus.loaded:
-              return SingleChildScrollView(
-                child: Center(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: 40,
-                        ),
-                        child: Text(
-                          context.localization.signUp,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
+          if (state.status.isLoaded) {
+            return SingleChildScrollView(
+              child: Center(
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: 40,
                       ),
-                      const Padding(
-                        padding: EdgeInsets.only(
-                          bottom: 55,
-                        ),
-                        child: Divider(
-                          indent: 146,
-                          endIndent: 146,
-                          thickness: 3,
-                          color: AppColors.main,
-                        ),
+                      child: Text(
+                        context.localization.signUp,
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      BaseTextField(
-                        errorText: state.errors[InputErrorTypeEnum.userName]?.localize(locale),
-                        controller: userNameController,
-                        tint: context.localization.userName,
-                        icon: AppIcons.person,
-                        enabled: true,
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(
+                        bottom: 55,
                       ),
-                      BaseTextField(
-                        controller: birthdayController,
-                        tint: context.localization.birthday,
-                        icon: AppIcons.calendar,
-                        enabled: true,
-                        onTap: () async {
-                          FocusScope.of(context).requestFocus(
-                            FocusNode(),
-                          ); //чтоб клава не вылетала
-                          final newDate = await DateTimeHelper.selectDate(
-                            context,
-                            selectedDate: selectedDate,
-                          );
-                          if (newDate != null) {
-                            setState(
-                              () {
-                                selectedDate = newDate;
-                                birthdayController.text = DateFormat.yMd().format(
-                                  selectedDate!,
-                                );
-                              },
-                            );
-                          }
-                        },
+                      child: Divider(
+                        indent: 146,
+                        endIndent: 146,
+                        thickness: 3,
+                        color: AppColors.main,
                       ),
-                      BaseTextField(
-                        controller: phoneNumberController,
-                        tint: context.localization.phoneNumber,
-                        icon: AppIcons.phone,
-                        enabled: true,
-                        keyboardType: TextInputType.phone,
-                        errorText: state.errors[InputErrorTypeEnum.phone]?.localize(locale),
-                        inputFormatters: [
-                          MaskTextInputFormatter(
-                            mask: AppConstants.mask,
-                            filter: {
-                              "#": RegExp(
-                                r'[0-9]',
-                              ),
+                    ),
+                    BaseTextField(
+                      errorText: state.errors[InputErrorTypeEnum.userName]?.localize(locale),
+                      controller: userNameController,
+                      tint: context.localization.userName,
+                      icon: AppIcons.person,
+                      enabled: true,
+                    ),
+                    BaseTextField(
+                      controller: birthdayController,
+                      tint: context.localization.birthday,
+                      icon: AppIcons.calendar,
+                      enabled: true,
+                      onTap: () async {
+                        FocusScope.of(context).requestFocus(
+                          FocusNode(),
+                        ); //чтоб клава не вылетала
+                        final newDate = await DateTimeHelper.selectDate(
+                          context,
+                          selectedDate: selectedDate,
+                        );
+                        if (newDate != null) {
+                          setState(
+                            () {
+                              selectedDate = newDate;
+                              birthdayController.text = DateFormat.yMd().format(
+                                selectedDate!,
+                              );
                             },
-                            type: MaskAutoCompletionType.lazy,
-                          ),
-                        ],
-                      ),
-                      BaseTextField(
-                        errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
-                        controller: emailController,
-                        tint: context.localization.email,
-                        icon: AppIcons.mail,
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                      BaseTextField(
-                        errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
-                        controller: passwordController,
-                        tint: context.localization.password,
-                        obscureText: true,
-                      ),
-                      BaseTextField(
-                        errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
-                        controller: confirmPasswordController,
-                        tint: context.localization.confirmPassword,
-                        obscureText: true,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: 40,
-                        ),
-                        child: ElevatedButton(
-                          onPressed: () {
-                            context.read<SignUpBloc>().add(
-                                  SignUpEvent.signUp(
-                                    userName: userNameController.text.trim(),
-                                    birthday: selectedDate,
-                                    phone: phoneNumberController.text.trim(),
-                                    email: emailController.text.trim(),
-                                    password: passwordController.text.trim(),
-                                    confirmPassword: confirmPasswordController.text.trim(),
-                                  ),
-                                );
-                          },
-                          child: Text(context.localization.signUp),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          context.router.push(
-                            const SignInRoute(),
                           );
-                        },
-                        child: Text(context.localization.signIn),
+                        }
+                      },
+                    ),
+                    BaseTextField(
+                      controller: phoneNumberController,
+                      tint: context.localization.phoneNumber,
+                      icon: AppIcons.phone,
+                      enabled: true,
+                      keyboardType: TextInputType.phone,
+                      errorText: state.errors[InputErrorTypeEnum.phone]?.localize(locale),
+                      inputFormatters: [
+                        MaskTextInputFormatter(
+                          mask: AppConstants.mask,
+                          filter: {
+                            "#": RegExp(
+                              r'[0-9]',
+                            ),
+                          },
+                          type: MaskAutoCompletionType.lazy,
+                        ),
+                      ],
+                    ),
+                    BaseTextField(
+                      errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
+                      controller: emailController,
+                      tint: context.localization.email,
+                      icon: AppIcons.mail,
+                      keyboardType: TextInputType.emailAddress,
+                    ),
+                    BaseTextField(
+                      errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
+                      controller: passwordController,
+                      tint: context.localization.password,
+                      obscureText: true,
+                    ),
+                    BaseTextField(
+                      errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
+                      controller: confirmPasswordController,
+                      tint: context.localization.confirmPassword,
+                      obscureText: true,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: 40,
                       ),
-                    ],
-                  ),
+                      child: ElevatedButton(
+                        onPressed: () {
+                          context.read<SignUpBloc>().add(
+                                SignUpEvent.signUp(
+                                  userName: userNameController.text.trim(),
+                                  birthday: selectedDate,
+                                  phone: phoneNumberController.text.trim(),
+                                  email: emailController.text.trim(),
+                                  password: passwordController.text.trim(),
+                                  confirmPassword: confirmPasswordController.text.trim(),
+                                ),
+                              );
+                        },
+                        child: Text(context.localization.signUp),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        context.router.push(
+                          const SignInRoute(),
+                        );
+                      },
+                      child: Text(context.localization.signIn),
+                    ),
+                  ],
                 ),
-              );
-            case SignUpStatus.loading:
-              return const Center(
-                child:  SizedBox(
-                   height: 40,
-                   width: 40,
-                   child: CircularProgressIndicator(
-                     strokeWidth: 1.25,
-                     color: AppColors.gray,
-                   ),
-                 ),
-              );
-
-            case SignUpStatus.toSignIn:
-              context.router.push(
-                const SignInRoute(),
-              );
-            case SignUpStatus.failure:
+              ),
+            );
+          } else if (state.status.isLoading) {
+            return const Center(
+              child: SizedBox(
+                height: 40,
+                width: 40,
+                child: CircularProgressIndicator(
+                  strokeWidth: 1.25,
+                  color: AppColors.gray,
+                ),
+              ),
+            );
+          } else if (state.status.isToSignIn) {
+            context.router.push(
+              const SignInRoute(),
+            );
           }
+
           return Container();
         },
       ),

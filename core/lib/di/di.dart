@@ -10,7 +10,6 @@ Future<void> setupDependencies() async {
   );
 
   injection
-
     ..registerLazySingleton<Dio>(
       () => Dio(
         BaseOptions(
@@ -22,6 +21,11 @@ Future<void> setupDependencies() async {
       () => UserUseCase(
         authRepository: injection(),
         tokenRepository: injection(),
+      ),
+    )
+    ..registerLazySingleton<PhotoUseCase>(
+      () => PhotoUseCase(
+        photoRepository: injection(),
       ),
     )
     ..registerLazySingleton<TokenRepository>(
@@ -44,7 +48,11 @@ Future<void> setupDependencies() async {
         ),
       ),
     )
-
+    ..registerLazySingleton<PhotoRepository>(
+      () => PhotoRepositoryImpl(
+        photosApi: injection(),
+      ),
+    )
     ..registerLazySingleton<UserSignUpApi>(
       () => UserSignUpApi(
         injection(),
@@ -52,6 +60,11 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<UserSignInApi>(
       () => UserSignInApi(
+        injection(),
+      ),
+    )
+    ..registerLazySingleton<PhotosApi>(
+      () => PhotosApi(
         injection(),
       ),
     )
