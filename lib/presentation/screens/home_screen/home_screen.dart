@@ -9,7 +9,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateMixin {
-  late TextEditingController searchController;
+  final TextEditingController searchController = TextEditingController();
   late int index;
   late TabController tabController;
 
@@ -32,7 +32,6 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
-    searchController = TextEditingController();
     tabController = TabController(length: 2, vsync: this);
     tabController.addListener(_handleTabSelection);
   }
