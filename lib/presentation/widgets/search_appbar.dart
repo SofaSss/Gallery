@@ -73,6 +73,12 @@ class _SearchAppBarState extends State<SearchAppBar> {
                         widget.searchController.clear();
                       });
                       focusNode.unfocus();
+                      widget.bloc.add(
+                        const OutputImagesEvent.loadNewImages(
+                          refresh: true,
+                          search: null,
+                        ),
+                      );
                     },
                   )
                 : null,
