@@ -11,7 +11,7 @@ class SignUpScreen extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
       create: (_) => SignUpBloc(
-        injection(),
+        userUseCase: injection(),
       ),
       child: this,
     );
@@ -27,7 +27,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             children: [
               SvgPicture.asset(
                 AppIcons.back,
-                // colorFilter: ColorFilter.mode(AppColors.blue,  srcOut),
-                color: AppColors.blue,
-                // colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.color),
+                colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
               ),
               TextButton(
                 onPressed: () {
@@ -140,7 +137,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         errorText: state.errors[InputErrorTypeEnum.phone]?.localize(locale),
                         inputFormatters: [
                           MaskTextInputFormatter(
-                            mask: '+# (###) ###-##-##',
+                            mask: AppConstants.mask,
                             filter: {
                               "#": RegExp(
                                 r'[0-9]',
@@ -177,12 +174,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           onPressed: () {
                             context.read<SignUpBloc>().add(
                                   SignUpEvent.signUp(
-                                    userName: userNameController.text,
+                                    userName: userNameController.text.trim(),
                                     birthday: selectedDate,
-                                    phone: phoneNumberController.text,
-                                    email: emailController.text,
-                                    password: passwordController.text,
-                                    confirmPassword: confirmPasswordController.text,
+                                    phone: phoneNumberController.text.trim(),
+                                    email: emailController.text.trim(),
+                                    password: passwordController.text.trim(),
+                                    confirmPassword: confirmPasswordController.text.trim(),
                                   ),
                                 );
                           },
@@ -202,8 +199,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
               );
             case SignUpStatus.loading:
-             context.router.push(const SignInRoute(),);
-            case SignUpStatus.toSignUp:
+              return const Center(
+                child:  SizedBox(
+                   height: 40,
+                   width: 40,
+                   child: CircularProgressIndicator(
+                     strokeWidth: 1.25,
+                     color: AppColors.gray,
+                   ),
+                 ),
+              );
+
+            case SignUpStatus.toSignIn:
               context.router.push(
                 const SignInRoute(),
               );

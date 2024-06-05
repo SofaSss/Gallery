@@ -1,7 +1,7 @@
 part of '../output_images_part.dart';
 
-class InputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
-  InputImagesBloc(this.photoUseCase) : super(const OutputImagesState()) {
+class OutputImagesBloc extends Bloc<OutputImagesEvent, OutputImagesState> {
+  OutputImagesBloc(this.photoUseCase) : super(const OutputImagesState()) {
     on<_LoadNewImages>(_loadNewImages);
   }
 

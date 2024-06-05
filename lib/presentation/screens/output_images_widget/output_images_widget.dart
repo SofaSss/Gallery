@@ -7,7 +7,7 @@ class OutputImagesWidget extends StatefulWidget {
     required this.searchController,
   });
 
-  final InputImagesBloc bloc;
+  final OutputImagesBloc bloc;
   final TextEditingController searchController;
 
   @override
@@ -26,7 +26,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<InputImagesBloc, OutputImagesState>(
+    return BlocBuilder<OutputImagesBloc, OutputImagesState>(
       bloc: widget.bloc,
       builder: (context, state) {
         return RefreshIndicator(

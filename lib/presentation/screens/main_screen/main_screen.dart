@@ -33,12 +33,10 @@ class _MainScreenState extends State<MainScreen> {
         final tabsRouter = AutoTabsRouter.of(context);
         return MultiBlocProvider(
           providers: [
-            BlocProvider<InputImagesBloc>(
-              create: (_) => InputImagesBloc(
-                injection(),
-
-              )
-                //..add(NewScreenEvent.loadNewImages(newPhoto: true, popularPhoto: true)),
+            BlocProvider<OutputImagesBloc>(
+                create: (_) => OutputImagesBloc(
+                  injection(),
+                )
             ),
           ],
           child: Scaffold(

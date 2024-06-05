@@ -34,7 +34,7 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<InputImagesBloc, OutputImagesState>(
+    return BlocBuilder<OutputImagesBloc, OutputImagesState>(
       builder: (context, state) {
         return SizedBox(
           width: (MediaQuery.of(context).size.width / 2) - 20,

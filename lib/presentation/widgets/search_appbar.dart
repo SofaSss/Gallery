@@ -10,7 +10,7 @@ class SearchAppBar extends StatefulWidget implements PreferredSizeWidget {
 
   final TextEditingController searchController;
   final bool isFocused;
-  final InputImagesBloc bloc;
+  final OutputImagesBloc bloc;
 
   @override
   State<SearchAppBar> createState() => _SearchAppBarState();
@@ -27,9 +27,12 @@ class _SearchAppBarState extends State<SearchAppBar> {
   @override
   void initState() {
     super.initState();
+    _isFocused = widget.isFocused;
     focusNode = FocusNode()
       ..addListener(
-        () {},
+        () {
+          _isFocused = focusNode.hasFocus;
+        },
       );
   }
 
@@ -41,7 +44,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<InputImagesBloc, OutputImagesState>(
+    return BlocBuilder<OutputImagesBloc, OutputImagesState>(
       bloc: widget.bloc,
       builder: (context, state) {
         return Padding(
@@ -54,7 +57,7 @@ class _SearchAppBarState extends State<SearchAppBar> {
               left: BorderSide.none,
             ),
             backgroundColor: Colors.transparent,
-            trailing: widget.isFocused
+            trailing: _isFocused
                 ? TextButton(
                     child: Text(
                       context.localization.cancel,

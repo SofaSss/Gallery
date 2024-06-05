@@ -12,27 +12,21 @@ class AccessTokenInterceptors extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    if (await hasNetwork()) {
+    if (await HasNetworkHelper.hasNetwork()) {
       final accessToken = await tokenUseCase.getAccessToken();
+      print(accessToken);
       if (accessToken != null) {
         options.headers['Authorization'] = 'Bearer $accessToken';
       }
-      return super.onRequest(
-        options,
-        handler,
-      );
+      return handler.next(options);
     } else {
-      handler.reject(
+      return handler.reject(
         // reject отклоняет запрос с возвращением результата - ошибки
         ConnectionException(
           requestOptions: options,
         ),
       );
     }
-    super.onRequest(
-      options,
-      handler,
-    );
   }
 
   @override
@@ -40,15 +34,19 @@ class AccessTokenInterceptors extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    print('ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.path}');
-
     if (err.response?.statusCode == 401) {
       final options = RequestOptions();
       try {
+        tokenUseCase.deleteAccessToken();
         final TokenDto? newTokens = await tokenUseCase.refreshToken();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
+        final request = await Dio().fetch(options);
+
+        return handler.resolve(request);
       } catch (e) {
-        print(e);
+        return handler.reject(
+          TokenException(requestOptions: options),
+        );
       }
     }
   }

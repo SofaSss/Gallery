@@ -13,21 +13,21 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   late int index;
   late TabController tabController;
 
-  final InputImagesBloc newBloc = InputImagesBloc(
+  final OutputImagesBloc newBloc = OutputImagesBloc(
     injection(),
   )..add(
-      const OutputImagesEvent.loadNewImages(
-        newPhoto: true,
-      ),
-    );
+    const OutputImagesEvent.loadNewImages(
+      newPhoto: true,
+    ),
+  );
 
-  final InputImagesBloc popularBloc = InputImagesBloc(
+  final OutputImagesBloc popularBloc = OutputImagesBloc(
     injection(),
   )..add(
-      const OutputImagesEvent.loadNewImages(
-        popularPhoto: true,
-      ),
-    );
+    const OutputImagesEvent.loadNewImages(
+      popularPhoto: true,
+    ),
+  );
 
   @override
   void initState() {
@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _handleTabSelection() {
     setState(
-      () {
+          () {
         searchController.clear();
         FocusScope.of(context).unfocus();
       },
@@ -90,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
             ),
           ),
         );
-      }),
+      },),
     );
   }
 }

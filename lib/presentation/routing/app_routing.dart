@@ -5,6 +5,7 @@ import '../screens/auth/on_boarding/on_boarding_part.dart';
 import '../screens/auth/sign_in/signin_part.dart';
 import '../screens/auth/sign_up/signup_part.dart';
 import '../screens/home_screen/home_screen_part.dart';
+import '../screens/initial/initial_screen.dart';
 import '../screens/profile/profile_part.dart';
 
 part 'app_routing.gr.dart';
@@ -14,8 +15,12 @@ class AppRouting extends _$AppRouting {
   @override
   List<AutoRoute> get routes => [
         AutoRoute(
-          page: OnBoardingRoute.page,
+          page: InitialRoute.page,
           initial: true,
+          path: '/',
+        ),
+        AutoRoute(
+          page: OnBoardingRoute.page,
           path: '/',
         ),
         AutoRoute(page: SignInRoute.page),

@@ -6,9 +6,4 @@ class SignInEvent with _$SignInEvent {
     required String email,
     required String password,
   }) = _SignIn;
-
-  const factory SignInEvent.saveTokens({
-    required String accessToken,
-    required String refreshToken,
-  }) = _SaveTokens;
 }

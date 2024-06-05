@@ -1,5 +1,6 @@
 part of 'usecases_part.dart';
 
+
 class PhotoUseCase {
   final PhotoRepository photoRepository;
 

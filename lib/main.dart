@@ -5,15 +5,30 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'generated/l10n.dart';
 import 'package:core/di/di_part.dart';
 
-void main() async{
+void main() async {
   await setupDependencies();
-  runApp(Gallery());
+  WidgetsFlutterBinding.ensureInitialized();
+
+  runApp(const Gallery());
 }
 
-class Gallery extends StatelessWidget {
-  Gallery({super.key});
+class Gallery extends StatefulWidget {
+  const Gallery({
+    super.key,
+  });
 
-  final _appRouter = AppRouting();
+  @override
+  State<Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<Gallery> {
+  late final AppRouting _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _appRouter = AppRouting();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,10 +41,8 @@ class Gallery extends StatelessWidget {
       ],
       supportedLocales: S.delegate.supportedLocales,
       title: 'Flutter Demo',
-
       theme: AppThemes.lightTheme,
       routerConfig: _appRouter.config(),
     );
-
   }
 }

@@ -10,6 +10,7 @@ extension InputFieldErrorX on InputFieldError {
       InputFieldError.incorrectPassword => locale.incorrectPassword,
       InputFieldError.passwordNotMatch => locale.passwordsNotMath,
       InputFieldError.emptyField => locale.emptyField,
+      InputFieldError.insecurePassword => locale.insecurePassword,
     };
   }
 }

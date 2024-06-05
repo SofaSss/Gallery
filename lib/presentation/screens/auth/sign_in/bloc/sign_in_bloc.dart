@@ -1,7 +1,10 @@
 part of '../signin_part.dart';
 
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
-  SignInBloc(this.userUseCase, this.storage) : super(const SignInState()) {
+  SignInBloc({
+    required this.userUseCase,
+    required this.storage,
+  }) : super(const SignInState()) {
     on<_SignIn>(_signInEvent);
   }
 
@@ -12,29 +15,51 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     _SignIn event,
     Emitter<SignInState> emit,
   ) async {
+
     emit(
       state.copyWith(
-        status: SignInStatus.loaded,
+        status: SignInStatus.loading,
       ),
     );
+
+
+    final errors = {
+      ...ValidationHelper.validateEmail(email: event.email),
+      ...ValidationHelper.validateSignInPassword(password: event.password),
+    };
+
+    if (errors.isNotEmpty) {
+      return emit(
+        state.copyWith(
+          status: SignInStatus.loaded,
+          errors: errors,
+        ),
+      );
+    }
+
+
     try {
+      emit(
+        state.copyWith(
+          status: SignInStatus.loaded,
+        ),
+      );
       await userUseCase.signIn(
         email: event.email,
         password: event.password,
       );
+
       emit(
         state.copyWith(
-          status: SignInStatus.loading,
-
+          status: SignInStatus.success,
         ),
       );
-    } catch (e) {
+    } catch (_) {
       emit(
         state.copyWith(
           status: SignInStatus.failure,
         ),
       );
     }
-
   }
 }

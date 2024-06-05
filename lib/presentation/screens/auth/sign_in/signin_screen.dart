@@ -11,8 +11,8 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
       create: (_) => SignInBloc(
-        injection(),
-        injection(),
+       storage:  injection(),
+       userUseCase:  injection(),
       ),
       child: this,
     );
@@ -24,7 +24,14 @@ class _SignInScreenState extends State<SignInScreen> {
   final TextEditingController passwordController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final locale = context.localization;
+
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 100,
@@ -37,8 +44,7 @@ class _SignInScreenState extends State<SignInScreen> {
             children: [
               SvgPicture.asset(
                 AppIcons.back,
-                color: AppColors.blue,
-                // colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.lighten),
+                colorFilter: const ColorFilter.mode(AppColors.blue, BlendMode.srcIn),
               ),
               TextButton(
                 onPressed: () {
@@ -62,7 +68,16 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         ),
       ),
-      body: BlocBuilder<SignInBloc, SignInState>(
+      body: BlocConsumer<SignInBloc, SignInState>(
+        listener: (context, state) {
+          if (state.status.isSuccess) {
+            context.router.replaceAll(
+              [
+                const MainRoute(),
+              ],
+            );
+          }
+        },
         builder: (context, state) {
           switch (state.status) {
             case SignInStatus.loaded:
@@ -94,21 +109,24 @@ class _SignInScreenState extends State<SignInScreen> {
                         tint: context.localization.email,
                         icon: AppIcons.mail,
                         controller: emailController,
+                        errorText: state.errors[InputErrorTypeEnum.email]?.localize(locale),
                       ),
                       BaseTextField(
-                        tint: context.localization.password,
+                        errorText: state.errors[InputErrorTypeEnum.password]?.localize(locale),
                         controller: passwordController,
+                        tint: context.localization.password,
+                        obscureText: true,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(
                           top: 50,
                         ),
                         child: ElevatedButton(
-                          onPressed: () {
+                          onPressed: () async {
                             context.read<SignInBloc>().add(
                                   SignInEvent.signIn(
-                                    email: emailController.text,
-                                    password: passwordController.text,
+                                    email: emailController.text.trim(),
+                                    password: passwordController.text.trim(),
                                   ),
                                 );
                           },
@@ -131,10 +149,15 @@ class _SignInScreenState extends State<SignInScreen> {
               return Center(
                 child: Text(context.localization.errorHasOccurred),
               );
-            case SignInStatus.loading:
-              context.router.replace(const MainRoute());
+            default:
+              return const Center(
+                child: SizedBox(
+                  height: 24,
+                  width: 24,
+                  child: CircularProgressIndicator(),
+                ),
+              );
           }
-          return Container();
         },
       ),
     );

@@ -26,18 +26,48 @@ class TokenRepositoryImpl implements TokenRepository {
 
   @override
   Future<String?> getAccessToken() async {
-    await service.getAccessToken();
+    return await service.getAccessToken();
   }
 
   @override
   Future<String?> getRefreshToken() async {
-    await service.getRefreshToken();
+    return await service.getRefreshToken();
   }
 
   @override
-  Future<TokenModel?> refreshToken({required String refreshToken}) async {
-    await signInService.refresh(
+  Future<TokenModel?> refreshToken({
+    required String refreshToken,
+  }) async {
+    final response = await signInService.refresh(
       refreshToken: refreshToken,
     );
+    return TokenModel(
+      accessToken: response.accessToken,
+      refreshToken: response.refreshToken,
+    );
+  }
+
+  @override
+  Future<void> deleteAccessToken() async {
+    await service.deleteAccessToken();
+  }
+
+  @override
+  Future<bool> isFirstRun() async {
+    return await service.isFirstRun();
+  }
+
+  @override
+  Future<void> setIsFirstRun({
+    required bool isFirstRun,
+  }) async {
+    await service.setIsFirstRun(
+      isFirstRun: isFirstRun,
+    );
+  }
+
+  @override
+  Future<void> deleteRefreshToken() async{
+  await service.deleteRefreshToken();
   }
 }

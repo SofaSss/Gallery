@@ -1,6 +1,8 @@
 name: data
 description: A starting point for Dart libraries or applications.
 version: 1.0.0
+publish_to: none
+
 # repository: https://github.com/my_org/my_repo
 
 environment:
@@ -19,6 +21,7 @@ dependencies:
   core:
     path: '../core'
   flutter_secure_storage: ^4.2.1
+  shared_preferences: ^2.2.3
 
   # path: ^1.8.0
 

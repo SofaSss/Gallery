@@ -53,7 +53,6 @@ class AppButtonStyles {
         const TextStyle(
           fontWeight: FontWeight.w500,
           fontSize: 16,
-          //height: 22,
           fontFamily: 'Roboto',
         ),
       ),
@@ -90,7 +89,6 @@ class AppButtonStyles {
         const TextStyle(
           fontWeight: FontWeight.w500,
           fontSize: 16,
-          //height: 22,
           fontFamily: 'Roboto',
         ),
       ),

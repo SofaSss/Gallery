@@ -28,6 +28,7 @@ dependencies:
   freezed_annotation: ^2.4.1
   mask_text_input_formatter: ^2.9.0
   flutter_secure_storage: ^4.2.1
+  shared_preferences: ^2.2.3
 
 
 
@@ -43,8 +44,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/
-    - assets/images/failure_logo.svg
-    - assets/images/logo.svg
+    - assets/images/
 
   fonts:
     - family: Roboto

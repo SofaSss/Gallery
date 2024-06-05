@@ -329,6 +329,16 @@ class S {
       args: [],
     );
   }
+
+  /// `пароль должен содержать 8 символов, \nзаглавную и строчную буквы, \nцифры и специальный знак`
+  String get insecurePassword {
+    return Intl.message(
+      'пароль должен содержать 8 символов, \nзаглавную и строчную буквы, \nцифры и специальный знак',
+      name: 'insecurePassword',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -18,20 +18,43 @@ class TokenService {
       key: 'refreshToken',
       value: tokenDto.refreshToken,
     );
-    return null;
+    return tokenDto;
   }
 
   Future<String?> getAccessToken() async {
-    await storage.read(
+    return await storage.read(
       key: 'accessToken',
     );
-    return null;
+  }
+
+  Future<void> deleteAccessToken() async {
+    return await storage.delete(
+      key: 'accessToken',
+    );
+  }
+
+  Future<void> deleteRefreshToken() async{
+    return await  storage.delete(
+      key: 'refreshToken',
+    );
   }
 
   Future<String?> getRefreshToken() async {
-    await storage.read(
+    return await storage.read(
       key: 'refreshToken',
     );
-    return null;
+  }
+
+  Future<bool> isFirstRun() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('isFirstRun') ?? true;
+  }
+
+  Future<void> setIsFirstRun({
+    required bool isFirstRun,
+  }) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await prefs.setBool('isFirstRun', isFirstRun);
   }
 }

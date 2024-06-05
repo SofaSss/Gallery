@@ -10,9 +10,10 @@ class TokenUseCases {
   Future<TokenDto?> refreshAccessToken({
     required String refreshToken,
   }) async {
-    await tokenRepository.refreshToken(
+  final request = await tokenRepository.refreshToken(
       refreshToken: refreshToken,
     );
+    return TokenDto(refreshToken: request!.refreshToken, accessToken: request.accessToken);
   }
 
   Future<String?> getAccessToken() async {
@@ -23,7 +24,15 @@ class TokenUseCases {
     return await tokenRepository.getRefreshToken();
   }
 
-  Future<TokenDto?> saveTokens(
+  Future<void> deleteAccessToken() async {
+    await tokenRepository.deleteAccessToken();
+  }
+
+  Future<void> deleteRefreshToken() async {
+    await tokenRepository.deleteRefreshToken();
+  }
+
+  Future<void> saveTokens(
     String accessToken,
     String refreshToken,
   ) async {
@@ -50,6 +59,21 @@ class TokenUseCases {
           accessToken: accessToken!,
         );
       }
+    }
+    return null;
+  }
+
+  Future<bool> isFirstRun() async {
+    return await tokenRepository.isFirstRun();
+  }
+
+  Future<void> setIsFirstRun({required bool isFirstRun}) async {
+    if (isFirstRun) {
+      await tokenRepository.deleteAccessToken();
+      await tokenRepository.deleteRefreshToken();
+      await tokenRepository.setIsFirstRun(
+        isFirstRun: false,
+      );
     }
   }
 }
