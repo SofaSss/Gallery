@@ -18,3 +18,5 @@ part 'upload_appbar.dart';
 part 'search_appbar.dart';
 
 part 'base_circular_progress_indicator.dart';
+
+part 'failure_widget.dart';

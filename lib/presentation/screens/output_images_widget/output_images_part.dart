@@ -26,5 +26,4 @@ part 'bloc/output_images_state.dart';
 
 part 'output_images_part.freezed.dart';
 
-part 'widgets/failure_widget.dart';
 

@@ -1,4 +1,4 @@
-part of '../output_images_part.dart';
+part of 'base_widgets_part.dart';
 
 class FailureWidget extends StatelessWidget {
   const FailureWidget({super.key});
