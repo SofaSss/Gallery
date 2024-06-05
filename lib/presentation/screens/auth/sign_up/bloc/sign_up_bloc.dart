@@ -26,7 +26,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     if (errors.isNotEmpty) {
       return emit(
         state.copyWith(
-          status: SignUpStatus.loaded,
+          status: Status.loaded,
           errors: errors,
         ),
       );
@@ -34,7 +34,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
 
     emit(
       state.copyWith(
-        status: SignUpStatus.loading,
+        status: Status.loading,
       ),
     );
 
@@ -48,7 +48,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
 
     emit(
       state.copyWith(
-        status: SignUpStatus.toSignIn,
+        status: Status.toSignIn,
       ),
     );
   }

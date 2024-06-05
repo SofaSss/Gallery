@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:gallery/presentation/enums/enum_part.dart';
 import 'package:gallery/presentation/helpers/helpers.dart';
 import 'package:gallery/presentation/resources/enums.dart';
 import 'package:auto_route/auto_route.dart';
@@ -25,4 +26,3 @@ part 'bloc/sign_in_event.dart';
 
 part 'signin_part.freezed.dart';
 
-part 'extensions/sign_in_status_extension.dart';

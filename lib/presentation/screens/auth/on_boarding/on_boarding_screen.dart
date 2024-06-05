@@ -12,7 +12,6 @@ class _WelcomeScreenState extends State<OnBoardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: Container(
         padding: const EdgeInsets.only(
           top: 170,

@@ -40,7 +40,10 @@ class UserSignUpImpl implements AuthRepository {
   }
 
   @override
-  Future<TokenModel> signIn(String email, String password) async {
+  Future<TokenModel> signIn(
+    String email,
+    String password,
+  ) async {
     return await signInService
         .signIn(
           email: email,

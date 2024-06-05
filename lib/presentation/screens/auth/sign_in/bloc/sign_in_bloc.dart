@@ -18,7 +18,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
 
     emit(
       state.copyWith(
-        status: SignInStatus.loading,
+        status: Status.loading,
       ),
     );
 
@@ -31,7 +31,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     if (errors.isNotEmpty) {
       return emit(
         state.copyWith(
-          status: SignInStatus.loaded,
+          status: Status.loaded,
           errors: errors,
         ),
       );
@@ -41,7 +41,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     try {
       emit(
         state.copyWith(
-          status: SignInStatus.loaded,
+          status: Status.loaded,
         ),
       );
       await userUseCase.signIn(
@@ -51,13 +51,13 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
 
       emit(
         state.copyWith(
-          status: SignInStatus.success,
+          status: Status.success,
         ),
       );
     } catch (_) {
       emit(
         state.copyWith(
-          status: SignInStatus.failure,
+          status: Status.failure,
         ),
       );
     }
