@@ -31,6 +31,11 @@ Future<void> setupDependencies() async {
         userRepository: injection(),
       ),
     )
+    ..registerLazySingleton<PhotoUseCase>(
+      () => PhotoUseCase(
+        photoRepository: injection(),
+      ),
+    )
     ..registerLazySingleton<TokenRepository>(
       () => TokenRepositoryImpl(
         TokenService(

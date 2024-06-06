@@ -1,7 +1,9 @@
 library domain;
 
 import 'dart:async';
+import 'dart:ui';
 
+import 'package:data/data.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'domain.freezed.dart';
