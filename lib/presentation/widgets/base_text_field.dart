@@ -12,10 +12,13 @@ class BaseTextField extends StatefulWidget {
     this.keyboardType,
     this.inputFormatters,
     this.icon,
+    this.setIcon = true,
+    this.isBigText = false,
   });
 
   final String tint;
   final String? icon;
+  final bool setIcon;
   final bool enabled;
   final bool obscureText;
   final String? errorText;
@@ -23,6 +26,7 @@ class BaseTextField extends StatefulWidget {
   final VoidCallback? onTap;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
+  final bool isBigText;
 
   @override
   State<BaseTextField> createState() => _BaseTextFieldState();
@@ -49,7 +53,7 @@ class _BaseTextFieldState extends State<BaseTextField> {
   }
 
   @override
-  Widget build(BuildContext context) { 
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 10),
       child: TextField(
@@ -61,27 +65,32 @@ class _BaseTextFieldState extends State<BaseTextField> {
         style: TextStyle(
           color: getTextColor(),
         ),
+        minLines: widget.isBigText ? 7 : null,
+        maxLines: widget.isBigText ? 10 : null,
         decoration: InputDecoration(
+          alignLabelWithHint: true,
           labelText: widget.tint,
           errorText: widget.errorText,
-          suffixIcon: Padding(
-            padding: const EdgeInsetsDirectional.only(end: 10),
-            child: IconButton(
-              icon: SvgPicture.asset(
-                widget.icon ?? (obscureText ? AppIcons.eyeOff : AppIcons.eyeOn),
-                color: getSuffixIconColor(),
-              ),
-              onPressed: () {
-                if (widget.icon == null) {
-                  setState(
-                    () {
-                      obscureText = !obscureText;
+          suffixIcon: widget.setIcon
+              ? Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: IconButton(
+                    icon: SvgPicture.asset(
+                      widget.icon ?? (obscureText ? AppIcons.eyeOff : AppIcons.eyeOn),
+                      color: getSuffixIconColor(),
+                    ),
+                    onPressed: () {
+                      if (widget.icon == null) {
+                        setState(
+                          () {
+                            obscureText = !obscureText;
+                          },
+                        );
+                      }
                     },
-                  );
-                }
-              },
-            ),
-          ),
+                  ),
+                )
+              : null,
           suffixIconConstraints: const BoxConstraints(
             minWidth: 22,
             minHeight: 22,

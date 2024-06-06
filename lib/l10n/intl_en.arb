@@ -28,5 +28,10 @@
   "pleaceComeBackLater": "Pleace come back later.",
   "loading": "Loading...",
   "insecurePassword": "пароль должен содержать 8 символов, \nзаглавную и строчную буквы, \nцифры и специальный знак",
-  "back": "Back"
+  "back": "Back",
+  "add": "Add",
+  "noImageSelected": "No image selected",
+  "tapToChooseImage": "Tap to choose image",
+  "name": "Name",
+  "description": "Description"
 }

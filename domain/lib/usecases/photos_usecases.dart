@@ -43,8 +43,8 @@ class PhotoUseCase {
         name: photo.name,
         dateCreate: photo.dateCreate,
         description: photo.description,
-        new_: photo.new_,
-        popular: photo.popular,
+        newPhoto: photo.newPhoto,
+        popularPhoto: photo.popularPhoto,
         image: photo.image,
         user: user.username,
       );
