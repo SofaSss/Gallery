@@ -30,7 +30,7 @@ class PhotoDto with _$PhotoDto {
         name: name,
         dateCreate: dateCreate,
         description: description,
-        photosDtoNew: new_,
+        new_: new_,
         popular: popular,
         image: image?.toImageModel(),
         user: user,

@@ -7,7 +7,7 @@ class PhotoModel with _$PhotoModel {
     String? name,
     DateTime? dateCreate,
     String? description,
-    bool? photosDtoNew,
+    bool? new_,
     bool? popular,
     ImageModel? image,
     String? user,

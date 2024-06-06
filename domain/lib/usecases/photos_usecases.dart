@@ -1,11 +1,15 @@
 part of 'usecases_part.dart';
 
-
 class PhotoUseCase {
   final PhotoRepository photoRepository;
+  final AuthRepository authRepository;
+  final UserRepository userRepository;
 
-  PhotoUseCase({
+
+  PhotoUseCase( {
     required this.photoRepository,
+    required this.authRepository,
+    required this.userRepository,
   });
 
   Future<List<PhotoModel>> getPhotos({
@@ -22,5 +26,30 @@ class PhotoUseCase {
       limit,
       name,
     );
+  }
+
+  Future<PhotoModel> getPhotoById({
+    required String id,
+  }) async {
+    final photo = await photoRepository.getPhotoById(id: id.toString());
+
+    if (photo.user != null) {
+      final userId = photo.user!.split('/').last;
+
+      final user = await userRepository.getUserById(userId);
+
+      return PhotoModel(
+        id: photo.id,
+        name: photo.name,
+        dateCreate: photo.dateCreate,
+        description: photo.description,
+        new_: photo.new_,
+        popular: photo.popular,
+        image: photo.image,
+        user: user.username,
+      );
+    } else {
+      return photo;
+    }
   }
 }

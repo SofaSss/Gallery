@@ -37,61 +37,66 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
     return BlocBuilder<OutputImagesBloc, OutputImagesState>(
       builder: (context, state) {
         final double sizeCard = (context.screenSize.width / 2) - 20;
-        return SizedBox(
-          width: sizeCard,
-          height: sizeCard,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(5),
-            child: Image.network(
-              '${ApiConstants.baseUrl}media/${widget.photoModel.image?.name}',
-              width: sizeCard,
-              height: sizeCard,
-              fit: BoxFit.cover,
-              errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                return Container(
-                  color: AppColors.gray,
-                  child: Center(
-                    child: SvgPicture.asset(
-                      AppIcons.failureLogo,
-                     // color: AppColors.gray,
-                      colorFilter: const ColorFilter.mode(AppColors.gray, BlendMode.color),
+        return GestureDetector(
+          onTap: () {
+            context.router.push( DetailedImageRoute(id: widget.photoModel.id!));
+          },
+          child: SizedBox(
+            width: sizeCard,
+            height: sizeCard,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(5),
+              child: Image.network(
+                '${ApiConstants.baseUrl}media/${widget.photoModel.image?.name}',
+                width: sizeCard,
+                height: sizeCard,
+                fit: BoxFit.cover,
+                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                  return Container(
+                    color: AppColors.gray,
+                    child: Center(
+                      child: SvgPicture.asset(
+                        AppIcons.failureLogo,
+                        // color: AppColors.gray,
+                        colorFilter: const ColorFilter.mode(AppColors.gray, BlendMode.color),
+                      ),
                     ),
-                  ),
-                );
-              },
-              loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                } else {
-                  return AnimatedBuilder(
-                    animation: _animation,
-                    builder: (BuildContext context, Widget? child) {
-                      return Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.bottomLeft,
-                            end: Alignment.topRight,
-                            colors: const [
-                              AppColors.gray,
-                              AppColors.white,
-                            ],
-                            stops: [_controller.value, _controller.value + 1],
-                          ),
-                          boxShadow: const [
-                            BoxShadow(
-                              color: AppColors.grayLight,
-                              blurRadius: 5,
-                              offset: Offset(7, 7),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
                   );
-                }
-              },
+                },
+                loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  } else {
+                    return AnimatedBuilder(
+                      animation: _animation,
+                      builder: (BuildContext context, Widget? child) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomLeft,
+                              end: Alignment.topRight,
+                              colors: const [
+                                AppColors.gray,
+                                AppColors.white,
+                              ],
+                              stops: [_controller.value, _controller.value + 1],
+                            ),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: AppColors.grayLight,
+                                blurRadius: 5,
+                                offset: Offset(7, 7),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  }
+                },
+              ),
+              // ),
             ),
-            // ),
           ),
         );
       },
