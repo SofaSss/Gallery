@@ -17,7 +17,7 @@ import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 
 part 'output_images_widget.dart';
 
-part 'widgets/card.dart';
+part 'widgets/image_widget.dart';
 
 part 'bloc/output_images_bloc.dart';
 

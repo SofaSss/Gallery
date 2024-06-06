@@ -36,15 +36,15 @@ class PhotoUseCase {
     if (photo.user != null) {
       final userId = photo.user!.split('/').last;
 
-      final user = await userRepository.getUserById(userId);
+      final user = await userRepository.getUserById(id: userId);
 
       return PhotoModel(
         id: photo.id,
         name: photo.name,
         dateCreate: photo.dateCreate,
         description: photo.description,
-        new_: photo.new_,
-        popular: photo.popular,
+        newPhoto: photo.newPhoto,
+        popularPhoto: photo.popularPhoto,
         image: photo.image,
         user: user.username,
       );

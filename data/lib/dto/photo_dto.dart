@@ -10,8 +10,8 @@ class PhotoDto with _$PhotoDto {
     @JsonKey(
       name: 'new',
     )
-    bool? new_,
-    bool? popular,
+    bool? newPhoto,
+    bool? popularPhoto,
     ImageDto? image,
     String? user,
   }) = _PhotoDto;
@@ -30,8 +30,8 @@ class PhotoDto with _$PhotoDto {
         name: name,
         dateCreate: dateCreate,
         description: description,
-        new_: new_,
-        popular: popular,
+        newPhoto: newPhoto,
+        popularPhoto: popularPhoto,
         image: image?.toImageModel(),
         user: user,
       );

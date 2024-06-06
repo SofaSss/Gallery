@@ -1,7 +1,5 @@
 part of '../domain.dart';
 
 abstract class UserRepository {
-  Future<UserModel> getUserById(
-      String id,
-      );
+  Future<UserModel> getUserById({required String id});
 }
