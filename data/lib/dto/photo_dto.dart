@@ -16,12 +16,7 @@ class PhotoDto with _$PhotoDto {
     String? user,
   }) = _PhotoDto;
 
-  factory PhotoDto.fromJson(
-    Map<String, Object?> json,
-  ) =>
-      _$PhotoDtoFromJson(
-        json,
-      );
+  factory PhotoDto.fromJson(Map<String, Object?> json) => _$PhotoDtoFromJson(json);
 
   const PhotoDto._();
 

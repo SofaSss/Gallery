@@ -34,6 +34,8 @@ part 'services/token_service.dart';
 
 part 'services/user_service.dart';
 
+part 'dto/media_objects_dto.dart';
+
 part 'interceptors/access_token_interceptors.dart';
 
 part 'exceptions/connection_exception.dart';
