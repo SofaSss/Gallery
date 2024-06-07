@@ -21,11 +21,14 @@ Future<void> setupDependencies() async {
       () => UserUseCase(
         authRepository: injection(),
         tokenRepository: injection(),
+        userRepository: injection(),
       ),
     )
     ..registerLazySingleton<PhotoUseCase>(
       () => PhotoUseCase(
         photoRepository: injection(),
+        authRepository: injection(),
+        userRepository: injection(),
       ),
     )
     ..registerLazySingleton<TokenRepository>(
@@ -53,6 +56,11 @@ Future<void> setupDependencies() async {
         photosApi: injection(),
       ),
     )
+    ..registerLazySingleton<UserRepository>(
+      () => UserRepositoryImpl(
+        userApi: injection(),
+      ),
+    )
     ..registerLazySingleton<UserSignUpApi>(
       () => UserSignUpApi(
         injection(),
@@ -65,6 +73,11 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<PhotosApi>(
       () => PhotosApi(
+        injection(),
+      ),
+    )
+    ..registerLazySingleton<UserApi>(
+      () => UserApi(
         injection(),
       ),
     )

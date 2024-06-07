@@ -15,7 +15,6 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.main,
     );
   }
 }

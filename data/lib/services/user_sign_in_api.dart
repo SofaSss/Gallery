@@ -23,9 +23,7 @@ abstract class UserSignInApi {
     @Query('client_secret') String clientSecret = ApiConstants.clientSecret,
   });
 
-  @GET('/users')
-  Future<UserSignInDto> getUsers(@Body() UserSignInDto userSignInDto);
 
-  @GET('/users/current')
-  Future<UserSignInDto> currentSignIn();
+
+
 }

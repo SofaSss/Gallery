@@ -8,4 +8,8 @@ abstract class PhotoRepository {
     int? limit,
     String? name,
   );
+
+  Future<PhotoModel> getPhotoById({
+    required String id,
+  });
 }

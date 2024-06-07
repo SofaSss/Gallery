@@ -10,14 +10,14 @@ class UserSignUpImpl implements AuthRepository {
   });
 
   @override
-  Future<UserSignUpModel> signUp(
+  Future<UserModel> signUp(
     String username,
     DateTime? birthday,
     String phone,
     String email,
     String password,
   ) async {
-    final request = UserSignUpDto(
+    final request = UserDto(
       username: username,
       birthday: birthday,
       phone: phone,
@@ -30,7 +30,7 @@ class UserSignUpImpl implements AuthRepository {
     await signUpService.signUp(
       request,
     );
-    return UserSignUpModel(
+    return UserModel(
       username: request.username,
       birthday: request.birthday,
       phone: request.phone,
@@ -59,4 +59,6 @@ class UserSignUpImpl implements AuthRepository {
     // TODO: implement getUsers
     throw UnimplementedError();
   }
+
+
 }
