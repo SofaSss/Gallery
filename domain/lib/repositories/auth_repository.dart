@@ -2,7 +2,7 @@
 part of '../domain.dart';
 
 abstract class AuthRepository {
-  Future<UserSignUpModel> signUp(
+  Future<UserModel> signUp(
     String username,
     DateTime birthday,
     String phone,

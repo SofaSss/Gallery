@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gallery/presentation/resources/theme_resources/app_constants.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
 import 'package:gallery/presentation/routing/app_routing.dart';
+import 'package:gallery/presentation/screens/detailed_image/detailed_image_part.dart';
 import 'package:gallery/presentation/screens/output_images_widget/output_images_part.dart';
 
 @RoutePage()
@@ -35,8 +36,13 @@ class _MainScreenState extends State<MainScreen> {
           providers: [
             BlocProvider<OutputImagesBloc>(
                 create: (_) => OutputImagesBloc(
-                  injection(),
-                )
+                      injection(),
+                    )),
+            BlocProvider<DetailedImageBloc>(
+              create: (_) => DetailedImageBloc(
+                photoUseCase: injection(),
+                userUseCase: injection(),
+              ),
             ),
           ],
           child: Scaffold(

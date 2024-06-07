@@ -2,27 +2,22 @@ part of '../data.dart';
 
 //модель для регистрации
 @freezed
-class UserSignUpDto with _$UserSignUpDto {
-  const factory UserSignUpDto({
-    required String email,
-    required String phone,
-    required String fullName,
-    required String password,
+class UserDto with _$UserDto {
+  const factory UserDto({
+    required String? email,
+    required String? phone,
+    required String? fullName,
+    required String? password,
     required String username,
     required DateTime? birthday,
-    required List<String> roles,
-  }) = _UserSignUpDto;
+    required List<String>? roles,
+  }) = _UserDto;
 
-  factory UserSignUpDto.fromJson(
-    Map<String, Object?> json,
-  ) =>
-      _$UserSignUpDtoFromJson(
-        json,
-      );
+  factory UserDto.fromJson(Map<String, Object?> json) => _$UserDtoFromJson(json);
 
-  const UserSignUpDto._();
+  const UserDto._();
 
-  UserSignUpModel toModel() => UserSignUpModel(
+  UserModel toModel() => UserModel(
         username: username,
         birthday: birthday,
         phone: phone,

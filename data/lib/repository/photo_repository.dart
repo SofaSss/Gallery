@@ -29,4 +29,12 @@ class PhotoRepositoryImpl implements PhotoRepository {
       },
     ).toList();
   }
+
+  @override
+  Future<PhotoModel> getPhotoById({
+    required String id,
+  }) async {
+    final response = await photosApi.getPhotoById(id: id);
+    return response.toModel();
+  }
 }

@@ -15,4 +15,11 @@ abstract class PhotosApi {
     @Query('limit')  int? limit,
     @Query('name') String? name,
   });
+
+  @GET('api/photos/{id}')
+  Future<PhotoDto> getPhotoById({
+    @Path('id') required String id, //@Path указывает, что id - часть пути запроса
+  });
+
+
 }

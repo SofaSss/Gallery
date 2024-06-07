@@ -1,4 +1,6 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:gallery/presentation/screens/detailed_image/detailed_image_part.dart';
 import 'package:gallery/presentation/screens/main_screen/main_screen.dart';
 import '../screens/add_photo/add_photo_part.dart';
 import '../screens/auth/on_boarding/on_boarding_part.dart';
@@ -33,6 +35,9 @@ class AppRouting extends _$AppRouting {
             AutoRoute(page: AddPhotoRoute.page),
             AutoRoute(page: ProfileRoute.page),
           ],
+        ),
+        AutoRoute(
+          page: DetailedImageRoute.page,
         ),
       ];
 }

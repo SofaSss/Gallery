@@ -3,10 +3,12 @@ part of 'usecases_part.dart';
 class UserUseCase {
   final AuthRepository authRepository;
   final TokenRepository tokenRepository;
+  final UserRepository userRepository;
 
-  UserUseCase({
+  UserUseCase( {
     required this.authRepository,
     required this.tokenRepository,
+    required this.userRepository,
   });
 
   Future<void> signUp({
@@ -33,6 +35,12 @@ class UserUseCase {
     await tokenRepository.saveTokens(
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
+    );
+  }
+
+  Future<UserModel> getUserById({required String id}) async {
+    return await userRepository.getUserById(
+     id: id,
     );
   }
 }

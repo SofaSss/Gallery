@@ -26,9 +26,13 @@ part 'dto/token_dto.dart';
 
 part 'repository/auth_repository.dart';
 
+part 'repository/user_repository.dart';
+
 part 'services/user_sign_in_api.dart';
 
 part 'services/token_service.dart';
+
+part 'services/user_service.dart';
 
 part 'interceptors/access_token_interceptors.dart';
 
