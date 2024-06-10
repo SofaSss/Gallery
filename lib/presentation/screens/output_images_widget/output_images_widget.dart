@@ -63,7 +63,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(3.0),
-                            child: Card(
+                            child: ImageWidget(
                               photoModel: state.images[index],
                             ),
                           ),

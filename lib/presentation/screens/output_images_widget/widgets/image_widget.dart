@@ -1,7 +1,7 @@
 part of '../output_images_part.dart';
 
-class Card extends StatefulWidget {
-  const Card({
+class ImageWidget extends StatefulWidget {
+  const ImageWidget({
     super.key,
     required this.photoModel,
   });
@@ -9,10 +9,10 @@ class Card extends StatefulWidget {
   final PhotoModel photoModel;
 
   @override
-  State<Card> createState() => _CardState();
+  State<ImageWidget> createState() => _ImageWidgetState();
 }
 
-class _CardState extends State<Card> with SingleTickerProviderStateMixin {
+class _ImageWidgetState extends State<ImageWidget> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Color?> _animation;
 
@@ -39,7 +39,11 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
         final double sizeCard = (context.screenSize.width / 2) - 20;
         return GestureDetector(
           onTap: () {
-            context.router.push( DetailedImageRoute(id: widget.photoModel.id!));
+            context.router.push(
+              DetailedImageRoute(
+                id: widget.photoModel.id!,
+              ),
+            );
           },
           child: SizedBox(
             width: sizeCard,
@@ -51,25 +55,28 @@ class _CardState extends State<Card> with SingleTickerProviderStateMixin {
                 width: sizeCard,
                 height: sizeCard,
                 fit: BoxFit.cover,
-                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                errorBuilder: (context, exception, stackTrace) {
                   return Container(
                     color: AppColors.gray,
                     child: Center(
                       child: SvgPicture.asset(
                         AppIcons.failureLogo,
                         // color: AppColors.gray,
-                        colorFilter: const ColorFilter.mode(AppColors.gray, BlendMode.color),
+                        colorFilter: const ColorFilter.mode(
+                          AppColors.gray,
+                          BlendMode.color,
+                        ),
                       ),
                     ),
                   );
                 },
-                loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                loadingBuilder: (context, child, loadingProgress) {
                   if (loadingProgress == null) {
                     return child;
                   } else {
                     return AnimatedBuilder(
                       animation: _animation,
-                      builder: (BuildContext context, Widget? child) {
+                      builder: (context, child) {
                         return Container(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
