@@ -34,8 +34,6 @@ part 'services/token_service.dart';
 
 part 'services/user_service.dart';
 
-part 'dto/media_objects_dto.dart';
-
 part 'interceptors/access_token_interceptors.dart';
 
 part 'exceptions/connection_exception.dart';
@@ -55,3 +53,5 @@ part 'repository/photo_repository.dart';
 part 'services/photos_api.dart';
 
 part 'dto/wrapper_dto.dart';
+
+part 'dto/post_photo_dto.dart';

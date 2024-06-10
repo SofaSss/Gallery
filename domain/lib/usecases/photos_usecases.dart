@@ -5,8 +5,7 @@ class PhotoUseCase {
   final AuthRepository authRepository;
   final UserRepository userRepository;
 
-
-  PhotoUseCase( {
+  PhotoUseCase({
     required this.photoRepository,
     required this.authRepository,
     required this.userRepository,
@@ -51,5 +50,32 @@ class PhotoUseCase {
     } else {
       return photo;
     }
+  }
+
+  Future<ImageModel?> postImage({
+    required File file,
+    String? name,
+    int? id,
+  }) async {
+    final request = await photoRepository.postImage(
+      file: file,
+    );
+    return request;
+  }
+
+  Future<void> postPhoto({
+    required File file,
+    String? name,
+    DateTime? dateCreate,
+    String? description,
+    String? image,
+  }) async {
+    final image = await postImage(file: file);
+    await photoRepository.postPhoto(
+      name: name,
+      dateCreate: dateCreate,
+      description: description,
+      image: '${ApiConstants.baseUrl}api/media_objects/${image!.id}/',
+    );
   }
 }

@@ -65,8 +65,8 @@ class _BaseTextFieldState extends State<BaseTextField> {
         style: TextStyle(
           color: getTextColor(),
         ),
-        minLines: widget.isBigText ? 7 : null,
-        maxLines: widget.isBigText ? 10 : null,
+        minLines: widget.isBigText ? 7 : 1,
+        maxLines: widget.isBigText ? 10 : 1,
         decoration: InputDecoration(
           alignLabelWithHint: true,
           labelText: widget.tint,

@@ -12,4 +12,15 @@ abstract class PhotoRepository {
   Future<PhotoModel> getPhotoById({
     required String id,
   });
+
+  Future<ImageModel?> postImage({
+    required File file,
+  });
+
+  Future<void> postPhoto({
+    String? name,
+    DateTime? dateCreate,
+    String? description,
+    String? image,
+  });
 }

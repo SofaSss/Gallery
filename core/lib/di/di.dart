@@ -11,11 +11,7 @@ Future<void> setupDependencies() async {
 
   injection
     ..registerLazySingleton<Dio>(
-      () => Dio(
-        BaseOptions(
-          baseUrl: ApiConstants.baseUrl,
-        ),
-      ),
+      () => dio,
     )
     ..registerLazySingleton<UserUseCase>(
       () => UserUseCase(

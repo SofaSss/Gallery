@@ -33,5 +33,9 @@
   "noImageSelected": "No image selected",
   "tapToChooseImage": "Tap to choose image",
   "name": "Name",
-  "description": "Description"
+  "description": "Description",
+  "confirmation": "Confirmation",
+  "toExit": "Are you sure you want to exit?\nThe entered data will be lost",
+  "exit": "Exit",
+  "photoUploadedSuccessfully": "Photo uploaded successfully"
 }

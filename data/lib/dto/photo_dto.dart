@@ -11,7 +11,11 @@ class PhotoDto with _$PhotoDto {
       name: 'new',
     )
     bool? newPhoto,
+    @JsonKey(
+      name: 'popular',
+    )
     bool? popularPhoto,
+   // String? image,
     ImageDto? image,
     String? user,
   }) = _PhotoDto;
