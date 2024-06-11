@@ -15,6 +15,7 @@ abstract class PhotosApi {
     @Query('page') int? page,
     @Query('limit') int? limit,
     @Query('name') String? name,
+    @Query('user.id')  int? userId,
     @Query('order[id]') String order = 'desc',
   });
 

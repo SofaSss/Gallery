@@ -8,19 +8,21 @@ class PhotoRepositoryImpl implements PhotoRepository {
   });
 
   @override
-  Future<List<PhotoModel>> getPhotos(
+  Future<List<PhotoModel>> getPhotos({
     bool? newPhotos,
     bool? popularPhotos,
     int? page,
     int? limit,
     String? name,
-  ) async {
+    int? userId,
+  }) async {
     final response = await photosApi.getPhoto(
       newPhotos: newPhotos,
       popularPhotos: popularPhotos,
       page: page,
       limit: limit,
       name: name,
+      userId: userId,
     );
 
     return response.data.map(

@@ -11,5 +11,6 @@ class PhotoModel with _$PhotoModel {
     bool? popularPhoto,
     ImageModel? image,
     String? user,
+    int? userId,
   }) = _PhotoModel;
 }

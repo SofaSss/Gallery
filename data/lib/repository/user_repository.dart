@@ -5,14 +5,21 @@ class UserRepositoryImpl implements UserRepository {
 
   UserRepositoryImpl({
     required this.userApi,
-
   });
 
-
   @override
-  Future<UserModel> getUserById(String id,) async {
+  Future<UserModel> getUserById({
+    required String id,
+  }) async {
     return await userApi.getUserById(id: id).then(
           (value) => value.toModel(),
-    );
+        );
+  }
+
+  @override
+  Future<UserModel> getCurrentUser() async {
+    return await userApi.getCurrentUser().then(
+          (value) => value.toModel(),
+        );
   }
 }

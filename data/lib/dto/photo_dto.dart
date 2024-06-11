@@ -15,9 +15,13 @@ class PhotoDto with _$PhotoDto {
       name: 'popular',
     )
     bool? popularPhoto,
-   // String? image,
+    // String? image,
     ImageDto? image,
     String? user,
+    @JsonKey(
+      name: 'user.id',
+    )
+    int? userId,
   }) = _PhotoDto;
 
   factory PhotoDto.fromJson(Map<String, Object?> json) => _$PhotoDtoFromJson(json);

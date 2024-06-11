@@ -5,7 +5,7 @@ class UserUseCase {
   final TokenRepository tokenRepository;
   final UserRepository userRepository;
 
-  UserUseCase( {
+  UserUseCase({
     required this.authRepository,
     required this.tokenRepository,
     required this.userRepository,
@@ -40,7 +40,11 @@ class UserUseCase {
 
   Future<UserModel> getUserById({required String id}) async {
     return await userRepository.getUserById(
-      id,
+      id: id,
     );
+  }
+
+  Future<UserModel> getCurrentUser() async {
+    return await userRepository.getCurrentUser();
   }
 }
