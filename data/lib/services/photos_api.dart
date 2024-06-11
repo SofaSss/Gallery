@@ -25,7 +25,7 @@ abstract class PhotosApi {
 
   @POST('api/media_objects')
   @MultiPart()
-  Future<ImageDto> postImage(
+  Future<ImageDto> imageForPost(
     @Part(name: 'file') File file,
   );
 

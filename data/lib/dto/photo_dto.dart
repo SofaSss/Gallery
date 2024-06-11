@@ -7,15 +7,9 @@ class PhotoDto with _$PhotoDto {
     String? name,
     DateTime? dateCreate,
     String? description,
-    @JsonKey(
-      name: 'new',
-    )
-    bool? newPhoto,
-    @JsonKey(
-      name: 'popular',
-    )
-    bool? popularPhoto,
-   // String? image,
+    @JsonKey(name: 'new') bool? newPhoto,
+    @JsonKey(name: 'popular') bool? popularPhoto,
+    // String? image,
     ImageDto? image,
     String? user,
   }) = _PhotoDto;

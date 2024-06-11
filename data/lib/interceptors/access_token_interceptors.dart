@@ -14,7 +14,6 @@ class AccessTokenInterceptors extends Interceptor {
   ) async {
     if (await HasNetworkHelper.hasNetwork()) {
       final accessToken = await tokenUseCase.getAccessToken();
-      print(accessToken);
       if (accessToken != null) {
         options.headers['Authorization'] = 'Bearer $accessToken';
       }

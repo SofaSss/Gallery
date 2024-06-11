@@ -52,12 +52,12 @@ class PhotoUseCase {
     }
   }
 
-  Future<ImageModel?> postImage({
+  Future<ImageModel?> imageForPost({
     required File file,
     String? name,
     int? id,
   }) async {
-    final request = await photoRepository.postImage(
+    final request = await photoRepository.imageForPost(
       file: file,
     );
     return request;
@@ -70,7 +70,7 @@ class PhotoUseCase {
     String? description,
     String? image,
   }) async {
-    final image = await postImage(file: file);
+    final image = await imageForPost(file: file);
     await photoRepository.postPhoto(
       name: name,
       dateCreate: dateCreate,

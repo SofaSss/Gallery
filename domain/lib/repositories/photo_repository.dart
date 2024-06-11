@@ -13,7 +13,7 @@ abstract class PhotoRepository {
     required String id,
   });
 
-  Future<ImageModel?> postImage({
+  Future<ImageModel?> imageForPost({
     required File file,
   });
 
