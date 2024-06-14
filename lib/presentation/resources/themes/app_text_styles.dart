@@ -1,7 +1,6 @@
 part of 'themes_part.dart';
 
 class AppTextStyles {
-
   static TextTheme appTextStyles = const TextTheme(
     titleLarge: TextStyle(
       fontWeight: FontWeight.w700,
@@ -34,12 +33,18 @@ class AppTextStyles {
       fontFamily: 'Roboto',
       color: AppColors.gray,
     ),
+    bodyLarge: TextStyle(
+      fontWeight: FontWeight.w400,
+      fontSize: 16,
+      fontFamily: 'Roboto',
+      color: AppColors.main,
+    ),
     displaySmall: TextStyle(
       fontWeight: FontWeight.w400,
       fontSize: 12,
       fontFamily: 'Roboto',
     ),
-    bodySmall:  TextStyle(
+    bodySmall: TextStyle(
       fontWeight: FontWeight.w400,
       fontSize: 12,
       fontFamily: 'Roboto',
@@ -56,8 +61,6 @@ class AppTextStyles {
       fontWeight: FontWeight.bold,
       fontSize: 17,
       fontFamily: 'Roboto',
-
     ),
   );
-
 }

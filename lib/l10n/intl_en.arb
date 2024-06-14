@@ -37,5 +37,12 @@
   "confirmation": "Confirmation",
   "toExit": "Are you sure you want to exit?\nThe entered data will be lost",
   "exit": "Exit",
-  "photoUploadedSuccessfully": "Photo uploaded successfully"
+  "photoUploadedSuccessfully": "Photo uploaded successfully",
+  "save": "save",
+  "personalData": "Personal data",
+  "oldPassword": "Old password",
+  "newPassword": "New password",
+  "youCan": "You can",
+  "deleteYourAccount": "delete your account",
+  "signOut": "Sign Out"
 }

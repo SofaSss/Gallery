@@ -47,4 +47,43 @@ class UserUseCase {
   Future<UserModel> getCurrentUser() async {
     return await userRepository.getCurrentUser();
   }
+
+  Future<UserModel> updateUser({
+    required String id,
+    String? email,
+    String? phone,
+    String? fullName,
+    String? username,
+    DateTime? birthday,
+  }) async {
+    UserModel response = await userRepository.updateUser(
+      id: id,
+      email: email,
+      phone: phone,
+      username: username,
+      fullName: fullName,
+      birthday: birthday,
+    );
+    return response;
+  }
+
+  Future<UserModel> updatePassword({
+    required String id,
+    String? oldPassword,
+    String? newPassword,
+  }) async {
+    return await userRepository.updatePassword(
+      id: id,
+      newPassword: newPassword,
+      oldPassword: oldPassword,
+    );
+  }
+
+  Future<void> deleteUser({
+    required String id,
+  }) async {
+    await userRepository.deleteUser(
+      id: id,
+    );
+  }
 }

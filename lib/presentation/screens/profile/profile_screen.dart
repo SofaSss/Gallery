@@ -42,7 +42,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             appBar: AppBar(
               actions: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.router.push(
+                      const EditingProfileRoute(),
+                    );
+                  },
                   icon: SvgPicture.asset(
                     AppIcons.settings,
                     colorFilter: const ColorFilter.mode(

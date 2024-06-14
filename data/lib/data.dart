@@ -24,6 +24,10 @@ part 'dto/user_sign_in_dto.dart';
 
 part 'dto/token_dto.dart';
 
+part 'dto/update_user_dto.dart';
+
+part 'dto/update_password_dto.dart';
+
 part 'repository/auth_repository.dart';
 
 part 'repository/user_repository.dart';

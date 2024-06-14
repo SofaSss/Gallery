@@ -26,7 +26,6 @@ class AccessTokenInterceptors extends Interceptor {
           requestOptions: options,
         ),
       );
-
     }
   }
 
@@ -38,8 +37,8 @@ class AccessTokenInterceptors extends Interceptor {
     if (err.response?.statusCode == 401) {
       final options = RequestOptions();
       try {
-        tokenUseCase.deleteAccessToken();
-        final TokenDto? newTokens = await tokenUseCase.refreshToken();
+        await tokenUseCase.deleteAccessToken();
+        final newTokens = await tokenUseCase.refreshToken();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
 
         final request = await Dio().fetch(options);
@@ -51,6 +50,7 @@ class AccessTokenInterceptors extends Interceptor {
         );
       }
     }
+
+    return handler.next(err);
   }
 }
-
