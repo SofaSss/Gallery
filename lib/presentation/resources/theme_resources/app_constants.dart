@@ -1,6 +1,7 @@
 class AppConstants {
   static const String error = "Ошибка";
   static const String empty = '';
+  static const String whitespace = ' ';
   static const String mask ='+7 (###) ###-##-##';
   static final phoneRegExp = RegExp(r'^\+\d\s\(\d{3}\)\s\d{3}-\d{2}-\d{2}$');
   static final emailRegExp = RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+");

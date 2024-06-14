@@ -44,7 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 IconButton(
                   onPressed: () {
                     context.router.push(
-                      const EditingProfileRoute(),
+                      const UpdateProfileRoute(),
                     );
                   },
                   icon: SvgPicture.asset(

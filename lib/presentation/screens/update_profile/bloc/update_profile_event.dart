@@ -1,4 +1,4 @@
-part of '../editing_profile_part.dart';
+part of '../update_profile_part.dart';
 
 @freezed
 class UpdateProfileEvent with _$UpdateProfileEvent {

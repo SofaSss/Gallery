@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:gallery/presentation/screens/detailed_image/detailed_image_part.dart';
-import 'package:gallery/presentation/screens/editing_profile/editing_profile_part.dart';
 import 'package:gallery/presentation/screens/main_screen/main_screen.dart';
 import '../screens/add_photo/add_photo_part.dart';
 import '../screens/auth/on_boarding/on_boarding_part.dart';
@@ -10,6 +9,7 @@ import '../screens/auth/sign_up/signup_part.dart';
 import '../screens/home_screen/home_screen_part.dart';
 import '../screens/initial/initial_screen.dart';
 import '../screens/profile/profile_part.dart';
+import '../screens/update_profile/update_profile_part.dart';
 
 part 'app_routing.gr.dart';
 
@@ -41,7 +41,7 @@ class AppRouting extends _$AppRouting {
           page: DetailedImageRoute.page,
         ),
         AutoRoute(
-          page: EditingProfileRoute.page,
+          page: UpdateProfileRoute.page,
         ),
       ];
 }

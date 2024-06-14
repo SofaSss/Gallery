@@ -44,5 +44,8 @@
   "newPassword": "New password",
   "youCan": "You can",
   "deleteYourAccount": "delete your account",
-  "signOut": "Sign Out"
+  "signOut": "Sign Out",
+  "failureUpdateProfile": "Profile editing is not available at the moment",
+  "YouSureToExit": "Are you sure you want to exit?",
+  "dataWillBeLost": "The entered data will be lost"
 }

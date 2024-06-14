@@ -1,11 +1,11 @@
-part of 'editing_profile_part.dart';
+part of 'update_profile_part.dart';
 
 @RoutePage()
-class EditingProfileScreen extends StatefulWidget implements AutoRouteWrapper {
-  const EditingProfileScreen({super.key});
+class UpdateProfileScreen extends StatefulWidget implements AutoRouteWrapper {
+  const UpdateProfileScreen({super.key});
 
   @override
-  State<EditingProfileScreen> createState() => _EditingProfileScreenState();
+  State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
 
   @override
   Widget wrappedRoute(BuildContext context) {
@@ -21,7 +21,7 @@ class EditingProfileScreen extends StatefulWidget implements AutoRouteWrapper {
   }
 }
 
-class _EditingProfileScreenState extends State<EditingProfileScreen> {
+class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   DateTime? selectedDate;
   final birthdayController = TextEditingController();
   final userNameController = TextEditingController();
@@ -37,40 +37,14 @@ class _EditingProfileScreenState extends State<EditingProfileScreen> {
       listener: (context, state) {
         if (state.status.isFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: SizedBox(
-                width: context.screenSize.width - 20,
-                height: 45,
-                child: const Row(
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(right: 3.0),
-                      child: Icon(
-                        Icons.info,
-                        color: AppColors.white,
-                      ),
-                    ),
-                    Flexible(
-                      child: Text(
-                        'В данный момент редактирование профиля недоступно',
-                        // softWrap: true,
-                        // overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              duration: const Duration(seconds: 2),
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20.0),
-              ),
-              backgroundColor: AppColors.gray,
+            customSnackBar(
+              context,
+              context.localization.failureUpdateProfile,
             ),
           );
-          context.router.push(
+          context.router.replaceAll([
             const HomeRoute(),
-          );
+          ]);
         } else if (state.status.isSuccess) {
           context.router.replaceAll(
             [
@@ -86,62 +60,26 @@ class _EditingProfileScreenState extends State<EditingProfileScreen> {
       },
       builder: (context, state) {
         return Scaffold(
-          appBar: AppBar(
-            leadingWidth: 100,
-            toolbarHeight: 44,
-            leading: GestureDetector(
-              child: Row(
-                children: [
-                  SvgPicture.asset(
-                    AppIcons.back,
-                    colorFilter: const ColorFilter.mode(
-                      AppColors.blue,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  Text(
-                    context.localization.cancel,
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                ],
-              ),
-              onTap: () {
-                _showExitDialog(context: context);
-              },
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  context.read<UpdateProfileBloc>().add(
-                        UpdateProfileEvent.updateProfile(
-                          userName: userNameController.text,
-                          birthday: birthdayController.text,
-                          email: emailController.text,
-                          phone: phoneNumberController.text,
-                        ),
-                      );
-                  context.read<UpdateProfileBloc>().add(
-                        UpdateProfileEvent.updatePassword(
-                          oldPassword: oldPasswordController.text,
-                          newPassword: newPasswordController.text,
-                        ),
-                      );
-                },
-                child: Text(
-                  context.localization.save,
-                  style: const TextStyle(
-                    color: AppColors.main,
-                  ),
+          appBar: CustomAppBar(
+            onCancel: () {
+              _showExitDialog(context: context);
+            },
+            onSave: () {
+              context.read<UpdateProfileBloc>().add(
+                UpdateProfileEvent.updateProfile(
+                  userName: userNameController.text,
+                  birthday: birthdayController.text,
+                  email: emailController.text,
+                  phone: phoneNumberController.text,
                 ),
-              ),
-            ],
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(1.0),
-              child: Container(
-                color: AppColors.grayLight,
-                height: 1.0,
-              ),
-            ),
+              );
+              context.read<UpdateProfileBloc>().add(
+                UpdateProfileEvent.updatePassword(
+                  oldPassword: oldPasswordController.text,
+                  newPassword: newPasswordController.text,
+                ),
+              );
+            },
           ),
           body: SingleChildScrollView(
             child: Column(
@@ -241,6 +179,9 @@ class _EditingProfileScreenState extends State<EditingProfileScreen> {
                       Text(
                         context.localization.youCan,
                         style: Theme.of(context).textTheme.displayMedium,
+                      ),
+                      const Text(
+                        AppConstants.whitespace,
                       ),
                       TextButton(
                         onPressed: () {

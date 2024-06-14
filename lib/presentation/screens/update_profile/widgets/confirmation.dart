@@ -1,4 +1,4 @@
-part of '../editing_profile_part.dart';
+part of '../update_profile_part.dart';
 
 void _showExitDialog({required BuildContext context, UpdateProfileEvent? event}) {
   showCupertinoDialog(
@@ -15,10 +15,14 @@ void _showExitDialog({required BuildContext context, UpdateProfileEvent? event})
               title: Text(
                 context.localization.confirmation,
               ),
-              content: const Column(
+              content: Column(
                 children: [
-                  Text('Are you sure you want to exit? '),
-                  Text('The entered data will be lost'),
+                  Text(
+                    context.localization.YouSureToExit,
+                  ),
+                  Text(
+                    context.localization.dataWillBeLost,
+                  ),
                 ],
               ),
               actions: <Widget>[
@@ -40,8 +44,10 @@ void _showExitDialog({required BuildContext context, UpdateProfileEvent? event})
                         ],
                       );
                     } else {
-                      context.router.push(
-                        const HomeRoute(),
+                      context.router.replaceAll(
+                        [
+                          const HomeRoute(),
+                        ],
                       );
                     }
                   },

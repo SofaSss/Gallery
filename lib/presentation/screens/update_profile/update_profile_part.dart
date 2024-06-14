@@ -5,7 +5,6 @@ import 'package:core/di/di_part.dart';
 import 'package:domain/usecases/usecases_part.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -20,7 +19,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import '../../resources/theme_resources/app_constants.dart';
 
-part 'editing_profile_screen.dart';
+part 'update_profile_screen.dart';
 
 part 'bloc/update_profile_bloc.dart';
 
@@ -28,8 +27,10 @@ part 'bloc/update_profile_event.dart';
 
 part 'bloc/update_profile_state.dart';
 
-part 'editing_profile_part.freezed.dart';
+part 'update_profile_part.freezed.dart';
 
 part 'widgets/confirmation.dart';
 
 part 'widgets/snackbar.dart';
+
+part 'widgets/app_bar.dart';
