@@ -10,14 +10,11 @@ class BaseCircularProgressIndicator extends StatelessWidget {
         const SizedBox(
           height: 300,
         ),
-        const Center(
+        Center(
           child: SizedBox(
             height: 40,
             width: 40,
-            child: CircularProgressIndicator(
-              strokeWidth: 1.5,
-              color: AppColors.gray,
-            ),
+            child: CustomCircularProgressIndicator.custom(),
           ),
         ),
         Text(

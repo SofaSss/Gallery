@@ -16,9 +16,11 @@ void _showExitDialog(BuildContext context) {
             isDestructiveAction: true,
             onPressed: () {
               Navigator.pop(context); // Закрыть диалоговое окно
-              context.router.replaceAll([
-                const HomeRoute(),
-              ]);
+              context.router.replaceAll(
+                [
+                  const HomeRoute(),
+                ],
+              );
             },
             child: Text(
               context.localization.exit,
