@@ -18,6 +18,10 @@ import 'package:image_picker/image_picker.dart';
 
 part 'add_photo_screen.dart';
 
+part 'widgets/snackbar.dart';
+
+part 'widgets/choose_image_widget.dart';
+
 part 'bloc/add_photo_bloc.dart';
 
 part 'bloc/add_photo_state.dart';

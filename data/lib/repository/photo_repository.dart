@@ -26,7 +26,7 @@ class PhotoRepositoryImpl implements PhotoRepository {
     );
 
     return response.data.map(
-      (photo) {
+          (photo) {
         return photo.toModel();
       },
     ).toList();
@@ -41,8 +41,8 @@ class PhotoRepositoryImpl implements PhotoRepository {
   }
 
   @override
-  Future<ImageModel?> postImage({required File file}) async {
-    final request = await photosApi.postImage(
+  Future<ImageModel?> imageForPost({required File file}) async {
+    final request = await photosApi.imageForPost(
       file,
     );
     return request.toImageModel();
