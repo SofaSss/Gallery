@@ -38,7 +38,7 @@ class AccessTokenInterceptors extends Interceptor {
       final options = RequestOptions();
       try {
         await tokenUseCase.deleteAccessToken();
-        final newTokens = await tokenUseCase.refreshToken();
+        final newTokens = await tokenUseCase.refreshTokens();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
 
         final request = await Dio().fetch(options);
