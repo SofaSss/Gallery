@@ -7,21 +7,14 @@ class PhotoDto with _$PhotoDto {
     String? name,
     DateTime? dateCreate,
     String? description,
-    @JsonKey(
-      name: 'new',
-    )
-    bool? newPhoto,
-    bool? popularPhoto,
+    @JsonKey(name: 'new') bool? newPhoto,
+    @JsonKey(name: 'popular') bool? popularPhoto,
+    // String? image,
     ImageDto? image,
     String? user,
   }) = _PhotoDto;
 
-  factory PhotoDto.fromJson(
-    Map<String, Object?> json,
-  ) =>
-      _$PhotoDtoFromJson(
-        json,
-      );
+  factory PhotoDto.fromJson(Map<String, Object?> json) => _$PhotoDtoFromJson(json);
 
   const PhotoDto._();
 

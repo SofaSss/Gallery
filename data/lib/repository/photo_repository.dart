@@ -37,4 +37,35 @@ class PhotoRepositoryImpl implements PhotoRepository {
     final response = await photosApi.getPhotoById(id: id);
     return response.toModel();
   }
+
+  @override
+  Future<ImageModel?> imageForPost({required File file}) async {
+    final request = await photosApi.imageForPost(
+      file,
+    );
+    return request.toImageModel();
+  }
+
+  @override
+  Future<PhotoModel> postPhoto({
+    int? id,
+    String? name,
+    DateTime? dateCreate,
+    String? description,
+    bool? newPhoto,
+    bool? popularPhoto,
+    String? image,
+  }) async {
+    final request = await photosApi.postPhoto(
+      PostPhotoDto(
+        name: name,
+        description: description,
+        dateCreate: dateCreate,
+        image: image,
+        newPhoto: true,
+        popularPhoto: false,
+      ),
+    );
+    return request.toModel();
+  }
 }

@@ -40,7 +40,7 @@ class UserUseCase {
 
   Future<UserModel> getUserById({required String id}) async {
     return await userRepository.getUserById(
-     id: id,
+      id,
     );
   }
 }

@@ -53,3 +53,5 @@ part 'repository/photo_repository.dart';
 part 'services/photos_api.dart';
 
 part 'dto/wrapper_dto.dart';
+
+part 'dto/post_photo_dto.dart';
