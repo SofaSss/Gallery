@@ -1,6 +1,7 @@
 library domain;
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -19,6 +20,8 @@ part 'models/token_model.dart';
 part 'repositories/token_repository.dart';
 
 part 'models/image_model.dart';
+
+part 'models/post_photo_model.dart';
 
 part 'models/photos_model.dart';
 

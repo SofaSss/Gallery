@@ -72,31 +72,17 @@ class _NewScreenState extends State<OutputImagesWidget> {
                     },
                   ),
                   if (!state.hasReachedEnd) ...[
-                    const BaseCircularProgressIndicator(),
+                    const CircularProgressIndicator(
+                      strokeWidth: 1.5,
+                      color: AppColors.gray,
+                    ),
                   ],
                 ],
                 if (state.status.isFailure) ...[
                   const FailureWidget(),
                 ],
                 if (state.status.isLoading) ...[
-                  Column(
-                    children: [
-                      const SizedBox(
-                        height: 300,
-                      ),
-                      const Center(
-                        child: SizedBox(
-                          height: 40,
-                          width: 40,
-                          child: BaseCircularProgressIndicator(),
-                        ),
-                      ),
-                      Text(
-                        context.localization.loading,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      )
-                    ],
-                  ),
+                  const BaseCircularProgressIndicator(),
                 ],
               ],
             ),

@@ -8,12 +8,14 @@ abstract class PhotosApi {
   }) = _PhotosApi;
 
   @GET('api/photos')
-  Future<ResponseWrapperDto<PhotoDto>> getPhoto({ //асинхронный запрос, результатом которого будет объект ResponseWrapperDto, содержащий данные типа PhotoDto.
-    @Query('new')  bool? newPhotos,
-    @Query('popular')  bool? popularPhotos,
-    @Query('page')  int? page,
-    @Query('limit')  int? limit,
+  Future<ResponseWrapperDto<PhotoDto>> getPhoto({
+    //асинхронный запрос, результатом которого будет объект ResponseWrapperDto, содержащий данные типа PhotoDto.
+    @Query('new') bool? newPhotos,
+    @Query('popular') bool? popularPhotos,
+    @Query('page') int? page,
+    @Query('limit') int? limit,
     @Query('name') String? name,
+    @Query('order[id]') String order = 'desc',
   });
 
   @GET('api/photos/{id}')
@@ -21,5 +23,15 @@ abstract class PhotosApi {
     @Path('id') required String id, //@Path указывает, что id - часть пути запроса
   });
 
+  @POST('api/media_objects')
+  @MultiPart()
+  Future<ImageDto> imageForPost(
+    @Part(name: 'file') File file,
+  );
 
+  @POST('/api/photos')
+  Future<PhotoDto> postPhoto(
+    @Body() PostPhotoDto postPhotoDto,
+
+  );
 }

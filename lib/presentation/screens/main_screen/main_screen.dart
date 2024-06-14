@@ -32,6 +32,7 @@ class _MainScreenState extends State<MainScreen> {
       ),
       builder: (context, child) {
         final tabsRouter = AutoTabsRouter.of(context);
+
         return MultiBlocProvider(
           providers: [
             BlocProvider<OutputImagesBloc>(
@@ -48,29 +49,39 @@ class _MainScreenState extends State<MainScreen> {
           child: Scaffold(
             body: child,
             bottomNavigationBar: BottomNavigationBar(
-              selectedIconTheme: const IconThemeData(
-                color: AppColors.main,
-              ),
-              unselectedIconTheme: const IconThemeData(
-                color: AppColors.blue,
-              ),
               currentIndex: tabsRouter.activeIndex,
               onTap: (index) {
-                tabsRouter.setActiveIndex(
-                  index,
-                );
+                tabsRouter.setActiveIndex(index);
               },
               items: [
                 BottomNavigationBarItem(
-                  icon: SvgPicture.asset(AppIcons.home),
+                  icon: SvgPicture.asset(
+                    AppIcons.home,
+                    colorFilter: ColorFilter.mode(
+                      tabsRouter.activeIndex == 0 ? AppColors.main : AppColors.gray,
+                      BlendMode.srcATop,
+                    ),
+                  ),
                   label: AppConstants.empty,
                 ),
                 BottomNavigationBarItem(
-                  icon: SvgPicture.asset(AppIcons.camera),
+                  icon: SvgPicture.asset(
+                    AppIcons.camera,
+                    colorFilter: ColorFilter.mode(
+                      tabsRouter.activeIndex == 1 ? AppColors.main : AppColors.gray,
+                      BlendMode.srcATop,
+                    ),
+                  ),
                   label: AppConstants.empty,
                 ),
                 BottomNavigationBarItem(
-                  icon: SvgPicture.asset(AppIcons.profile),
+                  icon: SvgPicture.asset(
+                    AppIcons.profile,
+                    colorFilter: ColorFilter.mode(
+                      tabsRouter.activeIndex == 2 ? AppColors.main : AppColors.gray,
+                      BlendMode.srcATop,
+                    ),
+                  ),
                   label: AppConstants.empty,
                 ),
               ],
