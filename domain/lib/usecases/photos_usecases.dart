@@ -62,7 +62,7 @@ class PhotoUseCase {
     String? name,
     int? id,
   }) async {
-    final request = await photoRepository.postImage(
+    final request = await photoRepository.imageForPost(
       file: file,
     );
     return request;

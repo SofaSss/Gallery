@@ -12,21 +12,8 @@ class AddPhotoScreen extends StatefulWidget {
 Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);
 
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
-  File? _image;
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
-  final ImagePicker picker = ImagePicker();
-
-  Future getImage() async {
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-    setState(
-      () {
-        if (pickedFile != null) {
-          _image = File(pickedFile.path);
-        }
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,37 +24,12 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
       child: BlocListener<AddPhotoBloc, AddPhotoState>(
         listener: (context, state) {
           if (state.status == Status.success) {
-            // Clear the fields and image
             nameController.clear();
             descriptionController.clear();
-            setState(() {
-              _image = null;
-            });
-
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: SizedBox(
-                  width: context.screenSize.width - 20,
-                  height: 25,
-                  child: Row(
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.only(right: 8.0),
-                        child: Icon(
-                          Icons.info,
-                          color: AppColors.white,
-                        ),
-                      ),
-                      Text(context.localization.photoUploadedSuccessfully),
-                    ],
-                  ),
-                ),
-                duration: const Duration(seconds: 2),
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20.0),
-                ),
-                backgroundColor: AppColors.gray,
+              baseSnackBar(
+                context,
+                context.localization.photoUploadedSuccessfully,
               ),
             );
             context.router.replaceAll(
@@ -150,7 +112,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                     onPressed: () {
                       context.read<AddPhotoBloc>().add(
                             AddPhotoEvent.postPhoto(
-                              file: _image!,
+                              file: state.image!,
                               name: nameController.text,
                               dateTime: DateTime.now(),
                               description: descriptionController.text,
@@ -170,38 +132,16 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                 child: Column(
                   children: [
                     GestureDetector(
-                      onTap: getImage,
+                      onTap: () {
+                        context.read<AddPhotoBloc>().add(
+                              const AddPhotoEvent.pickImage(),
+                            );
+                      },
                       child: Container(
                         height: context.screenSize.height / 2 - 70,
                         width: context.screenSize.width,
                         color: AppColors.grayLight,
-                        child: _image == null
-                            ? Center(
-                                child: Column(
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: 100,
-                                        bottom: 10,
-                                      ),
-                                      child: SvgPicture.asset(
-                                        AppIcons.failureLogo,
-                                        colorFilter: const ColorFilter.mode(
-                                          AppColors.gray,
-                                          BlendMode.srcIn,
-                                        ),
-                                      ),
-                                    ),
-                                    Text(
-                                      context.localization.noImageSelected,
-                                    ),
-                                    Text(
-                                      context.localization.tapToChooseImage,
-                                    ),
-                                  ],
-                                ),
-                              )
-                            : Image.file(_image!),
+                        child: state.image == null ? const ChooseImageWidget() : Image.file(state.image!),
                       ),
                     ),
                     Padding(

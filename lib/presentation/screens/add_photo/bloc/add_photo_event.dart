@@ -8,4 +8,6 @@ class AddPhotoEvent with _$AddPhotoEvent {
     String? description,
     DateTime? dateTime,
   }) = _PostPhoto;
+
+  const factory AddPhotoEvent.pickImage() = _PickImage;
 }
