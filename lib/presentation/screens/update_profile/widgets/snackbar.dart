@@ -23,7 +23,7 @@ SnackBar customSnackBar(BuildContext context, String message) {
         ],
       ),
     ),
-    duration: const Duration(seconds: 2),
+    duration: const Duration(seconds: 4),
     behavior: SnackBarBehavior.floating,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(20.0),

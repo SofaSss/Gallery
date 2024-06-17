@@ -18,8 +18,7 @@ class ValidationHelper {
     bool isPhoneValid = AppConstants.phoneRegExp.hasMatch(phone);
     if (!isPhoneValid && phone.isNotEmpty) {
       return {InputErrorTypeEnum.phone: InputFieldError.wrongPhoneNumber};
-    } else
-      if (phone.isEmpty) {
+    } else if (phone.isEmpty) {
       return {InputErrorTypeEnum.phone: InputFieldError.emptyField};
     }
     return {};
@@ -62,9 +61,16 @@ class ValidationHelper {
   static Map<InputErrorTypeEnum, InputFieldError> validateSignInPassword({
     required String password,
   }) {
+    bool isPasswordValid = AppConstants.passwordRegExp.hasMatch(password);
+
     if (password.isEmpty) {
       return {
         InputErrorTypeEnum.password: InputFieldError.emptyField,
+      };
+    }
+    else if (!isPasswordValid && password.isNotEmpty) {
+      return {
+        InputErrorTypeEnum.password: InputFieldError.insecurePassword,
       };
     }
     return {};

@@ -15,13 +15,11 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     _SignIn event,
     Emitter<SignInState> emit,
   ) async {
-
     emit(
       state.copyWith(
         status: Status.loading,
       ),
     );
-
 
     final errors = {
       ...ValidationHelper.validateEmail(email: event.email),
@@ -36,7 +34,6 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
         ),
       );
     }
-
 
     try {
       emit(

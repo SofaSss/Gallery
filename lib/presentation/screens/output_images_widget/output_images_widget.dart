@@ -35,8 +35,8 @@ class _NewScreenState extends State<OutputImagesWidget> {
             widget.searchController.clear();
             widget.bloc.add(
               const OutputImagesEvent.loadNewImages(
-                refresh: true,
                 search: null,
+                refresh: true,
               ),
             );
           },

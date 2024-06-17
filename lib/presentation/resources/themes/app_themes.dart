@@ -37,5 +37,12 @@ class AppThemes {
     textButtonTheme: TextButtonThemeData(
       style: AppButtonStyles.textButtonTheme.style,
     ),
+    appBarTheme: const AppBarTheme(
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+    ),
   );
 }

@@ -16,6 +16,7 @@ class _WelcomeScreenState extends State<OnBoardingScreen> {
         padding: const EdgeInsets.only(
           top: 170,
           left: 12,
+          right: 12,
         ),
         child: Column(
           children: [
@@ -31,6 +32,7 @@ class _WelcomeScreenState extends State<OnBoardingScreen> {
               child: Text(
                 context.localization.welcomeToGallery,
                 style: Theme.of(context).textTheme.titleLarge,
+                textAlign: TextAlign.center,
               ),
             ),
             Padding(

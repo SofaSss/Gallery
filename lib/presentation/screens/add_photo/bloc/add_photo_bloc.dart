@@ -12,7 +12,9 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
   Future<void> _postPhoto(_PostPhoto event, Emitter<AddPhotoState> emit) async {
     try {
       emit(
-        state.copyWith(status: Status.loading),
+        state.copyWith(
+          status: Status.loading,
+        ),
       );
 
       await photoUseCase.postPhoto(
@@ -23,7 +25,10 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
       );
 
       emit(
-        state.copyWith(status: Status.success),
+        state.copyWith(
+          status: Status.success,
+          image: null,
+        ),
       );
     } catch (_) {
       emit(

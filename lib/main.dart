@@ -40,6 +40,7 @@ class _GalleryState extends State<Gallery> {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
+      locale: const Locale('ru'),
       title: 'Flutter Demo',
       theme: AppThemes.lightTheme,
       routerConfig: _appRouter.config(),

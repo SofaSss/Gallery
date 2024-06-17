@@ -2,7 +2,10 @@ part of 'home_screen_part.dart';
 
 @RoutePage()
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+  });
+
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -16,18 +19,18 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   final OutputImagesBloc newBloc = OutputImagesBloc(
     injection(),
   )..add(
-    const OutputImagesEvent.loadNewImages(
-      newPhoto: true,
-    ),
-  );
+      const OutputImagesEvent.loadNewImages(
+        newPhoto: true,
+      ),
+    );
 
   final OutputImagesBloc popularBloc = OutputImagesBloc(
     injection(),
   )..add(
-    const OutputImagesEvent.loadNewImages(
-      popularPhoto: true,
-    ),
-  );
+      const OutputImagesEvent.loadNewImages(
+        popularPhoto: true,
+      ),
+    );
 
   @override
   void initState() {
@@ -38,7 +41,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
 
   void _handleTabSelection() {
     setState(
-          () {
+      () {
         searchController.clear();
         FocusScope.of(context).unfocus();
       },
@@ -63,33 +66,35 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     return DefaultTabController(
       initialIndex: 0,
       length: 2,
-      child: Builder(builder: (context) {
-        return GestureDetector(
-          onTap: () {
-            FocusScope.of(context).unfocus();
-          },
-          child: Scaffold(
-            appBar: PreferredSize(
-              preferredSize: const Size.fromHeight(kToolbarHeight),
-              child: SearchAppBar(
-                searchController: searchController,
-                bloc: getTabIndex() == 0 ? newBloc : popularBloc,
+      child: Builder(
+        builder: (context) {
+          return GestureDetector(
+            onTap: () {
+              FocusScope.of(context).unfocus();
+            },
+            child: Scaffold(
+              appBar: PreferredSize(
+                preferredSize: const Size.fromHeight(kToolbarHeight),
+                child: SearchAppBar(
+                  searchController: searchController,
+                  bloc: getTabIndex() == 0 ? newBloc : popularBloc,
+                ),
+              ),
+              body: BaseTabBar(
+                tabController: tabController,
+                newWidget: OutputImagesWidget(
+                  searchController: searchController,
+                  bloc: newBloc,
+                ),
+                popularWidget: OutputImagesWidget(
+                  searchController: searchController,
+                  bloc: popularBloc,
+                ),
               ),
             ),
-            body: BaseTabBar(
-              tabController: tabController,
-              newWidget: OutputImagesWidget(
-                searchController: searchController,
-                bloc: newBloc,
-              ),
-              popularWidget: OutputImagesWidget(
-                searchController: searchController,
-                bloc: popularBloc,
-              ),
-            ),
-          ),
-        );
-      },),
+          );
+        },
+      ),
     );
   }
 }
