@@ -42,7 +42,7 @@ class PhotoRepositoryImpl implements PhotoRepository {
 
   @override
   Future<ImageModel?> imageForPost({required File file}) async {
-    final request = await photosApi.postImage(
+    final request = await photosApi.imageForPost(
       file,
     );
     return request.toImageModel();

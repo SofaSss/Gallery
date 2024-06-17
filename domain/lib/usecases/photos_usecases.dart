@@ -29,6 +29,17 @@ class PhotoUseCase {
     );
   }
 
+  Future<List<PhotoModel>> getPhotosForCurrentUser({
+    int? page,
+    int? limit,
+    int? userId,
+  }) async {
+    return await photoRepository.getPhotos(
+      page: page,
+      limit: limit,
+      userId: userId,
+    );
+  }
 
   Future<PhotoModel> getPhotoById({
     required String id,
@@ -57,7 +68,7 @@ class PhotoUseCase {
     }
   }
 
-  Future<ImageModel?> postImage({
+  Future<ImageModel?> imageForPost({
     required File file,
     String? name,
     int? id,
@@ -75,7 +86,7 @@ class PhotoUseCase {
     String? description,
     String? image,
   }) async {
-    final image = await postImage(file: file);
+    final image = await imageForPost(file: file);
     await photoRepository.postPhoto(
       name: name,
       dateCreate: dateCreate,
