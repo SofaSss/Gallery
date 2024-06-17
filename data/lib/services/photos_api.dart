@@ -3,9 +3,9 @@ part of '../data.dart';
 @RestApi()
 abstract class PhotosApi {
   factory PhotosApi(
-      Dio dio, {
-        String? baseUrl,
-      }) = _PhotosApi;
+    Dio dio, {
+    String? baseUrl,
+  }) = _PhotosApi;
 
   @GET('api/photos')
   Future<ResponseWrapperDto<PhotoDto>> getPhoto({
@@ -27,13 +27,12 @@ abstract class PhotosApi {
   @POST('api/media_objects')
   @MultiPart()
   Future<ImageDto> imageForPost(
-      @Part(name: 'file') File file,
-      );
+    @Part(name: 'file') File file,
+  );
 
   @POST('/api/photos')
   Future<PhotoDto> postPhoto(
-      @Body() PostPhotoDto postPhotoDto,
+    @Body() PostPhotoDto postPhotoDto,
 
-      );
+  );
 }
-

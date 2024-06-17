@@ -5,7 +5,7 @@ part of '../data.dart';
 class UserDto with _$UserDto {
   const factory UserDto({
     @JsonKey(name: 'id')
-    required int? userId,
+    int? userId,
     required String? email,
     required String? phone,
     required String? fullName,
