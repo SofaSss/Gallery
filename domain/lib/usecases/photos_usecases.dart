@@ -29,17 +29,6 @@ class PhotoUseCase {
     );
   }
 
-  Future<List<PhotoModel>> getPhotosForCurrentUser({
-    int? page,
-    int? limit,
-    int? userId,
-  }) async {
-    return await photoRepository.getPhotos(
-      page: page,
-      limit: limit,
-      userId: userId,
-    );
-  }
 
   Future<PhotoModel> getPhotoById({
     required String id,

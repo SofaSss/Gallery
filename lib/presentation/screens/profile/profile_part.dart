@@ -12,6 +12,7 @@ import 'package:gallery/presentation/enums/enum_part.dart';
 import 'package:gallery/presentation/extensions/extensions_part.dart';
 import 'package:gallery/presentation/resources/theme_resources/app_constants.dart';
 import 'package:gallery/presentation/resources/theme_resources/theme_resources_part.dart';
+import 'package:gallery/presentation/routing/app_routing.dart';
 import 'package:gallery/presentation/screens/output_images_widget/output_images_part.dart';
 
 import '../../widgets/base_widgets_part.dart';
