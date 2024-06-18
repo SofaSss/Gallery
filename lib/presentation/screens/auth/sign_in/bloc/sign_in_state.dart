@@ -8,5 +8,6 @@ class SignInState with _$SignInState {
     @Default({}) Map<InputErrorTypeEnum, InputFieldError> errors,
     String? accessToken,
     String? refreshToken,
+    String? errorMessage,
   }) = _SignInState;
 }

@@ -14,7 +14,7 @@ abstract class TokenRepository {
 
   Future<void> deleteRefreshToken();
 
-  Future<TokenModel?> refreshToken({
+  Future<TokenModel?> refreshTokens({
     required String refreshToken,
   });
 

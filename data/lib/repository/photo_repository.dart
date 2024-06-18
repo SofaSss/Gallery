@@ -26,7 +26,7 @@ class PhotoRepositoryImpl implements PhotoRepository {
     );
 
     return response.data.map(
-      (photo) {
+          (photo) {
         return photo.toModel();
       },
     ).toList();

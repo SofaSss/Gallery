@@ -25,7 +25,6 @@ class AccessTokenInterceptors extends Interceptor {
           requestOptions: options,
         ),
       );
-
     }
   }
 
@@ -34,11 +33,11 @@ class AccessTokenInterceptors extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
+    final options = RequestOptions();
     if (err.response?.statusCode == 401) {
-      final options = RequestOptions();
       try {
-        tokenUseCase.deleteAccessToken();
-        final TokenDto? newTokens = await tokenUseCase.refreshToken();
+        await tokenUseCase.deleteAccessToken();
+        final newTokens = await tokenUseCase.refreshTokens();
         options.headers['Authorization'] = 'Bearer ${newTokens!.accessToken}';
 
         final request = await Dio().fetch(options);
@@ -49,7 +48,38 @@ class AccessTokenInterceptors extends Interceptor {
           TokenException(requestOptions: options),
         );
       }
+    } else if (err.response?.statusCode == 400) {
+      final responseData = err.response!.data;
+      final error = responseData['error'];
+      final errorDescription = responseData['error_description'];
+      if (error == 'invalid_grant') {
+        handler.reject(
+          ApiError(
+            requestOptions: err.requestOptions,
+            errorMessage: errorDescription,
+          ),
+        );
+        return;
+      }
+    } else if (err.response?.statusCode == 413) {
+      return handler.reject(
+        ApiError(
+          requestOptions: err.requestOptions,
+        ),
+      );
     }
+
+    if (err.response != null) {
+      final responseData = err.response!.data;
+      final signUpErrorMessage = responseData['detail'];
+      return handler.reject(
+        ApiError(
+          requestOptions: err.requestOptions,
+          errorMessage: signUpErrorMessage,
+        ),
+      );
+    }
+
+    return handler.next(err);
   }
 }
-

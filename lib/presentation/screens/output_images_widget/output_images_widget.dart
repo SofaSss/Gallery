@@ -35,8 +35,8 @@ class _NewScreenState extends State<OutputImagesWidget> {
             widget.searchController.clear();
             widget.bloc.add(
               const OutputImagesEvent.loadNewImages(
-                refresh: true,
                 search: null,
+                refresh: true,
               ),
             );
           },
@@ -90,7 +90,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
                   ],
                 ],
                 if (state.status.isFailure) ...[
-                  const FailureWidget(),
+                  const NoPicturesFailureWidget(),
                 ],
                 if (state.status.isLoading) ...[
                   const BaseCircularProgressIndicator(),

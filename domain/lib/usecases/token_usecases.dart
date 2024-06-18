@@ -10,10 +10,13 @@ class TokenUseCases {
   Future<TokenDto?> refreshAccessToken({
     required String refreshToken,
   }) async {
-  final request = await tokenRepository.refreshToken(
+    final request = await tokenRepository.refreshTokens(
       refreshToken: refreshToken,
     );
-    return TokenDto(refreshToken: request!.refreshToken, accessToken: request.accessToken);
+    return TokenDto(
+      refreshToken: request!.refreshToken,
+      accessToken: request.accessToken,
+    );
   }
 
   Future<String?> getAccessToken() async {
@@ -42,7 +45,7 @@ class TokenUseCases {
     );
   }
 
-  Future<TokenDto?> refreshToken() async {
+  Future<TokenDto?> refreshTokens() async {
     //проверить есть ли рефреш токен если да то отправить запрос на получение токенов
     //проверить пришел ли ответ из запроса, если да то достать оттуда аксес токен и закинуть сюда options.headers['Authorization'] = 'Bear ${userUseCase.getAccessToken()}';
     final String? refreshToken = await getRefreshToken();

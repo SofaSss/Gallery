@@ -23,7 +23,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
       ),
       child: BlocListener<AddPhotoBloc, AddPhotoState>(
         listener: (context, state) {
-          if (state.status == Status.success) {
+          if (state.status == Status.success && state.image == null) {
             nameController.clear();
             descriptionController.clear();
             ScaffoldMessenger.of(context).showSnackBar(

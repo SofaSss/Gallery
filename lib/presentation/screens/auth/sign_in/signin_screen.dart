@@ -11,8 +11,8 @@ class SignInScreen extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) {
     return BlocProvider(
       create: (_) => SignInBloc(
-       storage:  injection(),
-       userUseCase:  injection(),
+        storage: injection(),
+        userUseCase: injection(),
       ),
       child: this,
     );
@@ -146,9 +146,25 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
               );
             case Status.failure:
-              return Center(
-                child: Text(context.localization.errorHasOccurred),
-              );
+              if (state.errorMessage != null) {
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      customSnackBar(
+                        iconColor: AppColors.errorRed,
+                        context: context,
+                        message: state.errorMessage!
+                      ),
+                    );
+                  },
+                );
+                context.router.push(
+                 const SignInRoute(),
+                );
+                return Container();
+              }
+              return const FailureWidget();
+
             default:
               return const Center(
                 child: SizedBox(

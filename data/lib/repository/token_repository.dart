@@ -35,7 +35,7 @@ class TokenRepositoryImpl implements TokenRepository {
   }
 
   @override
-  Future<TokenModel?> refreshToken({
+  Future<TokenModel?> refreshTokens({
     required String refreshToken,
   }) async {
     final response = await signInService.refresh(

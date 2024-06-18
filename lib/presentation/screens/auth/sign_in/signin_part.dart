@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:data/data.dart';
 import 'package:gallery/presentation/enums/enum_part.dart';
 import 'package:gallery/presentation/helpers/helpers.dart';
 import 'package:gallery/presentation/resources/enums.dart';

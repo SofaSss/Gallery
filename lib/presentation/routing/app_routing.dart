@@ -9,6 +9,7 @@ import '../screens/auth/sign_up/signup_part.dart';
 import '../screens/home_screen/home_screen_part.dart';
 import '../screens/initial/initial_screen.dart';
 import '../screens/profile/profile_part.dart';
+import '../screens/update_profile/update_profile_part.dart';
 
 part 'app_routing.gr.dart';
 
@@ -38,6 +39,9 @@ class AppRouting extends _$AppRouting {
         ),
         AutoRoute(
           page: DetailedImageRoute.page,
+        ),
+        AutoRoute(
+          page: UpdateProfileRoute.page,
         ),
       ];
 }

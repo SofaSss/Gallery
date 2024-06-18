@@ -146,9 +146,9 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
               child: BaseCircularProgressIndicator(),
             );
           } else if (state.status.isFailure) {
-            return const FailureWidget();
+            return const NoPicturesFailureWidget();
           }
-          return const FailureWidget();
+          return const NoPicturesFailureWidget();
         },
       ),
     );

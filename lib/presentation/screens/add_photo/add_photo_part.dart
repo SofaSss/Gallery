@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:core/di/di_part.dart';
+import 'package:data/data.dart';
 import 'package:domain/usecases/usecases_part.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
