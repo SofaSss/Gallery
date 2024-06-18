@@ -44,7 +44,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           appBar: AppBar(
             actions: [
               IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.router.push(
+                    const UpdateProfileRoute(),
+                  );
+                },
                 icon: SvgPicture.asset(
                   AppIcons.settings,
                   colorFilter: const ColorFilter.mode(
@@ -65,7 +69,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           body: state.status.isLoading
               ? const BaseCircularProgressIndicator()
               : state.status.isFailure
-                  ? const FailureWidget()
+                  ? const NoPicturesFailureWidget()
                   : RefreshIndicator(
                       onRefresh: () async {
                         context.read<ProfileBloc>().add(
@@ -107,11 +111,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      '${state.userName}',
+                                      state.userName ?? AppConstants.empty,
                                       style: Theme.of(context).textTheme.titleSmall,
                                     ),
                                     Text(
-                                      '${state.birthday}',
+                                      state.birthday ?? AppConstants.empty,
                                       style: Theme.of(context).textTheme.bodyMedium,
                                     ),
                                   ],
@@ -134,12 +138,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               GridView.builder(
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
-                                itemCount: state.images.where((image) => image.image != null).length,
+                                itemCount: state.images.whereImageNotNull().length,
                                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 4,
                                 ),
                                 itemBuilder: (context, index) {
-                                  final filteredImages = state.images.where((image) => image.image != null).toList();
+                                  final filteredImages = state.images.whereImageNotNull().toList();
                                   return Padding(
                                     padding: const EdgeInsets.all(4.0),
                                     child: GestureDetector(

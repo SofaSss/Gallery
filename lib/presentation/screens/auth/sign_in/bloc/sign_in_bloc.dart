@@ -15,30 +15,27 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     _SignIn event,
     Emitter<SignInState> emit,
   ) async {
-
-    emit(
-      state.copyWith(
-        status: Status.loading,
-      ),
-    );
-
-
-    final errors = {
-      ...ValidationHelper.validateEmail(email: event.email),
-      ...ValidationHelper.validateSignInPassword(password: event.password),
-    };
-
-    if (errors.isNotEmpty) {
-      return emit(
+    try {
+      emit(
         state.copyWith(
-          status: Status.loaded,
-          errors: errors,
+          status: Status.loading,
         ),
       );
-    }
 
+      final errors = {
+        ...ValidationHelper.validateEmail(email: event.email),
+        ...ValidationHelper.validateSignInPassword(password: event.password),
+      };
 
-    try {
+      if (errors.isNotEmpty) {
+        return emit(
+          state.copyWith(
+            status: Status.loaded,
+            errors: errors,
+          ),
+        );
+      }
+
       emit(
         state.copyWith(
           status: Status.loaded,
@@ -54,12 +51,21 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
           status: Status.success,
         ),
       );
-    } catch (_) {
-      emit(
-        state.copyWith(
-          status: Status.failure,
-        ),
-      );
+    } catch (error) {
+      if (error is ApiError) {
+        emit(
+          state.copyWith(
+            status: Status.failure,
+            errorMessage: error.errorMessage,
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            status: Status.failure,
+          ),
+        );
+      }
     }
   }
 }

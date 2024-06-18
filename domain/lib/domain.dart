@@ -26,3 +26,5 @@ part 'models/post_photo_model.dart';
 part 'models/photos_model.dart';
 
 part 'repositories/photo_repository.dart';
+
+part 'extensions/string_extensions.dart';

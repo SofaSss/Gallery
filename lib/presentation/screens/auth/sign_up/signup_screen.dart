@@ -182,7 +182,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ),
                               );
                         },
-                        child: Text(context.localization.signUp),
+                        child: Text(context.localization.signUps),
                       ),
                     ),
                     TextButton(
@@ -212,6 +212,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
             context.router.push(
               const SignInRoute(),
             );
+          } else if (state.status.isFailure) {
+            if (state.errorMessage != null) {
+              WidgetsBinding.instance.addPostFrameCallback(
+                (_) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    customSnackBar(
+                      iconColor: AppColors.errorRed,
+                      context: context,
+                      message: state.errorMessage!
+                          .split('\n')
+                          .where(
+                            (message) => !message.contains('usernameCanonical'),
+                          )
+                          .join('\n'),
+                    ),
+                  );
+                },
+              );
+              context.router.push(const SignUpRoute());
+              return Container();
+            }
+            return const FailureWidget();
           }
 
           return Container();

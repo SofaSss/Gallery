@@ -1,3 +1,4 @@
+import 'package:domain/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:gallery/generated/l10n.dart';
 import 'package:gallery/presentation/enums/enum_part.dart';
@@ -16,3 +17,5 @@ part 'date_time_extensions.dart';
 part 'status_extension.dart';
 
 part 'context_extension.dart';
+
+part 'iterable_extension.dart';
