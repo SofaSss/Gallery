@@ -47,5 +47,7 @@
   "signOut": "Sign Out",
   "failureUpdateProfile": "Profile editing is not available at the moment",
   "YouSureToExit": "Are you sure you want to exit?",
-  "dataWillBeLost": "The entered data will be lost"
+  "dataWillBeLost": "The entered data will be lost",
+  "somethingWentWrong": "Something went wrong...",
+  "signUps": "Sign up"
 }

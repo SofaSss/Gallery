@@ -24,11 +24,7 @@ class FailureWidget extends StatelessWidget {
             ),
           ),
           Text(
-            context.localization.thereIsNoPictures,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          Text(
-            context.localization.pleaseComeBackLater,
+            context.localization.somethingWentWrong,
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],

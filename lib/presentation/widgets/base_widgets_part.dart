@@ -19,4 +19,8 @@ part 'search_appbar.dart';
 
 part 'base_circular_progress_indicator.dart';
 
+part 'no_pictures_widget.dart';
+
 part 'failure_widget.dart';
+
+part 'snackbar.dart';

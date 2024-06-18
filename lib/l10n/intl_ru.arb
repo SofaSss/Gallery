@@ -7,7 +7,7 @@
   "welcomeToGallery": "Добро пожаловать в Галерею!",
   "createAnAccount": "Создать аккаунт",
   "iAlreadyHaveAnAccount": "У меня уже есть аккаунт",
-  "signUp": "Зарегестрироваться",
+  "signUp": "Регистрация",
   "userName": "Имя",
   "birthday": "Дата рождения",
   "phoneNumber": "Номер телефона",
@@ -47,5 +47,7 @@
   "signOut": "Выход",
   "failureUpdateProfile": "В данный момент редактирование профиля недоступно",
   "YouSureToExit": "Вы точно хотите выйти?",
-  "dataWillBeLost": "Введенные данные будут потеряны"
+  "dataWillBeLost": "Введенные данные будут потеряны",
+  "somethingWentWrong": "Что-то пошло не так...",
+  "signUps": "Зарегестрироваться"
 }

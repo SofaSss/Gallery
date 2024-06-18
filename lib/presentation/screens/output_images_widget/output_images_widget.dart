@@ -90,7 +90,7 @@ class _NewScreenState extends State<OutputImagesWidget> {
                   ],
                 ],
                 if (state.status.isFailure) ...[
-                  const FailureWidget(),
+                  const NoPicturesFailureWidget(),
                 ],
                 if (state.status.isLoading) ...[
                   const BaseCircularProgressIndicator(),

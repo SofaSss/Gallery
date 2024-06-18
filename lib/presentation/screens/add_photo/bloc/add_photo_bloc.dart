@@ -47,10 +47,21 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
           ),
         );
       }
-    } catch (_) {
-      emit(
-        state.copyWith(status: Status.failure),
-      );
+    } catch (error) {
+      if (error is ApiError) {
+        emit(
+          state.copyWith(
+            status: Status.failure,
+            errorMessage: error.errorMessage,
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            status: Status.failure,
+          ),
+        );
+      }
     }
   }
 }

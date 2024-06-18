@@ -5,5 +5,6 @@ class AddPhotoState with _$AddPhotoState {
   const factory AddPhotoState({
     @Default(Status.loaded) Status status,
     File? image,
+    String? errorMessage,
   }) = _AddPhotoState;
 }

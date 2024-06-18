@@ -27,7 +27,6 @@ class UpdateProfileBloc extends Bloc<UpdateProfileEvent, UpdateProfileState> {
           phone: user.phone,
         ),
       );
-      print(state.id);
 
     } catch (_) {
       emit(

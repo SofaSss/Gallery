@@ -31,6 +31,4 @@ part 'update_profile_part.freezed.dart';
 
 part 'widgets/confirmation.dart';
 
-part 'widgets/snackbar.dart';
-
 part 'widgets/app_bar.dart';

@@ -47,7 +47,7 @@ class PhotoUseCase {
     final photo = await photoRepository.getPhotoById(id: id.toString());
 
     if (photo.user != null) {
-      final userId = photo.user!.split('/').last;
+      final userId = photo.user!.lastSegment;
 
       final user = await userRepository.getUserById(
         id: userId,

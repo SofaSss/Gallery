@@ -28,7 +28,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             Text(
               context.localization.cancel,
-              style: Theme.of(context).textTheme.labelMedium,
+              style: context.textTheme.labelMedium,
             ),
           ],
         ),

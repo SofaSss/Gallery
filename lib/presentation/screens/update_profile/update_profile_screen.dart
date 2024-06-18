@@ -38,8 +38,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         if (state.status.isFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             customSnackBar(
-              context,
-              context.localization.failureUpdateProfile,
+             context: context,
+             message:  context.localization.failureUpdateProfile,
             ),
           );
           context.router.replaceAll([
@@ -140,9 +140,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       MaskTextInputFormatter(
                         mask: AppConstants.mask,
                         filter: {
-                          "#": RegExp(
-                            r'[0-9]',
-                          ),
+                          "#": AppConstants.telRegExp,
                         },
                         type: MaskAutoCompletionType.lazy,
                       ),

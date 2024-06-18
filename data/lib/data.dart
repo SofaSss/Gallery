@@ -44,6 +44,8 @@ part 'exceptions/connection_exception.dart';
 
 part 'exceptions/token_exception.dart';
 
+part 'exceptions/api_error.dart';
+
 part 'repository/token_repository.dart';
 
 part 'helpers/has_network_helper.dart';
