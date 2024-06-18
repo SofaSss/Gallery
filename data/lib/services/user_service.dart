@@ -15,6 +15,6 @@ abstract class UserApi {
   @GET('/users')
   Future<UserSignInDto> getUsers(@Body() UserSignInDto userSignInDto);
 
-  @GET('/users/current')
-  Future<UserSignInDto> currentSignIn();
+  @GET('api/users/current')
+  Future<UserDto> getCurrentUser();
 }

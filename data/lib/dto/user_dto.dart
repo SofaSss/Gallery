@@ -4,6 +4,8 @@ part of '../data.dart';
 @freezed
 class UserDto with _$UserDto {
   const factory UserDto({
+    @JsonKey(name: 'id')
+    int? userId,
     required String? email,
     required String? phone,
     required String? fullName,
@@ -23,5 +25,6 @@ class UserDto with _$UserDto {
         phone: phone,
         email: email,
         password: password,
+        id: userId,
       );
 }

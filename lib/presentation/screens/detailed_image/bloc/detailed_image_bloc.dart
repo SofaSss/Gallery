@@ -21,10 +21,10 @@ class DetailedImageBloc extends Bloc<DetailedImageEvent, DetailedImageState> {
         state.copyWith(
           status: Status.success,
           imagePath: response.image!.name,
-          imageName: response.name,
-          userName: response.user,
-          date: response.dateCreate?.format(),
-          description: response.description,
+          imageName: response.name ?? AppConstants.empty,
+          userName: response.user ?? AppConstants.empty,
+          date: response.dateCreate?.format() ?? AppConstants.empty,
+          description: response.description ?? AppConstants.empty,
         ),
       );
     } catch (_) {

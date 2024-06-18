@@ -16,7 +16,7 @@ part 'data.g.dart';
 
 part 'data.freezed.dart';
 
-part 'dto/user_sign_up_dto.dart';
+part 'dto/user_dto.dart';
 
 part 'services/user_sign_up_api.dart';
 

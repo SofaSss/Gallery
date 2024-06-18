@@ -17,13 +17,27 @@ class PhotoUseCase {
     int? page,
     int? limit,
     String? name,
+    int? userId,
   }) async {
     return await photoRepository.getPhotos(
-      newPhotos,
-      popularPhotos,
-      page,
-      limit,
-      name,
+      newPhotos: newPhotos,
+      popularPhotos: popularPhotos,
+      page: page,
+      limit: limit,
+      name: name,
+      userId: userId,
+    );
+  }
+
+  Future<List<PhotoModel>> getPhotosForCurrentUser({
+    int? page,
+    int? limit,
+    int? userId,
+  }) async {
+    return await photoRepository.getPhotos(
+      page: page,
+      limit: limit,
+      userId: userId,
     );
   }
 
@@ -35,7 +49,9 @@ class PhotoUseCase {
     if (photo.user != null) {
       final userId = photo.user!.split('/').last;
 
-      final user = await userRepository.getUserById(userId);
+      final user = await userRepository.getUserById(
+        id: userId,
+      );
 
       return PhotoModel(
         id: photo.id,

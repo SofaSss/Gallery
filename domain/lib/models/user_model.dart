@@ -8,5 +8,6 @@ class UserModel with _$UserModel {
     required String? phone,
     required String? email,
     required String? password,
+    required int? id,
   }) = _UserModel;
 }
