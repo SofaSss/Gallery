@@ -63,8 +63,19 @@ class _NewScreenState extends State<OutputImagesWidget> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(3.0),
-                            child: ImageWidget(
-                              photoModel: state.images[index],
+                            child:    GestureDetector(
+                              onTap: () {
+                                context.router.push(
+                                  DetailedImageRoute(
+                                    id: state.images[index].id!,
+                                  ),
+                                );
+                              },
+                              child: ImageWidget(
+                                photoModel: state.images[index],
+                                width: (context.screenSize.width / 2) - 20,
+                                height: (context.screenSize.width / 2) - 20,
+                              ),
                             ),
                           ),
                         ],

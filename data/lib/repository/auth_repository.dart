@@ -18,6 +18,7 @@ class UserSignUpImpl implements AuthRepository {
     String password,
   ) async {
     final request = UserDto(
+      userId: null,
       username: username,
       birthday: birthday,
       phone: phone,
@@ -36,6 +37,7 @@ class UserSignUpImpl implements AuthRepository {
       phone: request.phone,
       email: request.email,
       password: request.password,
+      id: request.userId,
     );
   }
 
@@ -59,6 +61,4 @@ class UserSignUpImpl implements AuthRepository {
     // TODO: implement getUsers
     throw UnimplementedError();
   }
-
-
 }
