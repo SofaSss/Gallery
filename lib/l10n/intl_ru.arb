@@ -49,5 +49,7 @@
   "YouSureToExit": "Вы точно хотите выйти?",
   "dataWillBeLost": "Введенные данные будут потеряны",
   "somethingWentWrong": "Что-то пошло не так...",
-  "signUps": "Зарегестрироваться"
+  "signUps": "Зарегестрироваться",
+  "deletedAccount": "удаленный аккаунт",
+  "inputHashtag": "Введите хэштег"
 }

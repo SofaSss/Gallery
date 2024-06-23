@@ -5,6 +5,7 @@ import 'package:core/di/di_part.dart';
 import 'package:data/resources/api_constants.dart';
 import 'package:domain/usecases/usecases_part.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,10 @@ import 'package:gallery/presentation/resources/theme_resources/theme_resources_p
 import 'package:gallery/presentation/widgets/base_widgets_part.dart';
 import 'package:photo_view/photo_view.dart';
 
+part 'widgets/image_viewer.dart';
+
 part 'detailed_image_part.freezed.dart';
+
 part 'detailed_image_screen.dart';
 
 part 'bloc/detailed_image_bloc.dart';

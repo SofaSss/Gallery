@@ -14,6 +14,8 @@ Size get preferredSize => const Size.fromHeight(kToolbarHeight + 10);
 class _AddPhotoScreenState extends State<AddPhotoScreen> {
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
+  final hashTagsController = TextEditingController();
+  List<String> hashTags = [];
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +28,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
           if (state.status == Status.success && state.image == null) {
             nameController.clear();
             descriptionController.clear();
+            HashtagHelper.hashTags.clear();
             ScaffoldMessenger.of(context).showSnackBar(
               baseSnackBar(
                 context,
@@ -116,6 +119,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                               name: nameController.text,
                               dateTime: DateTime.now(),
                               description: descriptionController.text,
+                              hashtags: HashtagHelper.hashTags,
                             ),
                           );
                     },
@@ -156,6 +160,23 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                         setIcon: false,
                         controller: nameController,
                       ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        right: 10,
+                        left: 10,
+                      ),
+                      child: BaseTextField(
+                        tint: context.localization.inputHashtag,
+                        setIcon: false,
+                        controller: hashTagsController,
+                        onSubmitted: (_) =>
+                            HashtagHelper.addHashTag(hashTagsController.text, hashTagsController, setState),
+                      ),
+                    ),
+                    Wrap(
+                      spacing: 8.0,
+                      children: HashtagHelper.buildHashTagChips(context, setState),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(

@@ -18,9 +18,10 @@ abstract class UserSignInApi {
 
   @GET('/oauth/v2/token')
   Future<TokenDto> refresh({
-    @Query('refresh_token') required String refreshToken,
     @Query('grant_type') String grantType = ApiConstants.refreshGrantType,
+    @Query('refresh_token') required String refreshToken,
     @Query('client_secret') String clientSecret = ApiConstants.clientSecret,
+    @Query('client_id') String clientId = ApiConstants.clientId,
   });
 
 

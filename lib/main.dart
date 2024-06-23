@@ -1,4 +1,6 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:gallery/firebase_options.dart';
 import 'package:gallery/presentation/resources/themes/themes_part.dart';
 import 'package:gallery/presentation/routing/app_routing.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -8,7 +10,9 @@ import 'package:core/di/di_part.dart';
 void main() async {
   await setupDependencies();
   WidgetsFlutterBinding.ensureInitialized();
-
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const Gallery());
 }
 

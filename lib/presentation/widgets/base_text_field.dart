@@ -14,6 +14,7 @@ class BaseTextField extends StatefulWidget {
     this.icon,
     this.setIcon = true,
     this.isBigText = false,
+    this.onSubmitted,
   });
 
   final String tint;
@@ -24,6 +25,7 @@ class BaseTextField extends StatefulWidget {
   final String? errorText;
   final TextEditingController? controller;
   final VoidCallback? onTap;
+  final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
   final List<TextInputFormatter>? inputFormatters;
   final bool isBigText;
@@ -97,6 +99,7 @@ class _BaseTextFieldState extends State<BaseTextField> {
           ),
         ),
         onTap: widget.onTap,
+        onSubmitted: widget.onSubmitted,
       ),
     );
   }

@@ -2,6 +2,7 @@ library data;
 
 import 'dart:io';
 
+import 'package:cloud_firestore/cloud_firestore.dart' as cfs;
 import 'package:data/resources/api_constants.dart';
 import 'package:domain/domain.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as fvs;
@@ -20,6 +21,8 @@ part 'dto/user_dto.dart';
 
 part 'services/user_sign_up_api.dart';
 
+part 'services/hashtag_service.dart';
+
 part 'dto/user_sign_in_dto.dart';
 
 part 'dto/token_dto.dart';
@@ -31,6 +34,8 @@ part 'dto/update_password_dto.dart';
 part 'repository/auth_repository.dart';
 
 part 'repository/user_repository.dart';
+
+part 'repository/hashtags_repository.dart';
 
 part 'services/user_sign_in_api.dart';
 

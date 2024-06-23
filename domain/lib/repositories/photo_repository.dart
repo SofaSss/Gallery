@@ -18,7 +18,7 @@ abstract class PhotoRepository {
     required File file,
   });
 
-  Future<void> postPhoto({
+  Future<PhotoModel> postPhoto({
     String? name,
     DateTime? dateCreate,
     String? description,

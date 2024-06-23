@@ -22,7 +22,9 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
         name: event.name,
         description: event.description,
         dateCreate: event.dateTime,
+        hashTags: event.hashtags,
       );
+      print(event.hashtags);
 
       emit(
         state.copyWith(

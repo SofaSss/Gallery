@@ -33,8 +33,8 @@ class AccessTokenInterceptors extends Interceptor {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    final options = RequestOptions();
-    if (err.response?.statusCode == 401) {
+    final options = err.requestOptions;
+    if ([401, 403].any((status) => status == err.response?.statusCode)) {
       try {
         await tokenUseCase.deleteAccessToken();
         final newTokens = await tokenUseCase.refreshTokens();

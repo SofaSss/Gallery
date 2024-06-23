@@ -36,10 +36,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         TextButton(
           onPressed: onSave,
-          child: Text(
-            context.localization.save,
-            style: const TextStyle(
-              color: AppColors.main,
+          child: Padding(
+            padding: const EdgeInsets.only(
+              right: 5,
+            ),
+            child: Text(
+              context.localization.save,
+              style: const TextStyle(
+                color: AppColors.main,
+              ),
             ),
           ),
         ),

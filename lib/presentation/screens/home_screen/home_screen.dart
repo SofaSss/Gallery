@@ -6,7 +6,6 @@ class HomeScreen extends StatefulWidget {
     super.key,
   });
 
-
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }

@@ -30,17 +30,11 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
       if (errors.isNotEmpty) {
         return emit(
           state.copyWith(
-            status: Status.loaded,
             errors: errors,
           ),
         );
       }
 
-      emit(
-        state.copyWith(
-          status: Status.loaded,
-        ),
-      );
       await userUseCase.signIn(
         email: event.email,
         password: event.password,
@@ -51,6 +45,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
           status: Status.success,
         ),
       );
+
     } catch (error) {
       if (error is ApiError) {
         emit(

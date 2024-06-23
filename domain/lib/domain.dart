@@ -13,6 +13,8 @@ part 'models/user_model.dart';
 
 part 'repositories/auth_repository.dart';
 
+part 'repositories/hashtags_repository.dart';
+
 part 'models/user_sign_in_model.dart';
 
 part 'models/token_model.dart';

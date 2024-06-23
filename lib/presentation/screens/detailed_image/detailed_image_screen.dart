@@ -74,22 +74,23 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      constraints: BoxConstraints(
-                        maxHeight: MediaQuery.of(context).size.height / 3,
-                      ),
-                      child: InteractiveViewer(
-                        child: Align(
-                          alignment: Alignment.topCenter,
-                          child: PhotoView(
-                            imageProvider: NetworkImage(
-                              '${ApiConstants.baseUrl}media/${state.imagePath}',
-                            ),
-                            basePosition: Alignment.center,
-                            backgroundDecoration: const BoxDecoration(
-                              color: AppColors.white,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ImageViewer(
+                              imageUrl: '${ApiConstants.baseUrl}media/${state.imagePath}',
                             ),
                           ),
+                        );
+                      },
+                      child: SizedBox(
+                        width: MediaQuery.of(context).size.width,
+                        height: 250,
+                        child: Image.network(
+                          '${ApiConstants.baseUrl}media/${state.imagePath}',
+                          fit: BoxFit.cover,
                         ),
                       ),
                     ),
@@ -101,7 +102,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Text(
-                                '${state.imageName}',
+                                state.imageName ?? AppConstants.empty,
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                             ],
@@ -110,11 +111,11 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                '${state.userName}',
+                                state.userName ?? context.localization.deletedAccount,
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                               Text(
-                                '${state.date}',
+                                state.date ?? AppConstants.empty,
                                 style: Theme.of(context).textTheme.bodySmall,
                               )
                             ],
@@ -126,14 +127,23 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    '${state.description}',
+                                    state.description ?? AppConstants.empty,
                                     style: Theme.of(context).textTheme.displayMedium,
                                     softWrap: true,
                                   ),
                                 ),
                               ],
                             ),
-                          )
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                state.hashTags ?? AppConstants.empty,
+                                style: context.textTheme.labelMedium,
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),

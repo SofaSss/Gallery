@@ -25,6 +25,7 @@ Future<void> setupDependencies() async {
         photoRepository: injection(),
         authRepository: injection(),
         userRepository: injection(),
+        hashtagsRepository: injection(),
       ),
     )
     ..registerLazySingleton<TokenRepository>(
@@ -45,6 +46,11 @@ Future<void> setupDependencies() async {
         signUpService: UserSignUpApi(
           dio,
         ),
+      ),
+    )
+    ..registerLazySingleton<HashtagsRepository>(
+      () => HashtagsRepositoryIml(
+        service: HashtagService(),
       ),
     )
     ..registerLazySingleton<PhotoRepository>(

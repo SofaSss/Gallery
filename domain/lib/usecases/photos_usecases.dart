@@ -4,11 +4,13 @@ class PhotoUseCase {
   final PhotoRepository photoRepository;
   final AuthRepository authRepository;
   final UserRepository userRepository;
+  final HashtagsRepository hashtagsRepository;
 
   PhotoUseCase({
     required this.photoRepository,
     required this.authRepository,
     required this.userRepository,
+    required this.hashtagsRepository,
   });
 
   Future<List<PhotoModel>> getPhotos({
@@ -81,18 +83,48 @@ class PhotoUseCase {
 
   Future<void> postPhoto({
     required File file,
+    List<String>? hashTags,
     String? name,
     DateTime? dateCreate,
     String? description,
     String? image,
   }) async {
     final image = await imageForPost(file: file);
-    await photoRepository.postPhoto(
+
+    final photo = await photoRepository.postPhoto(
       name: name,
       dateCreate: dateCreate,
       description: description,
       image: '${ApiConstants.baseUrl}api/media_objects/${image!.id}/',
     );
+
+    if (hashTags != null) {
+      addHashtags(
+        postId: photo.id.toString(),
+        hashtags: hashTags,
+      );
+    }
+  }
+
+  Future<void> addHashtags({
+    required String postId,
+    List<String>? hashtags,
+  }) async {
+    await hashtagsRepository.addHashtagsToPost(
+      postId: postId,
+      hashtags: hashtags,
+    );
+  }
+
+  Future<List<String>?> getHashtags({
+    required String postId,
+  }) async {
+    final hashTags = await hashtagsRepository.getHashtags(
+      postId: postId,
+    );
+    if(hashTags != null){
+      return hashTags;
+    }
+    return null;
   }
 }
-

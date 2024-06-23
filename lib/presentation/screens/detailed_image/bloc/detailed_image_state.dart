@@ -9,5 +9,6 @@ class DetailedImageState with _$DetailedImageState {
     String? userName,
     String? date,
     String? description,
+    String? hashTags,
   }) = _DetailedImageState;
 }

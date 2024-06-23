@@ -6,6 +6,7 @@ class AddPhotoEvent with _$AddPhotoEvent {
     required File file,
     String? name,
     String? description,
+    List<String>? hashtags,
     DateTime? dateTime,
   }) = _PostPhoto;
 
