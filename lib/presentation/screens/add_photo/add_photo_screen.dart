@@ -15,7 +15,6 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
   final hashTagsController = TextEditingController();
-  List<String> hashTags = [];
 
   @override
   Widget build(BuildContext context) {
