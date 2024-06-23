@@ -87,7 +87,5 @@ class UserUseCase {
     );
   }
 
-  Future<UserModel> getCurrentUser() async {
-    return await userRepository.getCurrentUser();
-  }
+
 }
