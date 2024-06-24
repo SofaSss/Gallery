@@ -47,6 +47,7 @@ class PhotoUseCase {
     required String id,
   }) async {
     final photo = await photoRepository.getPhotoById(id: id.toString());
+    late List<String>? hashTags;
 
     if (photo.user != null) {
       final userId = photo.user!.lastSegment;
@@ -54,6 +55,14 @@ class PhotoUseCase {
       final user = await userRepository.getUserById(
         id: userId,
       );
+
+      try {
+        hashTags = await hashtagsRepository.getHashtags(
+          postId: photo.id.toString(),
+        );
+      } catch (_) {
+        hashTags = [];
+      }
 
       return PhotoModel(
         id: photo.id,
@@ -63,6 +72,7 @@ class PhotoUseCase {
         newPhoto: photo.newPhoto,
         popularPhoto: photo.popularPhoto,
         image: photo.image,
+        hashTags: hashTags,
         user: user.username,
       );
     } else {
@@ -122,10 +132,9 @@ class PhotoUseCase {
     final hashTags = await hashtagsRepository.getHashtags(
       postId: postId,
     );
-    if(hashTags != null){
+    if (hashTags != null) {
       return hashTags;
     }
     return null;
   }
 }
-

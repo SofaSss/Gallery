@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:core/di/di_part.dart';
 import 'package:data/resources/api_constants.dart';
+import 'package:domain/domain.dart';
 import 'package:domain/usecases/usecases_part.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';

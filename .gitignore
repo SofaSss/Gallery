@@ -44,6 +44,7 @@ app.*.map.json
 
 /lib/generated/
 
+/lib/firebase_options.dart
 
 *.g.dart
 *.mappr.dart

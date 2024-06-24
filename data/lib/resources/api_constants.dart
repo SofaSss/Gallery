@@ -1,4 +1,4 @@
-class ApiConstants{
+class ApiConstants {
   //static const String baseUrl = 'https://gallery.prod1.webant.ru/api/';
   static const String baseUrl = 'https://gallery.prod1.webant.ru/';
   static const String clientId = '1_3fxvjh2ky7s44cskwcgo0k8cwwogkocs8k4cwcwsg0skcsw4ok';
@@ -7,4 +7,6 @@ class ApiConstants{
   static const String refreshGrantType = 'refresh_token';
   static const String empty = '';
   static const String host = 'gallery.prod1.webant.ru';
+  static const String hashtags = 'hashtags';
+  static const String posts = 'posts';
 }

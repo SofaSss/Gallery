@@ -1,9 +1,9 @@
 part of '../data.dart';
 
-class HashtagsRepositoryIml implements HashtagsRepository {
+class HashtagsRepositoryImpl implements HashtagsRepository {
   final HashtagService service;
 
-  HashtagsRepositoryIml({required this.service});
+  HashtagsRepositoryImpl({required this.service});
 
   @override
   Future<void> addHashtagsToPost({

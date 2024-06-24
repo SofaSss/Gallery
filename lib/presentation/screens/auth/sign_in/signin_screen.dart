@@ -79,7 +79,6 @@ class _SignInScreenState extends State<SignInScreen> {
           }
         },
         builder: (context, state) {
-          print(state.status);
           switch (state.status) {
             case Status.loaded:
               return SingleChildScrollView(
@@ -151,7 +150,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 WidgetsBinding.instance.addPostFrameCallback(
                   (_) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      customSnackBar(iconColor: AppColors.errorRed, context: context, message: state.errorMessage!),
+                      customSnackBar(
+                        iconColor: AppColors.errorRed,
+                        context: context,
+                        message: state.errorMessage!,
+                      ),
                     );
                   },
                 );

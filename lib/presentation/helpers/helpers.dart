@@ -13,4 +13,3 @@ part 'date_time_helper.dart';
 
 part 'debouncer_helper.dart';
 
-part 'hashtag_helper.dart';

@@ -12,6 +12,7 @@ class PhotoModel with _$PhotoModel {
     ImageModel? image,
     String? user,
     int? userId,
+    List<String>? hashTags,
 
   }) = _PhotoModel;
 }

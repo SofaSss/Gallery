@@ -17,30 +17,17 @@ class DetailedImageBloc extends Bloc<DetailedImageEvent, DetailedImageState> {
 
     try {
       final response = await photoUseCase.getPhotoById(id: event.id);
-      try {
-        final hashTags = await photoUseCase.getHashtags(
-          postId: response.id.toString(),
-        );
-        emit(
-          state.copyWith(
-            hashTags: hashTags?.map((item) => '#$item').join(),
-          ),
-        );
-      } catch (_) {
-        emit(
-          state.copyWith(
-            status: Status.failure,
-          ),
-        );
-      }
       emit(
         state.copyWith(
           status: Status.success,
-          imagePath: response.image!.name,
-          imageName: response.name ?? AppConstants.empty,
-          userName: response.user,
-          date: response.dateCreate?.format() ?? AppConstants.empty,
-          description: response.description ?? AppConstants.empty,
+          photoModel: PhotoModel(
+            image: ImageModel(id: response.image!.id, name: response.image!.name, file: response.image!.file),
+            name: response.name ?? AppConstants.empty,
+            user: response.user,
+            description: response.description ?? AppConstants.empty,
+            dateCreate: response.dateCreate,
+            hashTags: response.hashTags,
+          ),
         ),
       );
     } catch (_) {

@@ -80,7 +80,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (context) => ImageViewer(
-                              imageUrl: '${ApiConstants.baseUrl}media/${state.imagePath}',
+                              imageUrl: '${ApiConstants.baseUrl}media/${state.photoModel?.image?.name}',
                             ),
                           ),
                         );
@@ -89,7 +89,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                         width: MediaQuery.of(context).size.width,
                         height: 250,
                         child: Image.network(
-                          '${ApiConstants.baseUrl}media/${state.imagePath}',
+                          '${ApiConstants.baseUrl}media/${state.photoModel?.image?.name}',
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -102,7 +102,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Text(
-                                state.imageName ?? AppConstants.empty,
+                                state.photoModel?.name ?? AppConstants.empty,
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
                             ],
@@ -111,11 +111,11 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                state.userName ?? context.localization.deletedAccount,
+                                state.photoModel?.user ?? context.localization.deletedAccount,
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                               Text(
-                                state.date ?? AppConstants.empty,
+                                state.photoModel?.dateCreate?.format() ?? AppConstants.empty,
                                 style: Theme.of(context).textTheme.bodySmall,
                               )
                             ],
@@ -127,7 +127,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    state.description ?? AppConstants.empty,
+                                    state.photoModel?.description ?? AppConstants.empty,
                                     style: Theme.of(context).textTheme.displayMedium,
                                     softWrap: true,
                                   ),
@@ -139,7 +139,7 @@ class _DetailedImageScreenState extends State<DetailedImageScreen> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Text(
-                                state.hashTags ?? AppConstants.empty,
+                                state.photoModel?.hashTags?.map((item) => '#$item').join() ?? AppConstants.empty,
                                 style: context.textTheme.labelMedium,
                               ),
                             ],

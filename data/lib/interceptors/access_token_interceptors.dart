@@ -34,7 +34,7 @@ class AccessTokenInterceptors extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final options = err.requestOptions;
-    if ([401, 403].any((status) => status == err.response?.statusCode)) {
+    if (err.response?.statusCode == 401) {
       try {
         await tokenUseCase.deleteAccessToken();
         final newTokens = await tokenUseCase.refreshTokens();

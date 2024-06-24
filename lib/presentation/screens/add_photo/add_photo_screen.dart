@@ -15,6 +15,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
   final hashTagsController = TextEditingController();
+  List<String> hashTags = [];
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
           if (state.status == Status.success && state.image == null) {
             nameController.clear();
             descriptionController.clear();
-            HashtagHelper.hashTags.clear();
+            hashTags = [];
             ScaffoldMessenger.of(context).showSnackBar(
               baseSnackBar(
                 context,
@@ -118,7 +119,7 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                               name: nameController.text,
                               dateTime: DateTime.now(),
                               description: descriptionController.text,
-                              hashtags: HashtagHelper.hashTags,
+                              hashtags: state.hashtags,
                             ),
                           );
                     },
@@ -169,13 +170,28 @@ class _AddPhotoScreenState extends State<AddPhotoScreen> {
                         tint: context.localization.inputHashtag,
                         setIcon: false,
                         controller: hashTagsController,
-                        onSubmitted: (_) =>
-                            HashtagHelper.addHashTag(hashTagsController.text, hashTagsController, setState),
+                        onSubmitted: (_) {
+                          context.read<AddPhotoBloc>().add(
+                                AddPhotoEvent.addHashTag(
+                                  hashTags: hashTags,
+                                  tag: hashTagsController.text,
+                                ),
+                              );
+                          hashTagsController.clear();
+                        },
                       ),
                     ),
                     Wrap(
                       spacing: 8.0,
-                      children: HashtagHelper.buildHashTagChips(context, setState),
+                      children: state.hashtags
+                          .map(
+                            (tag) => hashTagChip(
+                              tag: tag,
+                              hashTags: state.hashtags,
+                              context: context,
+                            ),
+                          )
+                          .toList(),
                     ),
                     Padding(
                       padding: const EdgeInsets.only(

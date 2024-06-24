@@ -4,6 +4,8 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
   AddPhotoBloc({required this.photoUseCase}) : super(const AddPhotoState()) {
     on<_PostPhoto>(_postPhoto);
     on<_PickImage>(_pickImage);
+    on<_AddHashTag>(_addHashTag);
+    on<_RemoveHashTag>(_removeHashTag);
   }
 
   final PhotoUseCase photoUseCase;
@@ -63,6 +65,44 @@ class AddPhotoBloc extends Bloc<AddPhotoEvent, AddPhotoState> {
           ),
         );
       }
+    }
+  }
+
+  Future<void> _addHashTag(_AddHashTag event, Emitter<AddPhotoState> emit) async {
+    try {
+      if (event.tag != null && !event.hashTags.contains(event.tag)) {
+        final newHashTag = [event.tag!];
+        final hashtags = [...state.hashtags, ...newHashTag];
+        emit(
+          state.copyWith(
+            hashtags: hashtags,
+          ),
+        );
+      }
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: Status.failure,
+        ),
+      );
+    }
+  }
+
+  Future<void> _removeHashTag(_RemoveHashTag event, Emitter<AddPhotoState> emit) async {
+    try {
+      final hashTags = event.hashTags.toList(growable: true);
+      hashTags.remove(event.tag);
+      emit(
+        state.copyWith(
+          hashtags: hashTags,
+        ),
+      );
+    } catch (_) {
+      emit(
+        state.copyWith(
+          status: Status.failure,
+        ),
+      );
     }
   }
 }

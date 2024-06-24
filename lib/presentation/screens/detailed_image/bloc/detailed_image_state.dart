@@ -4,11 +4,6 @@ part of '../detailed_image_part.dart';
 class DetailedImageState with _$DetailedImageState {
   const factory DetailedImageState({
     @Default(Status.loading) Status status,
-    String? imagePath,
-    String? imageName,
-    String? userName,
-    String? date,
-    String? description,
-    String? hashTags,
+    PhotoModel? photoModel,
   }) = _DetailedImageState;
 }

@@ -49,7 +49,7 @@ Future<void> setupDependencies() async {
       ),
     )
     ..registerLazySingleton<HashtagsRepository>(
-      () => HashtagsRepositoryIml(
+      () => HashtagsRepositoryImpl(
         service: HashtagService(),
       ),
     )
