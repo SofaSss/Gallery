@@ -41,3 +41,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+/lib/generated/
+
+/lib/firebase_options.dart
+
+*.g.dart
+*.mappr.dart
+*.freezed.dart
+*.gr.dart
+
+
