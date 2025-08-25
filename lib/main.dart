@@ -1,72 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:gallery/presentation/resources/app_colors/app_colors.dart';
-import 'package:gallery/presentation/resources/themes/themes.dart';
-import 'package:gallery/presentation/widgets/widgets.dart';
+import 'package:gallery/presentation/resources/themes/themes_part.dart';
+import 'package:gallery/presentation/routing/app_routing.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'generated/l10n.dart';
+import 'package:core/di/di_part.dart';
 
-void main() {
+void main() async {
+  await setupDependencies();
+  WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const Gallery());
 }
 
-class Gallery extends StatelessWidget {
-  const Gallery({super.key});
+class Gallery extends StatefulWidget {
+  const Gallery({
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: Themes.lightTheme,
-      home: const MyHomePage(),
-    );
+  State<Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<Gallery> {
+  late final AppRouting _appRouter;
+
+  @override
+  void initState() {
+    super.initState();
+    _appRouter = AppRouting();
   }
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
-    return TabBarWidget(
-      widget1:  Center(
-        child:
-        Column(
-            children:[
-              const TextButton(
-                onPressed: null,
-                child: Text('Text'),
-              ),
-              TextButton(
-                onPressed: (){},
-                child: Text('Text'),
-              ),
-              OutlinedButton(
-                onPressed: (){},
-                child: Text('Text'),
-              ),
-              const OutlinedButton(
-                onPressed: null,
-                child: Text('Text'),
-              ),
-              ElevatedButton(
-                onPressed: (){},
-                child: Text('Text'),
-              ),
-              const ElevatedButton(
-                onPressed: null,
-                child: Text('Text'),
-              ),
-            ]
-        ),
-      ),
-      widget2: Center(
-        child: TextField(
-          style: Theme.of(context).inputDecorationTheme.inputDecoration,
-        ),
-      ),
+    return MaterialApp.router(
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: S.delegate.supportedLocales,
+      locale: const Locale('ru'),
+      title: 'Flutter Demo',
+      theme: AppThemes.lightTheme,
+      routerConfig: _appRouter.config(),
     );
   }
 }
